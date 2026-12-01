@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154390;
-	b=tSJiJRtjHMH36qJIhxpQkM/FZIYvawxyI/n5dwHRRouA+MxkeIlDOpb6+TncKHdk9NH+
-	 iwwAqRt57zU0JchJaH1eIOt2Uyr1y5HxQeqb0DzInn7WYRQ5s6IWKH4Bb+jWgg30CAX2f
-	 HGuzDSAMkuKQ0vuMVrLWPfdkWkXP+08D3uJZJyEfZoBda4+FEQL1QwvrIBAPudP3SXA3M
-	 WnMcCG1iaywnsULaLljuoZsvDexcb2cCvYd7sDAf5Ska9UKaBQrOI9yZc32wzq+qXpz0F
-	 WGRC5KhO3q4OCoKFqQNkknZCJHhLF7UVlBWfKTj27eLMBbKe1DlaBl/NAaj0AbMRzGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154390;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4xF1Xw64oHf18m3R5j1PLivnCt5WngOk09NsE9tXPlM=;
-	b=Ccw37ZlYdnjPlv4kEMDbk+esS6DQMMKI5SaQOEXgUSPNHwYG+OGVLHMJllef7gaWtf9+
-	 nyarCw0bHSBgU2PXTHLF00pCFvlTDwEk03UvFT8BAEoGAD+v18NPETUD5Exi1cd2Q6Zw6
-	 7mROvs8lzajrSCAHz5H7+gfnjYVpGlQyLes9XhY1LdqZe1cTSccuNgBSXigo3l7RJuy5I
-	 hV7mraLo877a1G25Gm33b/jJL1fQBhINF+aXaRf3XXMEs3OIxhxa2pmKSOTZN7ntayIT8
-	 3r2xubpw12Kkzy7JWsiEP0BinuzCgYgY0cLnYd04Lv2sA18smua/dmU6qd9XVRXBq3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKWXsNGv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796160477;
+	b=m6hDFsKDnN9ou/Mi/uOabl5tX8rw6gc3RkpziEk+pup3KjJKL0Mxu6ne+RdJhlut+mUO
+	 PJzFRhto8qiTG7gfCjvZC2VgbHkVhlRPhtT/kP/+mfpNcka6tybHJCze1NLnD8tmxnh2O
+	 Mi+cC1ryTzQjPAB3M4VbfY6H6US4QqfJeOBNEkGk2rn5OsgTmfQdTPVqD/G4J1NvVEKYE
+	 63iNDdvEG4NkDvouZQKyr54W9wnG22HpazYmCbyrDSAMKjXhWWMXySgp32vvPI/AOAuk+
+	 jN/7VuFq+y+Xxp71nemkV7Na7fjegoV2fQOuG264olBnPrJ2J00YQPi4gM64u6PV/4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160477;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bN3rEzkb9DTJW/qzlwcI0LaAxhoChSGnGzmsSonYbWw=;
+	b=3CAeGluHtNH+zCdUE2Uka/OWM4W3KDtYoBChyiyPufjYRqdEbKKsKJ/2TlOo60QhB1+/
+	 oRnL6MW006oqlFu0YVpRHpItBzlgnEOTacKP5N4f1jTuKumyOxySRTVynuK2T7ymrthjA
+	 HGGAjc+xOYXrSF2aKYCXtR1l4dMtd7DxCTFiRDmQd+ISFp9q9HWyeogsD0P3EMbytZ+K5
+	 jywWbZ8EjRZVxeYE1vb4F9Nd5ipExTcJn0iKC7b++1Jj7I72sbTu/EaWcWra1scwZBrHi
+	 ImHflZprUr1x1S95eeptIMEPe/+R2iux+HTBS0t67tv/IeOjhi8Msqk5pQLE+w1OIHg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bJX76FR4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC0F606A68B;
-	Tue,  1 Dec 2026 19:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A70E606A322
+	for <linux-sctp@vger.kernel.org>; Tue,  1 Dec 2026 21:27:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A70E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKWXsNGv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3381F00897;
-	Tue,  1 Dec 2026 19:46:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154390;
-	bh=4xF1Xw64oHf18m3R5j1PLivnCt5WngOk09NsE9tXPlM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kKWXsNGvybJ3FT1G+X3FjnjJOnHf1iq5R2w9VcT1lT03K1eij9sh3zKvU3ByNAg/+
-	 NldI+5vYS7XYj8OnUlxqTWhLxdrmgCkptnAWbU2gUHHXFCYw8YBJ/cZB2ieVCTiGxN
-	 oFYkpH+oKiAkt4qhuyUqsVjm0rvg16FvPJqS74VufNo/WPtyzZ+FYtF722de/ImL6c
-	 bsUwQHMfPwX/phMmNm/HBxPg5mt/XxcqqQBqxwbjBRvDEuqyvrjtn8/tPseCiL5nLq
-	 9yjtbiT0koaKQwYJkEBnhlo6AmeahV7HPXsyWh0KzUD3jvve0uMU57+B4z/NYqVSko
-	 BosuwYfrNscCA==
-Subject: Re: [PATCH net v5] sctp: fail the association when the INIT-ACK
- cannot be processed
-From: netdev-bot+sashiko@kernel.org
-To: kyuwoncho18@gmail.com
-Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com, junvyyang@tencent.com, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 19:46:29 +0000
-Message-ID: <179615438903.3146.1656176944205841909@kernel.org>
-In-Reply-To: <179606760834.392646.8338794156534192538@gmail.com>
-References: <179606760834.392646.8338794156534192538@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bJX76FR4
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2274173b3a.3
+        for <linux-sctp@vger.kernel.org>; Tue, 01 Dec 2026 13:27:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796160477; cv=none;
+        d=google.com; s=arc-20260327;
+        b=stP+EEJquM3nJfO8mgMqM8sjR974g9xBABRlEOy+SPE5bFXdFBL3ukVYS0cC6AmAVv
+         Mg8wv39dY7b2cC/mORGMo2WvNgW7OAZ9ObDDCII2iE1sJ5PcUJ7BU55sv7OUsJUnBZYr
+         nkljRgRUbnZvueV17vzagIBNQz5aZAw1ILcIzpZQ+jrJuQVfyDDUn/HO9UzvHdLdW0Tp
+         1oZ2fzLN73V26Sxqk7dqvfzVk6hKTm04rd3vArxWrO27FwvDW0Wy12VuokzvHCmhvgL0
+         OiPfI1Hf23cOgv4EzjKVENPon9Ad7MbybqsP7ZU7KRNd/cL2hP0izpGQPSwWAp97GO6u
+         MpDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=bN3rEzkb9DTJW/qzlwcI0LaAxhoChSGnGzmsSonYbWw=;
+        fh=mzUqpNXdsIOxAzl3rKCORgpcLEy63HVKWG/ZuOFbbMI=;
+        b=mROyq7JXyqZl6daYeMqNMNmT2pHxXYHvaIoKzv1LCoX46OkP2OMtjaYxWXFYMpmELn
+         qUlU3nP9spI+lqEGVWe9vbElU+VyiDVMmR4gjFEvQiMFdsoMzhbnsxiwzKUlfCfxD+dy
+         n/Q7CNZBSmo4B6RI3Zc5hLNQucVOHWefju8GycEXBEEASLE/ix90Baumn9NbjCe/Fk9B
+         8XNE43LuMaqLf72NofMI0mWRn3tNgAIMn41R1kh77UBdtvdyUIms71XGsp+F3i4ROQqW
+         QZ0kzQ50Bv1FV2Q0SIxv3jkysAEc7GaSxZn/5rKKNVvhaHnrC/z8XNZjxVgZvORAHzHa
+         SS+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796160477; x=1796765277; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bN3rEzkb9DTJW/qzlwcI0LaAxhoChSGnGzmsSonYbWw=;
+        b=bJX76FR4NJo1eL6k2gkg4C9X6v0eNgpkJiQjuHTY/Zvyoh4cCBK5UDaipZavMqxULN
+         6KxFhln/xd/B87uTXPCKKRBoXeTHnOKgnSXokWU/PFRJ+dQ1GINv9NQg1W+NTJo8LvWb
+         Z06LHg/vf8qrtZwSi7zXiClEPZbIUkw1Jt1dRSoTBfYyLHY2ynbbBENhvihWBvYEzLau
+         tvl8ismI8nHgWWJry4d309KJMWWcyAvokciA9gG4aBp138g8YPll/xNuYIfR1kJhc2I3
+         uY5Xv0oghp7wEjBh1gdqU7m/Xcym+4J/qnO1oIcOgvQeLdqTe3GjY5mbv9teznXEuAWp
+         Bmcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796160477; x=1796765277;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bN3rEzkb9DTJW/qzlwcI0LaAxhoChSGnGzmsSonYbWw=;
+        b=DQhtRHpDk4XnHmdQs2gfpNRMHyxwD/Vsuc944xeKY5RjkDfebDkAFjv0CA5s9UIrPf
+         5OkwHJfaTV+YjKYhyXqho6XoAUBEnreDHMKUJKti4b0wd8L+7aU6XvnmnuHJ18Q8YrJT
+         lx+Re4fVBFd9s7WFxQw8hcFv0HFU/OgD/BWIxgShLmdUqzXaRX8kfcrRnxkBcPQ6CT5F
+         g4u1DGbri9YBvwf2sgp3yR1KtY7FkYVKwFE2iyYymvvrfg7oKfL3jYPXZX563S7bGhJc
+         R869VToVUpYZPA8lfWlkhdVj6JSe/PVRrKVIYgwe9GBIVGzdJb6mjRUIfW8viTpCWKGk
+         Ti2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGHcdmTesQkxwJEjiFV9tACaDaSYns4vF7PlVQN6AgvfLjQ58uwENzL9HiPXEGs5mWTDS3xQsHkaBCe@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MvymwRHsZzketw/X16C+Vkh/zt0FP5+77JU4ENii1adu1BESZ
+	znbY2DfItyrSCO5VM94ehprFIqe1r89ai134nq5i58bga9w19hKIRPY4/mUquC1jqBeOjrVd2FA
+	Fj6VMDvOHQ8Q/H7aIpYkxV0MfgH4R/uw=
+X-Gm-Gg: AZFdTZe3KFqSkLwdLXHJ40ZaRXc4/nx50ZSJNQ9k32Y+6f1mPnBvLhwdC4aosW4sHod
+	Cqgiwj/dT47I1osg9Nroy1Ilg6BIP5wgkD4dJO8hK610P5MBz7bedKFzQsxAyN8IoZlXVg5x0hk
+	+Bs7Hgcm8CpIHNqbmJ2KaWNqShU8bREv5sE6Yd2tAChUpfVjP/fROvtApRzhI3nvWVjKV60I500
+	a1RtA5tlhoFcwp5G94G9Cz0i2ELVVp+Rpn7khPCfqADoUt2o/f5he3D6hDHWO4uUZP5mpZ5OW8r
+	M1Phm6LO7OFWzeIpNeVa3KKMtmC6s0hU662ZXlZYFraaYq/yYxPvc0GBeoFyHbutnwRaMrafYK6
+	laenM3rebdPTjv8tKLrNSWe2zpnN8A8PJfuULq1V5ewsWkplInlEs592tj9SGPdQqrOJV2a8YDz
+	x5XrM/wGPnGwz9YeBophg3az7hrfcM8eeRa80=
+X-Received: by 2002:a05:6a00:b43:b0:878:38af:1970 with SMTP id
+ d2e1a72fcca58-8c87dce532cmr38173401b3a.60.1796160476748; Tue, 01 Dec 2026
+ 13:27:56 -0800 (PST)
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -64,173 +105,40 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <610167b27c7b303afe9650a950161becf890b48f.1796103100.git.jamie.bainbridge@gmail.com>
+In-Reply-To: <610167b27c7b303afe9650a950161becf890b48f.1796103100.git.jamie.bainbridge@gmail.com>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Tue, 1 Dec 2026 16:27:44 -0500
+X-Gm-Features: Aa3M54qNCgAf3bXpjoEKvHEwAcaUdkfFZwDfErlLKevqjmEuFW3oLGvjjR0ONRc
+Message-ID: <CADvbK_d9ZcdX-3ZNMBRynG0FC0LLPJceXGSfYv0+TtGcGs16aA@mail.gmail.com>
+Subject: Re: [PATCH net-next] sctp: improve memory allocation patterns
+To: Jamie Bainbridge <jamie.bainbridge@gmail.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Tue, Dec 1, 2026 at 12:42=E2=80=AFAM Jamie Bainbridge
+<jamie.bainbridge@gmail.com> wrote:
+>
+> Much of SCTP was written before helpers such as kmalloc_flex() for
+> safely allocating structs with Flexible Array Members.
+>
+> There are also some instances of allocating an object using the object's
+> literal type as the size, rather than dereferencing the object type.
+>
+> Use modern alloc wrappers and dereference types where appropriate.
+>
+> Annotate sctp_auth_bytes.data[] with __counted_by() to enable checking.
+>
+> Use a macro instead of magic number in endpoint hashtable creation.
+> Only set the global hashsize if allocating the hashtable succeeded.
+>
+> Tested under KASAN with tests confirmed by gcov to exercise this code.
+>
+> Signed-off-by: Jamie Bainbridge <jamie.bainbridge@gmail.com>
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete.
-- [Medium] Every sctp_process_init() failure in sctp_sf_do_5_1C_ack()
-  (net/sctp/sm_statefuns.c, around lines 606-613) is now reported as an…
-
---
-
-sctp: fail the association when the INIT-ACK cannot be processed
-
-This patch calls sctp_process_init() and sctp_auth_asoc_init_active_key()
-directly from sctp_sf_do_5_1C_ack() instead of queueing them as side-effect
-commands. If either step fails, the association is aborted with
-sctp_stop_t1_and_abort(). The now unused SCTP_CMD_PEER_INIT and
-SCTP_CMD_ASSOC_SHKEY commands are removed.
-
-> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-> index 6a4205de0aa69..206fa0b6cd4b8 100644
-> --- a/net/sctp/sm_statefuns.c
-> +++ b/net/sctp/sm_statefuns.c
-> @@ -603,13 +603,26 @@ enum sctp_disposition sctp_sf_do_5_1C_ack(struct net *net,
->  
->  	initchunk = (struct sctp_init_chunk *)chunk->chunk_hdr;
->  
-> -	sctp_add_cmd_sf(commands, SCTP_CMD_PEER_INIT,
-> -			SCTP_PEER_INIT(initchunk));
-> +	if (!sctp_process_init((struct sctp_association *)asoc, chunk,
-> +			       sctp_source(chunk), initchunk, GFP_ATOMIC)) {
-> +		if (err_chunk)
-> +			sctp_chunk_free(err_chunk);
-> +		return sctp_stop_t1_and_abort(net, commands,
-> +					      SCTP_ERROR_NO_RESOURCE, ENOMEM,
-> +					      asoc, chunk->transport);
-> +	}
-
-[Severity: Medium]
-sctp_process_init() returns 0 for allocation failures and also for peer
-or policy rejections. Does this report ENOMEM for failures that have
-nothing to do with memory?
-
-The non-memory cases are the !src_match check, sctp_process_param()
-rejections, and the ASCONF-without-AUTH check. That last check is active
-by default because addip_noauth is 0:
-
-net/sctp/sm_make_chunk.c:sctp_process_init() {
-    ...
-	if (!asoc->base.net->sctp.addip_noauth &&
-	    (asoc->peer.asconf_capable && !asoc->peer.auth_capable)) {
-		...
-		goto clean_up;
-	}
-    ...
-}
-
-In those cases sctp_cmd_set_sk_err() sets sk->sk_err = ENOMEM on
-non-UDP-style sockets. That value is what SO_ERROR returns after a
-non-blocking connect(), and later sock_error() callers see it too. The
-SCTP_ASSOC_CHANGE / SCTP_CANT_STR_ASSOC notification also carries
-SCTP_ERROR_NO_RESOURCE.
-
-A blocking connect() still returns ECONNREFUSED or ETIMEDOUT from
-sctp_wait_for_connect(), because that path ignores sk_err.
-
-The verification failure path just above reports a similar peer-caused
-rejection as ECONNREFUSED with SCTP_ERROR_INV_PARAM. Before this patch the
--ENOMEM from the interpreter was dropped, T1-init kept retransmitting, and
-the application eventually saw ETIMEDOUT.
-
-The commit message says the ASCONF-without-AUTH case now aborts at once,
-but it doesn't say that userspace will see ENOMEM / NO_RESOURCE for it.
-Could the non-memory rejections report a different error here?
-
-The comment in sctp_process_init() also still says:
-
-	 * also give us an option to silently ignore the packet, which
-	 * is what we'll do here.
-
-The INIT-ACK path is the only caller with a non-temporary association,
-and it now tears the association down instead. Should this comment be
-updated?
-
->  
->  	/* SCTP-AUTH: generate the association shared keys so that
->  	 * we can potentially sign the COOKIE-ECHO.
->  	 */
-> -	sctp_add_cmd_sf(commands, SCTP_CMD_ASSOC_SHKEY, SCTP_NULL());
-> +	if (sctp_auth_asoc_init_active_key((struct sctp_association *)asoc,
-> +					   GFP_ATOMIC)) {
-> +		if (err_chunk)
-> +			sctp_chunk_free(err_chunk);
-> +		return sctp_stop_t1_and_abort(net, commands,
-> +					      SCTP_ERROR_NO_RESOURCE, ENOMEM,
-> +					      asoc, chunk->transport);
-> +	}
-
-[Severity: High]
-The commit message describes the bug as:
-
-  with the peer marked AUTH capable and asoc->shkey still NULL, a
-  chunk that the peer wants authenticated ... takes a reference on the
-  NULL key
-
-Can the COOKIE-ECHO restart and collision handlers still reach this state?
-sctp_sf_do_dupcook_a() and sctp_sf_do_dupcook_b() both call
-sctp_sf_do_assoc_update()->sctp_assoc_update(). That function commits the
-peer's AUTH state before it installs the key:
-
-net/sctp/associola.c:sctp_assoc_update() {
-    ...
-	asoc->peer.auth_capable = new->peer.auth_capable;
-    ...
-	kfree(asoc->peer.peer_chunks);
-	asoc->peer.peer_chunks = new->peer.peer_chunks;
-	new->peer.peer_chunks = NULL;
-    ...
-	return sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
-}
-
-sctp_auth_asoc_init_active_key() can fail with -ENOMEM when
-sctp_auth_asoc_create_secret() fails, and then asoc->shkey is never set.
-Suppose the existing association had a non-AUTH peer, or was still in
-COOKIE_WAIT (the dupcook_b collision case). Then shkey stays NULL while
-auth_capable is now 1 and peer_chunks can list ABORT.
-
-sctp_sf_do_assoc_update() then builds an ABORT on that association right
-away:
-
-net/sctp/sm_statefuns.c:sctp_sf_do_assoc_update() {
-	if (!sctp_assoc_update(asoc, new))
-		return 0;
-
-	abort = sctp_make_abort(asoc, NULL, sizeof(struct sctp_errhdr));
-    ...
-}
-
-This looks like it ends at the same crash site as the KASAN report:
-
-sctp_make_abort()
-  sctp_make_control()
-    _sctp_make_chunk()
-      sctp_auth_send_cid(SCTP_CID_ABORT, asoc) -> retval->auth = 1
-    sctp_control_set_owner_w()
-      chunk->shkey = asoc->shkey;  /* NULL */
-      sctp_auth_shkey_hold(chunk->shkey);
-
-A remote peer can trigger this if ep->auth_enable is set locally and the
-same GFP_ATOMIC failure that the reproducer relies on happens. The peer
-restarts or collides with an INIT that advertises AUTH (RANDOM, HMAC-ALGO,
-and CHUNKS including ABORT), then echoes the cookie.
-
-Should sctp_assoc_update() commit auth_capable and peer_chunks only after
-the key is installed? Alternatively, should the ABORT built in
-sctp_sf_do_assoc_update() not be authenticated?
-
->  
->  	/* Reset init error count upon receipt of INIT-ACK.  */
->  	sctp_add_cmd_sf(commands, SCTP_CMD_INIT_COUNTER_RESET, SCTP_NULL());
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179606760834.392646.8338794156534192538%40gmail.com
+Acked-by: Xin Long <lucien.xin@gmail.com>
