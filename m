@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.210.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796164120;
-	b=Cv72evUs2r97qAa0j8AldVToG15aY6+VQbHyABhmpVdMOsS+hvdURYQ/zNn7FHCY1FPX
-	 sEqs/oThCdHvkuDqzb+v5XNDAV1y3KmpkC41J447gLsMN0CBPp2GNXlBZAYpVVimmPtBT
-	 mXfgoXCtdFzXyX+FwkNL2gV24AUKmw1z6NRkADe8I6c6IObAjbRu2DaeTEpcM6UCzpSOX
-	 EwDfsx9Z6b5f/z0/POb5GRHEAtiUdsZjHYVc//9AoyQtTzcAuHrcs/HLzNE9F4+YlO9SS
-	 evI4WaUFf775j7wHr0mXEKj1GxaVE+DZ9YkLD00s8i3yEOiobPNuqR2PWGA0DQRbiTA==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796165613;
+	b=Mpm7DPzFDYbMFxIQmh6C1zDUW1pu/75n7MoMfIobFosDXWrN1Y+RFacTXXR2W2vcX+6o
+	 oZiJhR5Xb8rPjgE6e3ljx3OfJa4XRQsdyoABtgP5LqMzaoKSglmk66TxhTZI8oo4Jf2SU
+	 I4/PGxigx73g8tlTM99ibvGxHHuKxzrOZzjRoRDp9vfLgxuDOgV0qTKgm3+1JAvAki81o
+	 c/rvEkZF3MZQHYQx9eonrhxTo7q0w+Av7pCxHxcXHK7bkgClfH4JRQAE4K4UB6mg7rXtp
+	 HlLx+B5EvfrlHJqdUBz8Yz3kC1ZAN57H73H1y1BrCdsy44M936oeu5NMQbHV6kL87+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165613;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=W8YxsV6c9ZqqlECMexsqg/JoqMOkgfs92DDy3F2xywc=;
-	b=PFg+JqveYr+xHPng/waXzDoJVUPlf9I7fPoCWWFOR7JsX/j/u55GmT9vX4DdBSDtv8cC
-	 UyLFqPk2M1qbjlZZQ19Ry37tEsfI7KnBz6F0DYh1pRo1xrT+9fu88ZjWvMTsSiQoJG3qS
-	 BqSAmjb1+SG7SIAlOtJg5tzaS1YPf3Hszs4h1uZZp73xSWbPsaQQduKZpu2rSYsxfDdaV
-	 C0KrDu/MAB40iUgjzSoY4h51FGrNxVEypqQHbsCZUsQ6dqGR9pQzun4gErDBxQVNIPEOJ
-	 ufq2WZWYzBcfRAdPX+5vx/khCPon9IUjSM1JegsWiJ12d3mnWGjer5dl8drsxdNvC+g==
+	bh=rsHsq2Uw2UijjqKpeZghR32kLvXB0/gLtS66juNDMIc=;
+	b=FQ7+yYFICRJU5R3oarWvoFd2eatJzx8Y3rL6OtHLYU3wStFAy1aK5gcWiHagrp5Q847S
+	 tG2OvQn5OqINyPmVrF53QV/0suZdy7Nki+Kko46HRLJ5U0PklR8suivQgo/Fj3ioVEOMk
+	 7lmrt3sSMxBhJ9UwIJ5fnK864ZgvDn+xwUom1uaw30wARwLjr6aWd/Cbbo0agBZafKmDV
+	 cPGkiROh/Bncj10ytgyHnurAWRXfGBCScF3SH0hdKnZtY2+R94GNyC1Tz/bEuDH+i5X7J
+	 ufSfvW7Lgr3w46EjQprnzy2G6pcNmmep9cCRluFC1c5dQpmPa1aU1cXezrwFxMNxhwg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WFklkOmF;
-	arc=fail smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGai9Wiv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB8B606A322
-	for <linux-sctp@vger.kernel.org>; Tue,  1 Dec 2026 22:28:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EB8B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A646F606A31A
+	for <linux-sctp@vger.kernel.org>; Tue,  1 Dec 2026 22:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A646F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WFklkOmF
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so5040615b3a.1
-        for <linux-sctp@vger.kernel.org>; Tue, 01 Dec 2026 14:28:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796164119; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGai9Wiv
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a06e79e152so5995744b3a.0
+        for <linux-sctp@vger.kernel.org>; Tue, 01 Dec 2026 14:53:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796165612; cv=none;
         d=google.com; s=arc-20260327;
-        b=IPIkU3VyDqnPGkbuZYzca1LPJ0F3rN6HoZe5P2j4CFHER8TKN/PQZrdLTU7lFY/ynd
-         EiPO+gzRBZ9hQUykPgtMNsDuZf4fgkQo1N8NkCf71Nsx/6HMzd7kEZZo1bRfudaqOCSi
-         kwOJQCKoF9yG5fVnimTUlmZS/MA62yaJA/hX2I9pmGWV7FWqTThfy4NtBzlYCezF4q69
-         3lfrOsrzhwIBwlp30hFM9pjanuZmH2lz0P4xPhz9ZDk9cHTQf0P3ovrhrVrEhQz2IaAZ
-         tpVEjVEYeG5QuomNdd7iondic8eBPv3/nXUY6oezQUvDd4XaAF98krvYVnbSy0V2muoj
-         Dr8A==
+        b=DqkAvgkxYs5tSYeDf5HNXcjKw1znYeaa5EZsO1lICNbgmCdEoE12BdBSBWYJ6qVp1L
+         D7b9oTfb4Qh9IecwbolyhGWhf5zJFrcvbW5kAmCQS6scSJNWt+C7P6IDA3jfJEiND2C6
+         CrWul0SRpNfkuqcun9sr/audCrB/6ZMqXTHtcdVK/4DCEp2rDA4RyVddjRf7qynGNsYW
+         8lDXVc9gt3xl+et3IuDr+Gkx+qTQsiM/k7DjkZJRR9muYD1knKhBIKwmfvzCoPLadOdl
+         8zLO2NlQh3Xzvi1MG5kxF0uDRz7/yLr1MDAVMfMyMpff62dKErqCdmMI8KIq0F2vrnkx
+         6GcQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=W8YxsV6c9ZqqlECMexsqg/JoqMOkgfs92DDy3F2xywc=;
-        fh=EUdD8oTeUCHh2gq8SHiCWg7ZSt7+8D+tCocAXB5uwa4=;
-        b=k+QB7xr3VKrvOHczp2k/869YpaKnjZg8jsBkO5Tg0NGlhp+xF5ro3ey/Bqh4ynAcr7
-         mjUR3z+HrZVakCAUFuwy1vCuh7o8anZdlfmUPc+s1cEEFn7+TEaUlKBb96Uao7EMPDC6
-         NCicqIQj9rErsHA8Mhmr93p9tECzxcH9ll6BBjVlCQl3lQSYTpeW5B17nI9A1iGdyFwa
-         H9eTYSLhdwVc+S+M3OapE4y5ANMiz/jbiXMuBmPQT7JrxhesAybaYPhDYBmFCjJ0t5SW
-         v8OQ8WqzW91Oi9y5eVFnLlU8K9yWlfVlLzc+iuTHwoVUTOi6gqNBxeWdC+pPV4st2ZWh
-         xQsg==;
+        bh=rsHsq2Uw2UijjqKpeZghR32kLvXB0/gLtS66juNDMIc=;
+        fh=g0fiTyqbaUIm8uvlmjVBxR141TvG4Gz/4XQyxX9BOZI=;
+        b=TOVRcpIo1+JZLP9npxWJvp4nslgOymeF39IA/DpXMynirdNE4frlQpa2pN/fBHqcsd
+         mCyPVz5F2+ogVbL1+cFVzO6qvRYCStILDSgJOfdMT4XLtusnl1aLvCGTQcoqYh2mMCBk
+         pqagAc5CxjaDaswZERXjFU3jtulabs6LHeSysQB0dQK/oFAz7OdyvTHpxnoqfuTZyZju
+         kACh4G8+OTUodXZrgWRD1MkSAiHNEtPGJ2baQY/ANYYeOXatwmJcan9/PHsWY3WzvM0w
+         tu8NPn7+GWUMOoztVj1BfWNiB4D17vblQGNaWMfsXD3Lj4wTSIFMLbLBnWA+bcLqnx8Q
+         VlwQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796164119; x=1796768919; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796165612; x=1796770412; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=W8YxsV6c9ZqqlECMexsqg/JoqMOkgfs92DDy3F2xywc=;
-        b=WFklkOmFEUfdF7t6e6bLZ0G41Wq1b+qzWpvjr8/i2HTUbhiSWlv+QINbeIqIuSV3/3
-         DVfn9eYGOCOLOwxG40T7I2EdlrvYDapUH2um2gMl+Hp9y9sefsnwAyZDZdjLCplXI85x
-         FtUbg9iekYXp5xQI1f2jnS+imMyz5PYnJSwe7YSsUnllFGVIM2lJ1oJ6DryGe28DjRd6
-         Av1N0tJYWToXxoMFwBuy1XwjKma9/8+PLNws+GKe6W+BVos4TK/QdBZcSRhFDu/yYCPK
-         CLK1yLRWx4pHiol0QmWYKOA2cpPP8DJMLftQJOS3vwUGijgDuVnmvvC4qnMkBO1ieRiA
-         6l5A==
+        bh=rsHsq2Uw2UijjqKpeZghR32kLvXB0/gLtS66juNDMIc=;
+        b=sGai9WivFa9rTPPANwIJDCRoPj+6eLa1/MQmc7R/ePU69HdQwjhIaU62XiygW8nWcK
+         zl6Fle8561C+mVRR4ctvaCLmk/bRpCLytroDT69Hx5xutBaHl831SzI4C9Mk259dt4ht
+         yb7JFAe1X1hLUHruLDr7LSetbD3EygrZiwHyGNIdf3BP3I0phVwBHTBkWbJ+CIhFUTiy
+         eu7bHP0V1aNsa/Jd9jiXgihnQHl5JUhOtz3bzi2L2yF7YGVgxyYwb1ZuMqu3l6HydNvI
+         KeN1sROPUfy0ekJUBxlV0OZEVkXV6j35BM9K2bSTmZ4JbeawettzL6ksu56oab+DtGpA
+         VBcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164119; x=1796768919;
+        d=1e100.net; s=20260707; t=1796165612; x=1796770412;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=W8YxsV6c9ZqqlECMexsqg/JoqMOkgfs92DDy3F2xywc=;
-        b=hY+xPKsVHtLn+3gvICFn0CX3n+0bj0D1wsyncygH/S/TYVvfaHHsZc8SR8AHqiojfM
-         qAg+UUyw14rkynk99rnSqU67THNqFVEY+lNAFS6L3lxAY9/bM7DnYJNV/0gMzrS4QKmD
-         76n4Mg33LVOOc+Qiq/1TTD2G4xhFPZXGgdJ/D5iNrht+Vyq9GqMrqlCoPze90+XXAfHX
-         7oxJ4Mm5aA3yuoOn9P6YDjwKbbrOTVPWpQ66ODtTiprjzdHf/s6XAmu1O38fpA7wtkQJ
-         ZNSZslkJTH1vyYUAmPTr8V7egeGTWGRbidMtzhKycfvfXsInJdWkbNYIZnVRVjtuQomr
-         cdQg==
-X-Forwarded-Encrypted: i=1; AL+hErFOJvUzq+UYnqMqoBFWT/WF7jWdPr3RFXk0Szaa9wl8iUK77diW5Puzrlq4NVSPjkbtDPcqUCkbqq1t@vger.kernel.org
-X-Gm-Message-State: APuU4Z8VraCdrT7cvVP014jDu9abBwuD5pj72Dt8042UXnA/jGRURpwi
-	/kTbZ4QDIarLcmk1fZPAIU9Wzo9dqDFsY4wqh5zGEPHY9V79sWMqY+/mPeKgG65hsfvrveCspAn
-	TCmpKEls4V5jDS4Ye2o47ehRtiTvTOws=
-X-Gm-Gg: AZFdTZctiW2H7healf0/+uwxlbEvyZliaiM732amrqY1p/gBSz1rfh34zBgdEzc21Cd
-	F1F7s2WNZwjvx7vpHT65y0col8+oMDlR/MX0IFUfElwCXjQFKcCsjGeGMQ+QRqojfWe3Ftl5F71
-	gGfLIEbG569Itq542K/5VcsVFiD8NG8Yrf2LiyjIjm5ID1Os0ilSlpnjL+LF5KYDRhH8w+nsGAv
-	DxMisgIMYgbiyFbxBWfw6XcqxZC8oRGToJB066xyEowM2WnGWVkfYs4PLaNquNzUgbauWD6vxgD
-	FYG3sbqY7plUNo90eyB/H6AAK/0UPZixLajtB7pNz8LPasZFCbtzhVc8y3GMVSpGo2NJTw5PPS/
-	RnPum2S9o97b63PS+8/+Zbtj7hj2uiX+uClRYK1ivsQY7iVAOS4Cqf+Oq4Yj/5NcOEppkXWxfIl
-	5KYmIqQtH6/uPfSK+wQZjSZPQ/GNl1pSzogqU=
-X-Received: by 2002:a05:6a20:b208:b0:408:3c1f:586b with SMTP id
- adf61e73a8af0-4083c1f5a97mr19157977637.68.1796164119401; Tue, 01 Dec 2026
- 14:28:39 -0800 (PST)
+        bh=rsHsq2Uw2UijjqKpeZghR32kLvXB0/gLtS66juNDMIc=;
+        b=ki1X3MOAek97a6dWSm0w3uDmAwZpJ6i2u6J/hNC6Tb68c1rSbX3KPY+Zh9WuODtFiL
+         W/f/zVGF+sfrrNO8y3X56NkhKNU+aUkGVq2PXmgl7nVpT3uwxuLva0GfehFzpwJEi6vE
+         alPdhQX1TqjhZXXO3qmbPRQdPC07P4PpcG/KN6ig2Z4KSu/3VlARvXFgfx0OJ41vyw6Z
+         WJZtCWEbkXTN3xR2SKBDW06MCf6il2SluTN22yT40nppu7md/rbu2G9C30vgT2jbWsV9
+         WTXAE8WoCV7Iy9K8NjDMCug3ru4SR0ows6uJsLRB5EWVJ7ocEA7y6AkY10uhfzEVZEpK
+         3tQA==
+X-Forwarded-Encrypted: i=1; AL+hErHMilAo2pGPhRMN5tK8JOCxRKyn4h/KghlNSpveDPJNcbc//9D847Sz0MvbLP0Y2PdxWD0HbCZhL0b+@vger.kernel.org
+X-Gm-Message-State: APuU4Z/sZRZcHwiV17JqEFS65viSb/QsWcg2lnALnM06px3EgFESSrH2
+	5mC4ywfN/qhE29jNlXsZc0TJLLKDR3orM+XWng79rThwxS17lOCTF/OzFnnCdBVfcl1M7Deq+gi
+	jKfc1qChanuHWTWoDhi/PtPmymnwHbxc=
+X-Gm-Gg: AZFdTZfbF0gpL5v43G0lDQQmH2m4lhiU1O2zEFW3EW3t6fnN4rpLHlqFWQPlRnwV1HE
+	hEVVOA7j7NRxfuUS/BdAs+w1ic6o3CuNHM/SaHjYxyNvSWdlYdYIQ017QNLhSlhlP82nby+fEl1
+	pZWFXO+dgLoexRG3L3wJXeF9QV/BDSqoy2gG0kQAsv/Z2H5BJ2SfLAjsOW1efyr5FHsgjpBclAu
+	QyOTqsUC/RLzb4ac5evBXQYhZKc0+QG3IwSv2ZdgXvD3yn8BQetclBgXo6Og/r9gD05slhlIQBp
+	e0uFvkaCppgpMnJDn1OFqXd9lA1H8gic0WlGB9NF/5Cje6au2cZLULXYtvOcEQW4iUsnbTCjdoZ
+	Ph7DJ4vuLcjD733ilukBVYzTKK2DGIFwif7Z7JgreTgrpfcP6zq15JFbZqShN0ER3GBCOhfYDTT
+	Kyqsoii2Ia/Djj8fXVVZIi3j6u5dJd9DJAYBQ=
+X-Received: by 2002:a05:6a20:da12:b0:3fa:db87:fc3f with SMTP id
+ adf61e73a8af0-4014e35c579mr35439901637.84.1796165611808; Tue, 01 Dec 2026
+ 14:53:31 -0800 (PST)
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -105,29 +105,29 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127065017.2922776-1-bsdhenrymartin@gmail.com> <179585217768.3135.9630756221208198819@kernel.org>
-In-Reply-To: <179585217768.3135.9630756221208198819@kernel.org>
+References: <179606760834.392646.8338794156534192538@gmail.com> <179615438903.3146.1656176944205841909@kernel.org>
+In-Reply-To: <179615438903.3146.1656176944205841909@kernel.org>
 From: Xin Long <lucien.xin@gmail.com>
-Date: Tue, 1 Dec 2026 17:28:27 -0500
-X-Gm-Features: Aa3M54qSawIB8XiaoSPQsufam4tGk2BonyPYaq5orWz05I5P0R1tZVZWcSM0eRY
-Message-ID: <CADvbK_eeeRC7ufjsXE6KaabW71DkomZR6vG_-pkde0B-ptjikA@mail.gmail.com>
-Subject: Re: [PATCH net] sctp: don't count pending-deleted addresses as
- survivors on bindx del
+Date: Tue, 1 Dec 2026 17:53:20 -0500
+X-Gm-Features: Aa3M54rk6OtST7A5B9DKjm2qH6h_L1hot0_ZosK23MNBtSxawLqco8dZ3394k5M
+Message-ID: <CADvbK_cQse-H8XYW6kbb2h1cuG4rbJFbuaZLRsPohzPp5bvhrw@mail.gmail.com>
+Subject: Re: [PATCH net v5] sctp: fail the association when the INIT-ACK
+ cannot be processed
 To: netdev-bot+sashiko@kernel.org
-Cc: bsdhenrymartin@gmail.com, marcelo.leitner@gmail.com, 
-	vladislav.yasevich@hp.com, davem@davemloft.net, kuba@kernel.org, 
-	pabeni@redhat.com, edumazet@kernel.org, horms@kernel.org, 
-	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Cc: kyuwoncho18@gmail.com, marcelo.leitner@gmail.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	willemb@google.com, junvyyang@tencent.com, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 2:49=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
+On Tue, Dec 1, 2026 at 2:46=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
+e:
 >
-> Thank you for your contribution! Sashiko AI review found 3 potential
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issue(s) to consider.
 >
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 1
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 0
 >
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -137,219 +137,183 @@ k
 y
 > (one such reply per series is enough).
 >
-> - [High] The patch only partly closes the bug class it claims to fix.
-> - [Medium] The patch sends a second delete into the keep-last branch of
->   sctp_send_asconf_del_ip() (net/sctp/socket.c:863-896) while the first=
+> - [High] The fix is incomplete.
+> - [Medium] Every sctp_process_init() failure in sctp_sf_do_5_1C_ack()
+>   (net/sctp/sm_statefuns.c, around lines 606-613) is now reported as an=
 =E2=80=A6
-> - [Low] Two comments no longer match the patched code: - The header
->   comment of sctp_find_unmatch_addr() (net/sctp/bind_addr.c:429-431)=E2=
-=80=A6
 >
 > --
 >
-> sctp: don't count pending-deleted addresses as survivors on bindx del
+> sctp: fail the association when the INIT-ACK cannot be processed
 >
-> This patch makes sctp_find_unmatch_addr() skip entries that are already
-> marked SCTP_ADDR_DEL. Two bindx deletes in a row, with unacknowledged
-> ASCONFs, should then no longer be able to empty the association's bind
-> address list. When no undeleted survivor is left, the keep-last handling
-> in sctp_send_asconf_del_ip() is used instead.
+> This patch calls sctp_process_init() and sctp_auth_asoc_init_active_key()
+> directly from sctp_sf_do_5_1C_ack() instead of queueing them as side-effe=
+ct
+> commands. If either step fails, the association is aborted with
+> sctp_stop_t1_and_abort(). The now unused SCTP_CMD_PEER_INIT and
+> SCTP_CMD_ASSOC_SHKEY commands are removed.
 >
-> > diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
-> > index 31737f144c7f0..e20006b9f12e4 100644
-> > --- a/net/sctp/bind_addr.c
-> > +++ b/net/sctp/bind_addr.c
-> > @@ -445,6 +445,12 @@ union sctp_addr *sctp_find_unmatch_addr(struct sct=
-p_bind_addr    *bp,
-> >        * can't change.
-> >        */
-> >       list_for_each_entry(laddr, &bp->address_list, list) {
-> > +             /* An address already being deleted cannot serve as the
-> > +              * one remaining address.
-> > +              */
-> > +             if (laddr->state =3D=3D SCTP_ADDR_DEL)
-> > +                     continue;
+> > diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> > index 6a4205de0aa69..206fa0b6cd4b8 100644
+> > --- a/net/sctp/sm_statefuns.c
+> > +++ b/net/sctp/sm_statefuns.c
+> > @@ -603,13 +603,26 @@ enum sctp_disposition sctp_sf_do_5_1C_ack(struct =
+net *net,
+> >
+> >       initchunk =3D (struct sctp_init_chunk *)chunk->chunk_hdr;
+> >
+> > -     sctp_add_cmd_sf(commands, SCTP_CMD_PEER_INIT,
+> > -                     SCTP_PEER_INIT(initchunk));
+> > +     if (!sctp_process_init((struct sctp_association *)asoc, chunk,
+> > +                            sctp_source(chunk), initchunk, GFP_ATOMIC)=
+) {
+> > +             if (err_chunk)
+> > +                     sctp_chunk_free(err_chunk);
+> > +             return sctp_stop_t1_and_abort(net, commands,
+> > +                                           SCTP_ERROR_NO_RESOURCE, ENO=
+MEM,
+> > +                                           asoc, chunk->transport);
+> > +     }
 >
-> [Severity: High]
-> Can the SCTP_ADDR_DEL mark be overwritten while its delete is still
-> queued?
->
-> The new check relies only on laddr->state. However,
-> sctp_asconf_param_success() sets the state back to SRC on a successful
-> ADD_IP ack, without checking the current state:
->
-> net/sctp/sm_make_chunk.c:sctp_asconf_param_success() {
->     ...
->         case SCTP_PARAM_ADD_IP:
->                 ...
->                 list_for_each_entry(saddr, &bp->address_list, list) {
->                         if (sctp_cmp_addr_exact(&saddr->a, &addr))
->                                 saddr->state =3D SCTP_ADDR_SRC;
->                 }
->     ...
-> }
->
-> Take an association whose list is only A(SRC). The endpoint also holds a
-> third address D, which is needed to pass the endpoint-level check in
-> sctp_bindx_rem(). The reproducer in the commit message needs the same
-> thing.
->
->   bindx ADD B
->     B is SCTP_ADDR_NEW, ASCONF1 (ADD B) sent
->   bindx DEL B
->     sctp_find_unmatch_addr() returns A
->     ASCONF2 (DEL B) queued behind ASCONF1, B marked SCTP_ADDR_DEL
->   peer acks ASCONF1
->     sctp_asconf_param_success() sets B back to SCTP_ADDR_SRC
->     ASCONF2 sent, peer holds the ack
->   bindx DEL A
->     B is SRC, so the new check doesn't skip it; B returned as survivor
->     keep-last branch skipped, ASCONF3 (DEL A) queued, A marked DEL
->   peer acks ASCONF2 and ASCONF3
->     sctp_del_bind_addr() runs for B and A, asoc list is now empty
->
-> sctp_sf_do_asconf_ack() matches acks by serial number only.
->
-> The next bindx ADD then reaches sctp_send_asconf_add_ip(). It takes the
-> first entry without checking whether the list is empty:
->
-> net/sctp/socket.c:sctp_send_asconf_add_ip() {
->     ...
->                 bp =3D &asoc->base.bind_addr;
->                 p =3D bp->address_list.next;
->                 laddr =3D list_entry(p, struct sctp_sockaddr_entry, list)=
-;
->                 chunk =3D sctp_make_asconf_update_ip(asoc, &laddr->a, add=
-rs,
->     ...
-> }
->
-> Wouldn't this hit the same NULL af dereference in sctp_make_asconf(), and
-> the same diag leak, that the commit message describes?
->
-> Could pending deletes be tracked in a way the ADD-ack path can't reset?
-> For example, sctp_asconf_param_success() could skip entries that are
-> SCTP_ADDR_DEL. Or the survivor check could look at the queued and
-> outstanding DEL params.
->
-
-This looks a legit one and makes your fix incomplete,
-please confirm and maybe fix it by adding the check:
-
-                list_for_each_entry(saddr, &bp->address_list, list) {
--                       if (sctp_cmp_addr_exact(&saddr->a, &addr))
-+                       if (sctp_cmp_addr_exact(&saddr->a, &addr) &&
-+                           saddr->state !=3D SCTP_ADDR_DEL)
-                                saddr->state =3D SCTP_ADDR_SRC;
-                }
-
-in sctp_asconf_param_success(), as suggested.
-
 > [Severity: Medium]
-> Is the keep-last branch really the same as the single-address case here?
+> sctp_process_init() returns 0 for allocation failures and also for peer
+> or policy rejections. Does this report ENOMEM for failures that have
+> nothing to do with memory?
 >
-> With this change, a second delete issued while the first DEL ASCONF is
-> still outstanding goes into the keep-last branch of
-> sctp_send_asconf_del_ip(), which does:
+Since sctp_verify_init() failure already refused the invalid params,
+using ENOMEM for sctp_process_init() failure is acceptable.
+
+> The non-memory cases are the !src_match check, sctp_process_param()
+> rejections, and the ASCONF-without-AUTH check. That last check is active
+> by default because addip_noauth is 0:
 >
->                         asoc->src_out_of_asoc_ok =3D 1;
->                         stored =3D 1;
->                         goto skip_mkasconf;
->
-> sctp_process_asconf_ack() clears that flag on any error-free ack, even if
-> asconf_addr_del_pending is still set:
->
-> net/sctp/sm_make_chunk.c:sctp_process_asconf_ack() {
+> net/sctp/sm_make_chunk.c:sctp_process_init() {
 >     ...
->         if (no_err && asoc->src_out_of_asoc_ok) {
->                 asoc->src_out_of_asoc_ok =3D 0;
->                 sctp_transport_immediate_rtx(asoc->peer.primary_path);
+>         if (!asoc->base.net->sctp.addip_noauth &&
+>             (asoc->peer.asconf_capable && !asoc->peer.auth_capable)) {
+>                 ...
+>                 goto clean_up;
 >         }
 >     ...
 > }
 >
-> Take an association with [A(SRC), B(SRC)]:
+> In those cases sctp_cmd_set_sk_err() sets sk->sk_err =3D ENOMEM on
+> non-UDP-style sockets. That value is what SO_ERROR returns after a
+> non-blocking connect(), and later sock_error() callers see it too. The
+> SCTP_ASSOC_CHANGE / SCTP_CANT_STR_ASSOC notification also carries
+> SCTP_ERROR_NO_RESOURCE.
 >
->   bindx DEL A
->     ASCONF(DEL A) sent, A marked DEL
->   bindx DEL B
->     patched sctp_find_unmatch_addr() skips A, returns NULL
->     keep-last: pending =3D B, src_out_of_asoc_ok =3D 1, B marked DEL
->   peer acks DEL A, delayed only by normal RTT
->     A removed, pending B kept (no match), src_out_of_asoc_ok cleared
+> A blocking connect() still returns ECONNREFUSED or ETIMEDOUT from
+> sctp_wait_for_connect(), because that path ignores sk_err.
 >
-> That leaves the association with [B(DEL)] and src_out_of_asoc_ok =3D=3D 0=
-.
+> The verification failure path just above reports a similar peer-caused
+> rejection as ECONNREFUSED with SCTP_ERROR_INV_PARAM. Before this patch th=
+e
+> -ENOMEM from the interpreter was dropped, T1-init kept retransmitting, an=
+d
+> the application eventually saw ETIMEDOUT.
 >
-> sctp_v4_get_dst() then rejects every candidate source address, and the
-> IPv6 version does the same:
+> The commit message says the ASCONF-without-AUTH case now aborts at once,
+> but it doesn't say that userspace will see ENOMEM / NO_RESOURCE for it.
+> Could the non-memory rejections report a different error here?
 >
->                         if (!laddr->valid || (laddr->state =3D=3D SCTP_AD=
-DR_DEL) ||
->                             (laddr->state !=3D SCTP_ADDR_SRC &&
->                             !asoc->src_out_of_asoc_ok))
->                                 continue;
+> The comment in sctp_process_init() also still says:
 >
-> sctp_packet_transmit() drops packets when tp->dst is NULL.
+>          * also give us an option to silently ignore the packet, which
+>          * is what we'll do here.
 >
-> Keep-last relies on a later bindx ADD C to recover, by sending
-> ASCONF(ADD C, DEL B). That ASCONF doesn't look like it can be sent
-> either:
+> The INIT-ACK path is the only caller with a non-temporary association,
+> and it now tears the association down instead. Should this comment be
+> updated?
 >
->   - C is SCTP_ADDR_NEW, so it can't be a source address without
->     src_out_of_asoc_ok.
->   - The transport reset block in sctp_send_asconf_add_ip() runs only when
->     asoc->src_out_of_asoc_ok is set, so it is skipped.
+> >
+> >       /* SCTP-AUTH: generate the association shared keys so that
+> >        * we can potentially sign the COOKIE-ECHO.
+> >        */
+> > -     sctp_add_cmd_sf(commands, SCTP_CMD_ASSOC_SHKEY, SCTP_NULL());
+> > +     if (sctp_auth_asoc_init_active_key((struct sctp_association *)aso=
+c,
+> > +                                        GFP_ATOMIC)) {
+> > +             if (err_chunk)
+> > +                     sctp_chunk_free(err_chunk);
+> > +             return sctp_stop_t1_and_abort(net, commands,
+> > +                                           SCTP_ERROR_NO_RESOURCE, ENO=
+MEM,
+> > +                                           asoc, chunk->transport);
+> > +     }
 >
-> Can the association do anything other than stall until the
-> retransmission limits abort it?
+> [Severity: High]
+> The commit message describes the bug as:
 >
-> The clear-on-any-ack logic is older than this patch. Still, the commit
-> message's "same as it already does for a single-address delete" relies on
-> it.
-
-asoc->src_out_of_asoc_ok must not be cleared if there's still a del-pending
-address. As there's no available src address, sctp_v4_get_dst() must use
-the new adding addr, clearing asoc->src_out_of_asoc_ok will cause that
-src addr (f) not to be used due to the check:
-
-                        if (!laddr->valid || (laddr->state =3D=3D SCTP_ADDR=
-_DEL) ||
-                            (laddr->state !=3D SCTP_ADDR_SRC &&
-                            !asoc->src_out_of_asoc_ok))
-                                continue;
-
-Please fix it by clearing it only when asoc->asconf_addr_del_pending is NUL=
-L
-in sctp_process_asconf_ack(), like:
-
--       if (no_err && asoc->src_out_of_asoc_ok) {
-+       if (no_err && asoc->src_out_of_asoc_ok &&
-+           !asoc->asconf_addr_del_pending) {
-                asoc->src_out_of_asoc_ok =3D 0;
-                sctp_transport_immediate_rtx(asoc->peer.primary_path);
-        }
+>   with the peer marked AUTH capable and asoc->shkey still NULL, a
+>   chunk that the peer wants authenticated ... takes a reference on the
+>   NULL key
+>
+> Can the COOKIE-ECHO restart and collision handlers still reach this state=
+?
+> sctp_sf_do_dupcook_a() and sctp_sf_do_dupcook_b() both call
+> sctp_sf_do_assoc_update()->sctp_assoc_update(). That function commits the
+> peer's AUTH state before it installs the key:
+>
+> net/sctp/associola.c:sctp_assoc_update() {
+>     ...
+>         asoc->peer.auth_capable =3D new->peer.auth_capable;
+>     ...
+>         kfree(asoc->peer.peer_chunks);
+>         asoc->peer.peer_chunks =3D new->peer.peer_chunks;
+>         new->peer.peer_chunks =3D NULL;
+>     ...
+>         return sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
+> }
+>
+> sctp_auth_asoc_init_active_key() can fail with -ENOMEM when
+> sctp_auth_asoc_create_secret() fails, and then asoc->shkey is never set.
+> Suppose the existing association had a non-AUTH peer, or was still in
+> COOKIE_WAIT (the dupcook_b collision case). Then shkey stays NULL while
+> auth_capable is now 1 and peer_chunks can list ABORT.
+>
+> sctp_sf_do_assoc_update() then builds an ABORT on that association right
+> away:
+>
+> net/sctp/sm_statefuns.c:sctp_sf_do_assoc_update() {
+>         if (!sctp_assoc_update(asoc, new))
+>                 return 0;
+>
+>         abort =3D sctp_make_abort(asoc, NULL, sizeof(struct sctp_errhdr))=
+;
+>     ...
+> }
+>
+> This looks like it ends at the same crash site as the KASAN report:
+>
+> sctp_make_abort()
+>   sctp_make_control()
+>     _sctp_make_chunk()
+>       sctp_auth_send_cid(SCTP_CID_ABORT, asoc) -> retval->auth =3D 1
+>     sctp_control_set_owner_w()
+>       chunk->shkey =3D asoc->shkey;  /* NULL */
+>       sctp_auth_shkey_hold(chunk->shkey);
+>
+> A remote peer can trigger this if ep->auth_enable is set locally and the
+> same GFP_ATOMIC failure that the reproducer relies on happens. The peer
+> restarts or collides with an INIT that advertises AUTH (RANDOM, HMAC-ALGO=
+,
+> and CHUNKS including ABORT), then echoes the cookie.
+>
+> Should sctp_assoc_update() commit auth_capable and peer_chunks only after
+> the key is installed? Alternatively, should the ABORT built in
+> sctp_sf_do_assoc_update() not be authenticated?
+>
+As commented in v3, this is an pre-existing issue and should be addressed
+in a separate patch.
 
 Thanks.
 
-pw-bot: cr
-
-> [Severity: Low]
-> This isn't a bug, but the header comment of sctp_find_unmatch_addr() stil=
-l
-> says:
->
-> /* Find the first address in the bind address list that is not present in
->  * the addrs packed array.
->  */
->
-> With this change the function also skips SCTP_ADDR_DEL entries. It can
-> return NULL even when an unmatched address exists.
->
-> Should this comment be updated? The same applies to the "Find one address
-> in the association's bind address list that is not in the packed array of
-> addresses" comment in sctp_send_asconf_del_ip().
+> >
+> >       /* Reset init error count upon receipt of INIT-ACK.  */
+> >       sctp_add_cmd_sf(commands, SCTP_CMD_INIT_COUNTER_RESET, SCTP_NULL(=
+));
 >
 > --
 > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261127065017.2922776-1-bsdhenrymartin%40gmail.com
+set/179606760834.392646.8338794156534192538%40gmail.com
