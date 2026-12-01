@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147201;
-	b=rHD0rT4/yzvod04VcLHWifOIJprosi+Mz03ObYNOuHTNQ8VORkeg+k4HWnHCf0JR8sTl
-	 +IQTXytzGXJPbj6Ou+AQFZ/55sR/+R5G1Akkgd4BWwpJpf2hyVma4QIOLz0dia9aRbwob
-	 AJikfMzsGtqOH6fnCQi1Cei5NKyiLCkyO1Eh3+pLd/f6GJnB3tdpwzs0D6EouBd5BU9ev
-	 ugOMLroNSAZlu3OCH5msvAUXaJk4ezPzCD6I1+wzCXdpkHKXhjjTu4bZa5WJ9ZQkGov2U
-	 PSfcpwd9qFcbvO0BSfugtWrTHWXGtvoTPfqkmIzi3hbnVWqkjjsoTDFlmpLUgt9bHYA==
+	t=1796154390;
+	b=tSJiJRtjHMH36qJIhxpQkM/FZIYvawxyI/n5dwHRRouA+MxkeIlDOpb6+TncKHdk9NH+
+	 iwwAqRt57zU0JchJaH1eIOt2Uyr1y5HxQeqb0DzInn7WYRQ5s6IWKH4Bb+jWgg30CAX2f
+	 HGuzDSAMkuKQ0vuMVrLWPfdkWkXP+08D3uJZJyEfZoBda4+FEQL1QwvrIBAPudP3SXA3M
+	 WnMcCG1iaywnsULaLljuoZsvDexcb2cCvYd7sDAf5Ska9UKaBQrOI9yZc32wzq+qXpz0F
+	 WGRC5KhO3q4OCoKFqQNkknZCJHhLF7UVlBWfKTj27eLMBbKe1DlaBl/NAaj0AbMRzGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=isiABbeCiFStd7zfxykBOdMJAViGeLMuwPwc2oA1hlg=;
-	b=NDxR2IusCzwIFzSHRbo1fZ3LGSLugf0TYZdZM11MYTkWxhYpYJOAVoCAp5WAJDYUyNlS
-	 BwOd+3xYBdq6Q12fGsVAt5nGu/e44D05qoRmo1mIEl7e+wiOZMvWZZ0hGXirRgOj4ropu
-	 4pF3aYqyTLQX8w3FIbmu+w50vVsGkD1yDn0uDj2Mx1ERXkDmgIbdw7ou4NogrAPnn/Ovx
-	 pHYuly7a9YC2qmGVPHvm6Tb67o6MfR+opmG+4XNxmP3J22SZ+OxKrsMAGs3XGy55hf6LJ
-	 or7bNqUMYneqRRReYSYfHbqPg0h2NpkhyPFhWcCfVqrwhaYy6zoCjBn6TdAPJE/llcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154390;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4xF1Xw64oHf18m3R5j1PLivnCt5WngOk09NsE9tXPlM=;
+	b=Ccw37ZlYdnjPlv4kEMDbk+esS6DQMMKI5SaQOEXgUSPNHwYG+OGVLHMJllef7gaWtf9+
+	 nyarCw0bHSBgU2PXTHLF00pCFvlTDwEk03UvFT8BAEoGAD+v18NPETUD5Exi1cd2Q6Zw6
+	 7mROvs8lzajrSCAHz5H7+gfnjYVpGlQyLes9XhY1LdqZe1cTSccuNgBSXigo3l7RJuy5I
+	 hV7mraLo877a1G25Gm33b/jJL1fQBhINF+aXaRf3XXMEs3OIxhxa2pmKSOTZN7ntayIT8
+	 3r2xubpw12Kkzy7JWsiEP0BinuzCgYgY0cLnYd04Lv2sA18smua/dmU6qd9XVRXBq3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JXZXaBuG;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKWXsNGv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3A6606A325
-	for <linux-sctp@vger.kernel.org>; Tue,  1 Dec 2026 17:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E3A6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC0F606A68B;
+	Tue,  1 Dec 2026 19:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JXZXaBuG
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a0f79047so13355181eec.1
-        for <linux-sctp@vger.kernel.org>; Tue, 01 Dec 2026 09:46:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796147201; x=1796752001; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=isiABbeCiFStd7zfxykBOdMJAViGeLMuwPwc2oA1hlg=;
-        b=JXZXaBuGD0wZg/dCw2xOxvPx8EhN13axZQxovuMfNnYpYytR5lnCZYDEBZj1dkVz5c
-         hZzwTg2/U0S6nv7vsMoJWcUQR6+WHzwbXqbfzdyDZ494HOK1KAwpXX85BG26E1HiHKTn
-         KfrhM1Fqv48Ga7A/M6QEOyAlFEtOZyhRrmoflGMFuW3B7ul9GCyaZ+a8qBTgdyHrYjPe
-         7o4R09dp6vkslHd2bm27HMC7RvflqwERVzBU10H+GXgnKuiOIwAv+3JsYPIKGv9pbP/P
-         8KqX65fyc5Gww+i4AwP2WrZx7CQc88++AavxfvifZ7k0SSLdk58z5h5mPiTLW0PRIIc7
-         y3EA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147201; x=1796752001;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=isiABbeCiFStd7zfxykBOdMJAViGeLMuwPwc2oA1hlg=;
-        b=sGgnfl7A8QTvDxqhAEMvxs6x35KUCypvVqpk1t6mr/m5UpmlJE+q6IgqkPYv1Dp4Gk
-         IIPyAYzvlspYQ/pGYiLAot1MKm3+Iw/tTVgRSruMHU82I5Ozn/8/YUZO+3EqVG88JEYf
-         gDqBXyOVq7clmb3Va8j+pseSSfywFcRafNP3B+pnvKJryjknaANq0n0wHKoU14uwvYRq
-         mtxAbx1NeXCm4a9+DdxsZRdR50ftJQKS7bTrKPdO4FYnZmQRPxtB87s2QvEbTetG/iHO
-         I/0FwbeihrW8/G2PxQmmjWkrmVY2++V7K0Tl/LCBLljuvURwR8/dOLTF+Cmex+TgGQ+t
-         3xfg==
-X-Forwarded-Encrypted: i=1; AL+hErGUt4aWZkMuXH32pYD2037BOvv6b8dN6IM82ZBpUx92Tp0RE+iHohUt50IxMARnO5kwWxd/6BaVmzAH@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Q6LSTT2Drl4Mi8pCp/ff0tdkXIVgqdjzSye4edTxEUwPfn+wj
-	k8H0anR5hzixdliCOY2QZ5Ptq9obY6ciDg8pjfX/iDVCTm8kXF55Ts3QuoOF++yowxZk/NLnCpB
-	SR5H5rqGkew==
-X-Received: from dycc21.prod.google.com ([2002:a05:693c:60d5:b0:36d:8068:9180])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:bf11:b0:368:7c2d:a612
- with SMTP id 5a478bee46e88-3856fe59b16mr36601485eec.10.1796147200114; Tue, 01
- Dec 2026 09:46:40 -0800 (PST)
-Date: Tue,  1 Dec 2026 09:44:40 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKWXsNGv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3381F00897;
+	Tue,  1 Dec 2026 19:46:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796154390;
+	bh=4xF1Xw64oHf18m3R5j1PLivnCt5WngOk09NsE9tXPlM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kKWXsNGvybJ3FT1G+X3FjnjJOnHf1iq5R2w9VcT1lT03K1eij9sh3zKvU3ByNAg/+
+	 NldI+5vYS7XYj8OnUlxqTWhLxdrmgCkptnAWbU2gUHHXFCYw8YBJ/cZB2ieVCTiGxN
+	 oFYkpH+oKiAkt4qhuyUqsVjm0rvg16FvPJqS74VufNo/WPtyzZ+FYtF722de/ImL6c
+	 bsUwQHMfPwX/phMmNm/HBxPg5mt/XxcqqQBqxwbjBRvDEuqyvrjtn8/tPseCiL5nLq
+	 9yjtbiT0koaKQwYJkEBnhlo6AmeahV7HPXsyWh0KzUD3jvve0uMU57+B4z/NYqVSko
+	 BosuwYfrNscCA==
+Subject: Re: [PATCH net v5] sctp: fail the association when the INIT-ACK
+ cannot be processed
+From: netdev-bot+sashiko@kernel.org
+To: kyuwoncho18@gmail.com
+Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ willemb@google.com, junvyyang@tencent.com, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 19:46:29 +0000
+Message-ID: <179615438903.3146.1656176944205841909@kernel.org>
+In-Reply-To: <179606760834.392646.8338794156534192538@gmail.com>
+References: <179606760834.392646.8338794156534192538@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -75,324 +63,174 @@ List-Subscribe: <mailto:linux-sctp+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201174440.1437470-1-irogers@google.com>
-Subject: [PATCH net v2] sctp: Fix uninitialized new_value in custom sysctl handlers
-From: Ian Rogers <irogers@google.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-proc_sctp_do_rto_min(), proc_sctp_do_rto_max(), proc_sctp_do_auth(),
-proc_sctp_do_udp_port(), and proc_sctp_do_probe_interval() point
-tbl.data at an uninitialized stack variable new_value before calling
-proc_dointvec() on writes.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-proc_dointvec() can return 0 without writing to tbl.data, for example on
-a zero-length write (*lenp == 0) or a write at a non-zero file offset
-ignored by proc_first_pos_non_zero_ignore(). When that happens,
-proc_sctp_do_auth() stores uninitialized stack bytes into
-net->sctp.auth_enable and sctp_sk(sk)->ep->auth_enable (leaking them on
-the next read), while the remaining handlers validate and apply
-uninitialized stack bytes if they happen to fall in range.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Address all five handlers without introducing data races or stale
-writebacks on ignored writes:
-- Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-  proc_dointvec_minmax(), which validates against extra1/extra2 and
-  leaves the target unchanged on ignored writes.
-- In proc_sctp_do_auth() and proc_sctp_do_probe_interval(), return early
-  on reads (!write), initialize old_value and new_value via READ_ONCE(),
-  and only update the sysctl with WRITE_ONCE() when new_value !=
-  old_value.
-- In proc_sctp_do_udp_port(), return early on reads (!write) and hold
-  sctp_sysctl_mutex across new_value = net->sctp.udp_port and
-  proc_dointvec(), writing back with WRITE_ONCE() only when new_value
-  changed.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Converting other readers of these net->sctp fields outside sysctl.c to
-READ_ONCE() is left for a separate change.
+- [High] The fix is incomplete.
+- [Medium] Every sctp_process_init() failure in sctp_sf_do_5_1C_ack()
+  (net/sctp/sm_statefuns.c, around lines 606-613) is now reported as an…
 
-Discovered via Clang's -Wconditional-uninitialized on an x86_64
-allyesconfig build; Gemini assisted with triaging the warning, drafting
-the fix and commit message, and writing the QEMU test scripts. Without
-this patch on an unmodified kernel booted in QEMU (built with
-CONFIG_INIT_STACK_NONE=y, no kernel modifications or error injection), a
-zero-length write:
+--
 
-  fd = os.open("/proc/sys/net/sctp/auth_enable", os.O_WRONLY)
-  os.write(fd, b"")
+sctp: fail the association when the INIT-ACK cannot be processed
 
-corrupted auth_enable from 0 to -29894, and the same zero-length write
-or os.pwrite(fd, b"1\n", 1) returned -EINVAL on rto_min, rto_max,
-udp_port, and plpmtud_probe_interval.
+This patch calls sctp_process_init() and sctp_auth_asoc_init_active_key()
+directly from sctp_sf_do_5_1C_ack() instead of queueing them as side-effect
+commands. If either step fails, the association is aborted with
+sctp_stop_t1_and_abort(). The now unused SCTP_CMD_PEER_INIT and
+SCTP_CMD_ASSOC_SHKEY commands are removed.
 
-Build-tested with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized.
-Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-CONFIG_KCSAN_STRICT=y, and CONFIG_PROVE_LOCKING=y: all five sysctls
-preserve their values across zero-length and non-zero-offset writes,
-reject out-of-range and negative inputs, and pass concurrent
-read/write/ignored-write stress with no KCSAN or lockdep reports in
-SCTP. Also ran tools/testing/selftests/net/sctp_vrf.sh (all 24 IPv4 and
-IPv6 tests passed).
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index 6a4205de0aa69..206fa0b6cd4b8 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -603,13 +603,26 @@ enum sctp_disposition sctp_sf_do_5_1C_ack(struct net *net,
+>  
+>  	initchunk = (struct sctp_init_chunk *)chunk->chunk_hdr;
+>  
+> -	sctp_add_cmd_sf(commands, SCTP_CMD_PEER_INIT,
+> -			SCTP_PEER_INIT(initchunk));
+> +	if (!sctp_process_init((struct sctp_association *)asoc, chunk,
+> +			       sctp_source(chunk), initchunk, GFP_ATOMIC)) {
+> +		if (err_chunk)
+> +			sctp_chunk_free(err_chunk);
+> +		return sctp_stop_t1_and_abort(net, commands,
+> +					      SCTP_ERROR_NO_RESOURCE, ENOMEM,
+> +					      asoc, chunk->transport);
+> +	}
 
-Fixes: 4f3fdf3bc59c ("sctp: add check rto_min and rto_max in sysctl")
-Fixes: b14878ccb7fa ("net: sctp: cache auth_enable per endpoint")
-Fixes: 046c052b475e ("sctp: enable udp tunneling socks")
-Fixes: d1e462a7a5f3 ("sctp: add probe_interval in sysctl and sock/asoc/transport")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
+[Severity: Medium]
+sctp_process_init() returns 0 for allocation failures and also for peer
+or policy rejections. Does this report ENOMEM for failures that have
+nothing to do with memory?
 
-Notes:
-    v2:
-      - Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-        proc_dointvec_minmax() (Xin Long).
-      - Return early on reads (!write), use READ_ONCE()/WRITE_ONCE() with
-        new_value != old_value gating in proc_sctp_do_auth() and
-        proc_sctp_do_probe_interval(), and hold sctp_sysctl_mutex across
-        new_value initialization and proc_dointvec() in
-        proc_sctp_do_udp_port() (Willem de Bruijn, Xin Long).
-      - Reproduced the unpatched stack leak/-EINVAL in QEMU with
-        CONFIG_INIT_STACK_NONE=y and verified the fix under
-        CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y, and
-        tools/testing/selftests/net/sctp_vrf.sh.
-    
-    v1: https://lore.kernel.org/r/20261119170342.1508789-1-irogers@google.com
+The non-memory cases are the !src_match check, sctp_process_param()
+rejections, and the ASCONF-without-AUTH check. That last check is active
+by default because addip_noauth is 0:
 
- net/sctp/sysctl.c | 150 +++++++++++++++-------------------------------
- 1 file changed, 48 insertions(+), 102 deletions(-)
+net/sctp/sm_make_chunk.c:sctp_process_init() {
+    ...
+	if (!asoc->base.net->sctp.addip_noauth &&
+	    (asoc->peer.asconf_capable && !asoc->peer.auth_capable)) {
+		...
+		goto clean_up;
+	}
+    ...
+}
 
-diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
-index 2b94c211427d..51ab1df526d9 100644
---- a/net/sctp/sysctl.c
-+++ b/net/sctp/sysctl.c
-@@ -45,10 +45,6 @@ static unsigned long max_autoclose_max =
- 
- static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 				 void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write, void *buffer,
--				size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write, void *buffer,
- 				 size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
-@@ -98,7 +94,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_min,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_min,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = SYSCTL_ONE,
- 		.extra2         = &init_net.sctp.rto_max
- 	},
-@@ -107,7 +103,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_max,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_max,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = &init_net.sctp.rto_min,
- 		.extra2         = &timer_max
- 	},
-@@ -419,62 +415,6 @@ static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 	return proc_dostring(&tbl, 0, buffer, lenp, ppos);
- }
- 
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_min);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_min;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_min = new_value;
--	}
--
--	return ret;
--}
--
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_max);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_max;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_max = new_value;
--	}
--
--	return ret;
--}
--
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
- 				   void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -489,22 +429,24 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
- 			     void *buffer, size_t *lenp, loff_t *ppos)
- {
- 	struct net *net = container_of(ctl->data, struct net, sctp.auth_enable);
-+	int old_value, new_value, ret;
- 	struct ctl_table tbl;
--	int new_value, ret;
-+
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
-+	old_value = READ_ONCE(net->sctp.auth_enable);
-+	new_value = old_value;
- 
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.auth_enable;
-+	tbl.data = &new_value;
- 
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0 && new_value != old_value) {
- 		struct sock *sk = net->sctp.ctl_sock;
- 
--		net->sctp.auth_enable = new_value;
-+		WRITE_ONCE(net->sctp.auth_enable, new_value);
- 		/* Update the value in the control socket */
- 		lock_sock(sk);
- 		sctp_sk(sk)->ep->auth_enable = new_value;
-@@ -525,36 +467,37 @@ static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write,
- 	struct ctl_table tbl;
- 	int ret, new_value;
- 
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
-+	tbl.data = &new_value;
- 
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.udp_port;
--
-+	mutex_lock(&sctp_sysctl_mutex);
-+	new_value = net->sctp.udp_port;
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		struct sock *sk = net->sctp.ctl_sock;
--
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		mutex_lock(&sctp_sysctl_mutex);
--		net->sctp.udp_port = new_value;
--		sctp_udp_sock_stop(net);
--		if (new_value) {
--			ret = sctp_udp_sock_start(net);
--			if (ret)
--				net->sctp.udp_port = 0;
-+	if (ret == 0) {
-+		if (new_value > max || new_value < min) {
-+			ret = -EINVAL;
-+		} else if (new_value != net->sctp.udp_port) {
-+			struct sock *sk = net->sctp.ctl_sock;
-+
-+			WRITE_ONCE(net->sctp.udp_port, new_value);
-+			sctp_udp_sock_stop(net);
-+			if (new_value) {
-+				ret = sctp_udp_sock_start(net);
-+				if (ret)
-+					WRITE_ONCE(net->sctp.udp_port, 0);
-+			}
-+
-+			/* Update the value in the control socket */
-+			lock_sock(sk);
-+			sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
-+			release_sock(sk);
- 		}
--
--		/* Update the value in the control socket */
--		lock_sock(sk);
--		sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
--		release_sock(sk);
--		mutex_unlock(&sctp_sysctl_mutex);
- 	}
-+	mutex_unlock(&sctp_sysctl_mutex);
- 
- 	return ret;
- }
-@@ -564,23 +507,26 @@ static int proc_sctp_do_probe_interval(const struct ctl_table *ctl, int write,
- {
- 	struct net *net = container_of(ctl->data, struct net,
- 				       sctp.probe_interval);
-+	int old_value, new_value, ret;
- 	struct ctl_table tbl;
--	int ret, new_value;
-+
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
-+	old_value = READ_ONCE(net->sctp.probe_interval);
-+	new_value = old_value;
- 
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.probe_interval;
-+	tbl.data = &new_value;
- 
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0) {
- 		if (new_value && new_value < SCTP_PROBE_TIMER_MIN)
- 			return -EINVAL;
- 
--		net->sctp.probe_interval = new_value;
-+		if (new_value != old_value)
-+			WRITE_ONCE(net->sctp.probe_interval, new_value);
- 	}
- 
- 	return ret;
+In those cases sctp_cmd_set_sk_err() sets sk->sk_err = ENOMEM on
+non-UDP-style sockets. That value is what SO_ERROR returns after a
+non-blocking connect(), and later sock_error() callers see it too. The
+SCTP_ASSOC_CHANGE / SCTP_CANT_STR_ASSOC notification also carries
+SCTP_ERROR_NO_RESOURCE.
+
+A blocking connect() still returns ECONNREFUSED or ETIMEDOUT from
+sctp_wait_for_connect(), because that path ignores sk_err.
+
+The verification failure path just above reports a similar peer-caused
+rejection as ECONNREFUSED with SCTP_ERROR_INV_PARAM. Before this patch the
+-ENOMEM from the interpreter was dropped, T1-init kept retransmitting, and
+the application eventually saw ETIMEDOUT.
+
+The commit message says the ASCONF-without-AUTH case now aborts at once,
+but it doesn't say that userspace will see ENOMEM / NO_RESOURCE for it.
+Could the non-memory rejections report a different error here?
+
+The comment in sctp_process_init() also still says:
+
+	 * also give us an option to silently ignore the packet, which
+	 * is what we'll do here.
+
+The INIT-ACK path is the only caller with a non-temporary association,
+and it now tears the association down instead. Should this comment be
+updated?
+
+>  
+>  	/* SCTP-AUTH: generate the association shared keys so that
+>  	 * we can potentially sign the COOKIE-ECHO.
+>  	 */
+> -	sctp_add_cmd_sf(commands, SCTP_CMD_ASSOC_SHKEY, SCTP_NULL());
+> +	if (sctp_auth_asoc_init_active_key((struct sctp_association *)asoc,
+> +					   GFP_ATOMIC)) {
+> +		if (err_chunk)
+> +			sctp_chunk_free(err_chunk);
+> +		return sctp_stop_t1_and_abort(net, commands,
+> +					      SCTP_ERROR_NO_RESOURCE, ENOMEM,
+> +					      asoc, chunk->transport);
+> +	}
+
+[Severity: High]
+The commit message describes the bug as:
+
+  with the peer marked AUTH capable and asoc->shkey still NULL, a
+  chunk that the peer wants authenticated ... takes a reference on the
+  NULL key
+
+Can the COOKIE-ECHO restart and collision handlers still reach this state?
+sctp_sf_do_dupcook_a() and sctp_sf_do_dupcook_b() both call
+sctp_sf_do_assoc_update()->sctp_assoc_update(). That function commits the
+peer's AUTH state before it installs the key:
+
+net/sctp/associola.c:sctp_assoc_update() {
+    ...
+	asoc->peer.auth_capable = new->peer.auth_capable;
+    ...
+	kfree(asoc->peer.peer_chunks);
+	asoc->peer.peer_chunks = new->peer.peer_chunks;
+	new->peer.peer_chunks = NULL;
+    ...
+	return sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
+}
+
+sctp_auth_asoc_init_active_key() can fail with -ENOMEM when
+sctp_auth_asoc_create_secret() fails, and then asoc->shkey is never set.
+Suppose the existing association had a non-AUTH peer, or was still in
+COOKIE_WAIT (the dupcook_b collision case). Then shkey stays NULL while
+auth_capable is now 1 and peer_chunks can list ABORT.
+
+sctp_sf_do_assoc_update() then builds an ABORT on that association right
+away:
+
+net/sctp/sm_statefuns.c:sctp_sf_do_assoc_update() {
+	if (!sctp_assoc_update(asoc, new))
+		return 0;
+
+	abort = sctp_make_abort(asoc, NULL, sizeof(struct sctp_errhdr));
+    ...
+}
+
+This looks like it ends at the same crash site as the KASAN report:
+
+sctp_make_abort()
+  sctp_make_control()
+    _sctp_make_chunk()
+      sctp_auth_send_cid(SCTP_CID_ABORT, asoc) -> retval->auth = 1
+    sctp_control_set_owner_w()
+      chunk->shkey = asoc->shkey;  /* NULL */
+      sctp_auth_shkey_hold(chunk->shkey);
+
+A remote peer can trigger this if ep->auth_enable is set locally and the
+same GFP_ATOMIC failure that the reproducer relies on happens. The peer
+restarts or collides with an INIT that advertises AUTH (RANDOM, HMAC-ALGO,
+and CHUNKS including ABORT), then echoes the cookie.
+
+Should sctp_assoc_update() commit auth_capable and peer_chunks only after
+the key is installed? Alternatively, should the ABORT built in
+sctp_sf_do_assoc_update() not be authenticated?
+
+>  
+>  	/* Reset init error count upon receipt of INIT-ACK.  */
+>  	sctp_add_cmd_sf(commands, SCTP_CMD_INIT_COUNTER_RESET, SCTP_NULL());
+
 -- 
-2.56.1.839.g22a8290db9-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179606760834.392646.8338794156534192538%40gmail.com
