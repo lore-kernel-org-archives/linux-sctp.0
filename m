@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796092905;
-	b=NIvIIlzawqacvb6pqbU2ElyvzHYDX8lz5CRUtBJUdyiy59QSD3mP7AV5JGIcjrVxkPth
-	 12ySH5PC7tgqVUa39NZTPTeI5LT0XXCWUbyf3LTCmGMpaTYp8W3zvajELQF5ZHufPTWOk
-	 vAg5Ca8IQQV/eKBphVdQ0Ptd401K+1Pk+UP5k+xACNSwMQ1ysRkMbp3sHT8b5AZuvf2Yz
-	 TZ9hqRVixNTZIVZK9SggzGYABqne9ufSfw10G5pDNR5ppzellzBnKzFNrz1bSeaD9ftwg
-	 n5QB/GeQ10Cg/OBEx3HkB0toIWK/qfVy1YOUM/rKwlOLM207al8HR/gvgOVwW/lDKEg==
+	t=1796093073;
+	b=GyLobxQl7gucP5s0sGe9w0siG/Xn7xLer8palryTERqo9+IhsAw41lJIVnHCV2EmHfFi
+	 IXuiMR4WGeodoDr18bspHikbzBhgS/nZFkzgTwYwof6Pz19uC6EUKc3UTAymRMMpliT2h
+	 mw8eFCXal3IQ7mSNVl7M39vE0V0TL+m6poSrYjwWtEZdIGIHbS6sYd/U8X/8k3jZMwVj4
+	 2TG+0syaPl6JBLXCHYAmzLYPLCAxYHttty9GkeTIwnfsuMfrlzYIOnD/kB6AYZZ+DDFtB
+	 WQMp1gPnM5E3iT3VpR8c+XKOcos8/cxR8jIeNlQbGn+GC5l7kQwmiuuBHjXdA1Vc/rw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=or4Nfa6aP/IxpUA71n8eOhQwTrVm/Hvz7/ZY7srVPdc=;
-	b=dgYkLchp1PaU5JhZpG13x5IWdXCkv2j/1jiqVUNS+p9Rn0hVqPM45t1X8GnSk+uYPebm
-	 eD2F3d81QlWkDM/GBSTAcOxqUe83W/cpDIVEIY2D6jieEDDL2ymGKb/YQIfJWWoCFNk+I
-	 G+5NvqUSo8HNeAdhPdOgm5DIoevysgGK4SbUlzxGnGMWF3CRExs7C0GpHojg76rbcouX9
-	 yhxw2bpFul6jz7PCyw8RWI8ER/4dXIlFqncYo5FIAHdudIA+FU1LKcSw42pLfLk1ZrW8h
-	 JENJQrUui3fIV3WwJpW1EVhLBbzs6msWla5A5PzslpV+U1Cv/wVV+G24o9JsYivknhw==
+	bh=a0JpcHIEfOFbXRpRSjKllhV8mPUYk38xoen/bmJCX6Q=;
+	b=Qh67X3GRSLNiva0JaWwwda1wO9nCP3dHl9CBDp2BEGLvOTxk5KOgRlq45OILcBRHbExH
+	 qq0yIsVLdTCCtmVjrtFalPKnGbhjlZIDDEoTLttfCkioZtoMj9KEsq/icY4VFkvBK7aqJ
+	 jkpg36ZiL2NTPYUoDn1Rfvgp195+Gev1YwhWivdnJrkVxQyWSnceKMnuqBnpzQC3pyF+w
+	 gZw7SwPilp03U6wRF8VHzuZFxaN9yWQKMnMgZaiXBuozXht5i0w1FLAFWM4HP6WHYNfIQ
+	 spg9KGdDIS+pEw8vkTbPA2b3S49izE2dC0aIu5SNfazgpnpw0lSsWJGLwl+0vC3HgUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ju0W/nXH";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHUZKKv8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27DC606A325
-	for <linux-sctp@vger.kernel.org>; Tue,  1 Dec 2026 02:41:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27DC606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BD8606A33E
+	for <linux-sctp@vger.kernel.org>; Tue,  1 Dec 2026 02:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BD8606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ju0W/nXH
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so6644453b3a.1
-        for <linux-sctp@vger.kernel.org>; Mon, 30 Nov 2026 18:41:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796092904; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHUZKKv8
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8a06e79e152so5405687b3a.0
+        for <linux-sctp@vger.kernel.org>; Mon, 30 Nov 2026 18:44:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796093071; cv=none;
         d=google.com; s=arc-20260327;
-        b=r8GOF6rpvEpUUzvxA8bVq09mgpJMlE6k+hpiYYYPtnIon14lilNI2f4n0GGLk4cmTr
-         ffvbKGr/Griej0XvFdgwW1Pz7zXW6H0C8av/0aDLGVIzgRc+/EcdTEfdzT64KgRytSJJ
-         jqKl6nj7zGdyIJw5Lsec5L81mSIJoFJt13wufLjZe73sMTn7x9cSafhEvxM8mxYfboBu
-         eTtyM8Pz6q5mOe8p/RkdEzPn0C2nw0+qBnxVvDEQRG0wlgCJ8Tj5kNFZdou+aG3cPHhU
-         OjR/IW9pTefAVx6yPbo5rfwFt9Os0UVz+aglGcJwxDH2AhicPgPIwEVkiKr1egV5iDPp
-         p/Eg==
+        b=nq8bP2M4UX1Ax0yhTo8NBds9SHgOI2P3b1pPl5cxv++nrtMa0Cffnc4otshjulwVQM
+         ci8uiXU/upm7V+8fzuwj5h090KmJ2+2gppyLGbsoklFoSxXRNXtArhqBR2PywJX3Ntyc
+         vQL++msUbs/lbz06O7a7g/TUz1NZpsRnMK0eFiCemlwd8u34eH2TrdzvIjUN1+YaUy/C
+         8KWZr28WXTT4C9Cxd7Y7wFuyWGVbjr6JApI69/qXQBwJEkIti2NolKL7PDD9ZuoVJimO
+         7LuHiKyRyswr2sT7Z1E4rAXmbO2I4Z0SjVejHoyFDB3WQ74qeA/Khyj67jA8I7grphFp
+         APaw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=or4Nfa6aP/IxpUA71n8eOhQwTrVm/Hvz7/ZY7srVPdc=;
-        fh=E4dVDKKqX9yZMYiXNxmA7G60Sk4rKSdTOV4nKoNiftc=;
-        b=DU/m5A/PiNNPJcRjNwKhvS2/mzTrpelqPzSry4INFQ/QAPQcTGgXR3/mQDlV+hSsvU
-         yPIFnnb+K8IIVOZUYEtgQSyjj1KSQXNfryfaASFRtZXJzv3JwUfS8xcDGJrGFTkcd8cf
-         IlNYhW5hI6JrH7EC+jwaGuFyO4R9pkHApoq2JWCYNJbAcRZ8zTfMTLMWIzumJjU3lwfV
-         2LRKh5e9t+VBE5t9dHKnnAeNeCBEso+l/QDkIl7BHOBGWsDqWSfEm7tYa5Wx+NHKO3Wy
-         WrTF240wqEOQgbCU9Bx/QPs0WyIoajeztjXA9l+zXddnp4VxqxwjXRgQQbuqlA8q9tDv
-         nWZA==;
+        bh=a0JpcHIEfOFbXRpRSjKllhV8mPUYk38xoen/bmJCX6Q=;
+        fh=gV+ANHuT9CkVmMLJeKNqnl+Tv7P/tIn2DCyn3RrRXO8=;
+        b=sm6EnYSE0DpcaHYETw4UhWqTcMx6IvE1zwYT1YiUFINU8flN1KHvvpMLqLzALcO9ee
+         86JJwUu9xCZSqiL0scxpjWkVnIMaM5VTt5WP01uKFtuExo60AwKDiRM095/beUpZ7j2n
+         Dvpv+4IoDr8AGKOQPdHWtEgF6O5tKRQpSPwYLKOm4SZwta3Qe5wkE2IWMjWIoZaZfnZ2
+         Y3z6BuQCH1bPMLUWQyfgTCDP8WEYP/ITSK9gsMw3gzjFvXThLG1VRLRIgYgbe+yGbWsu
+         +hQfvTQhxEBuMMlR1TpvYPfuxxiS3WqHInHxIMr0GwIxr5Lsz80eUN8xbJ3zpZYWsjeR
+         4o/w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796092904; x=1796697704; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796093071; x=1796697871; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=or4Nfa6aP/IxpUA71n8eOhQwTrVm/Hvz7/ZY7srVPdc=;
-        b=ju0W/nXHp8c79rCwHQW+sY/YOkB07diVwR/i7ilzX43ijo5fDMNkIGBffYXTWPUzl6
-         uTo/OsbnhP0e0RkTKVnGbt1d8311cx2zqg7QQJd80QPzG82GOoYe6/j8LzrscJ8lBD7I
-         TlEKxHNQIhKlNxgB2h8e434Lw+tdEgXruvV/x9ppIRzQjQ05ISCuKlhv85MP3Opuk98T
-         2pmdfgPGQma0xcpXmNmVqZFoTVO8SCWs5fojZ01F/Be+bke49P/6r9SChBB7QZ443z67
-         tuIJ2wLb8VZnG6dnixDw3+FtKTbzC60qpb9XeYiJlPd6s8bmNUKF5b+5Nk74g0Z7Yuct
-         PO/g==
+        bh=a0JpcHIEfOFbXRpRSjKllhV8mPUYk38xoen/bmJCX6Q=;
+        b=ZHUZKKv848f3JLk4R5CWcJSKKqV3X17NJ8pkxUxuoKjYk7+I0/VEYDuA1A4qs4W3EG
+         VwcKqELMnwFQ8YOxADdBt1eI0Bsht8oGp75y5c2pmmpFRj7htefc8N5Z4OrSaDiVBna8
+         W4e+vlL0YniJ5rqoafzFex4ZxERGYiI/VhP/6BxNqvC/78yRsyuWdkrsh+Zjg2M4vuCN
+         5pKoyQMfNl38kAyD4KDIqM8r0KQMcAvl/Jbv2fW7uN1ap2Kpr6fdLgzX6tsUS6e6c5Jm
+         3EhYVmuqJi43/u6/nuRUH2Hr/ZNfNgC7d8YeuhKhF+mWuMNJ1M+UMrgmIRzRG8yJzqq+
+         p8bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092904; x=1796697704;
+        d=1e100.net; s=20260707; t=1796093071; x=1796697871;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=or4Nfa6aP/IxpUA71n8eOhQwTrVm/Hvz7/ZY7srVPdc=;
-        b=izWgWQnXmBNnm6k0YcFcNlt8OZ26uaF3kSeIOy0vleq2+Et//pAUQYZUNQWtYkdlOV
-         uvzlPhmm8AtiEQZ0gx2l0zQXbWpIdl+z1KvjB0PcEwzlMiloLf/vnrb/RXHZfFO/jsze
-         RTXUjxiVXRyaVhYTHBbGXM9Y0te+z1pUPlXBfNADgsfYCDpA0aO9ISgkFBZ+eK+nkLHp
-         j9eHRLIOSZ5A4t25m9FeFHARgR0XGEyoEpq6fwzh0QE2798VkSQmOoyZggriZRDMZfFH
-         6+hu3nf29U59e7sgSKft9jFs7qpciHT5c0LtlcQd2S+9GvC42TMtUxbOLW5wYPOzypZa
-         d6HQ==
-X-Forwarded-Encrypted: i=1; AL+hErF7CsSaoJ4//1FoXsU3gCVM8l8q3LJ+HfmoysXHYRhFkHCL1Ki2HgKsbk/B+siZ7PHS8wyHYeclY5UA@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qwqZvhbTegHr4obkB6/9k73MUGQCL6xXcz2oeDuW2HG7ccptk
-	bxhXWWsMYFbR0gPMOhzGEnP8DCnF/ECdVKQuzeerkuzZjIIvO5eLYXRB3DL1ULZi7R415AXNfK8
-	Ebp2ot32VilpSZ4jCokxKTtP4DDrUMJs=
-X-Gm-Gg: AZFdTZctigYuyX7xhJg3xHu6bNWuWr9GEsEVLtRSrpxBTzWUTbZoeN1hks1eo+qGKw8
-	+NBogTrIINMRBZczT4g6eZgHb/1eTrkpvf2kDAt+P1YBI3RpwkXsRehrdP7gdq9vxSzq4plEHUW
-	j56pCJsy5MvQxA4anISESpE3DdBLLPemh1hClsDpULtWwVgLXZqRVWv+kbhK04bL+hdoiAEbuo6
-	096terUb2RVl3oJaF6NwzA0zKlNijE4KeJqYhJAgu56Jbyva/x6rNWAZoyvdUI1L23QZOHyTuUx
-	fojgYZnYPj7C3EvHSQA1NM4cxWiMMNeWMJNmHdeT1UJTP1Qk/KL2VtRoujCdnRGkSsPr33K1xhf
-	S1RqFvr6WVuDD1I/bAZR/CFtLj0vRcChb1NDhCHT9Z3P2bj7y4NAvHx6scgEzgcItCxtDsGbeYr
-	145VLdtZqoXcfFgwBr5qL9W2ClwePyOvwTHw==
-X-Received: by 2002:a05:6a00:84d:b0:8b6:1f6a:14e7 with SMTP id
- d2e1a72fcca58-8c7ddfaf873mr26082156b3a.31.1796092904095; Mon, 30 Nov 2026
- 18:41:44 -0800 (PST)
+        bh=a0JpcHIEfOFbXRpRSjKllhV8mPUYk38xoen/bmJCX6Q=;
+        b=Q5UPX1u7DgKaCmPFgGrvwEad983pgEh36E6tvWpZSH77de8wHU3lNHFC/5oOrco8CH
+         qrIoQPOgemci1IW5lFumbzegXGiLAhxvUmm91hpWUf9t9CpYGcpI9r44//0mQJcYsiXT
+         S3PB9GhTQNKKmC+TzAuL5uHDk4LB9OnlkCI3WVBgnZzvWn36Eiyj2TcB+yjjcxYznEth
+         pOOtkMt3wQRO1UYeybJpEU0N07TiD5/+jJp0POtFPj+JcUa8pW29WPe8XIz2wRiZFG2v
+         cP3YkOEp58nmhcCwb1qm9R++HLAeYEPzwLq2JRt4LzvhuARfezZRWQ/uaTJy8jXZDBSd
+         DbXA==
+X-Forwarded-Encrypted: i=1; AL+hErGN0COTYL28NQE3zHFEkNxDQZPFLcVC+LOKQBMjF1g/G8dz2X6xIH41GsxvoJyfUFRUZJqsWj4HGis0@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qWEeP+8Ji5tzU0gY5vY1vMhbPm2bZSOBS7ds5/oXPg9i5mi78
+	1OhTZsvM4lqp0z9TZqq3qB7yHCvRgzVkflo3nsz3JxWnkG5VuPxCfiAU3umcRvnf2dWw93NtXdM
+	gSIwBW3ZqYMYthDVh/O12D2dr3BajWGI=
+X-Gm-Gg: AZFdTZdiNb8GhYM9w5JkrNHxLUDiRfX/zLBsK569uubslQU3bIb7s9Vm2aUkWrIJ9wH
+	rnJsrVu8FFuZVKQEGtbUQ22PMUdbb/EFurWwnkvLK56xLYfSIdLKY+DRt1CZ8WtI4+MkYhpcEWN
+	UfQhop6RcGdeSl/UZCjX6JI7IxSZ0qeRQkON9iPpT4eb7qbuTM+HMpktqdDqbs+3ufIgKJK0bIQ
+	8isz5Jz+/0Q3UoOEvhEAZJ6+UYZYlj1xJZSX9h43g7cqpOMS5htYZaoCdQGUrpHURo9CZvpGH2A
+	ps2gPxNdTSMN2l9fExEMxsFJwzVBhYsAGsgiZAeyy3pH3vQOsX/hkH0VmWl34uWD6A//ZvdnyRP
+	xT5wJYIApjuwfeX7hggNAgAqIJFsGJsGeYPBFTpKZOuiI8lTFKnLLpVceKA4RKm4ZLX9eUVN4L3
+	xA9lgAbl1vr0mdKWCAvIJd4e87D8qzcglyRqXpbKYJ1cGFkHmt2CPSWTQ=
+X-Received: by 2002:a05:6a00:4207:b0:88d:8074:1a7f with SMTP id
+ d2e1a72fcca58-8c87bac53d5mr29443553b3a.12.1796093071562; Mon, 30 Nov 2026
+ 18:44:31 -0800 (PST)
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -105,189 +105,158 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <112afb6053d880d08bc768ecc72853357240ce29.1795789564.git.lucien.xin@gmail.com>
- <179587870513.3135.6948385293009459924@kernel.org>
-In-Reply-To: <179587870513.3135.6948385293009459924@kernel.org>
+References: <20261130022102.31794-1-zhaoxinyuan24@mails.ucas.ac.cn>
+In-Reply-To: <20261130022102.31794-1-zhaoxinyuan24@mails.ucas.ac.cn>
 From: Xin Long <lucien.xin@gmail.com>
-Date: Mon, 30 Nov 2026 21:41:32 -0500
-X-Gm-Features: Aa3M54pMCo26jRio77Hs7-GLgXCFPKwC6d5k9cBJLz4jlOLc87qMY7O5LuC0ESQ
-Message-ID: <CADvbK_fWETanysPD2d2qPerkC=OS30STQj+Zj7tisMmxbvZEbA@mail.gmail.com>
-Subject: Re: [PATCH net v3] sctp: unshare GSO skb frag_list members instead of linearizing
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, linux-sctp@vger.kernel.org, davem@davemloft.net, 
-	kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	marcelo.leitner@gmail.com, Xinyuan Zhao <zhaoxinyuan24@mails.ucas.ac.cn>
+Date: Mon, 30 Nov 2026 21:44:19 -0500
+X-Gm-Features: Aa3M54oDVfHCiBHAdVLquq9gYDjernPv5hSSIHz1VJ8kAku29NRbY1YJ-4a7Jnk
+Message-ID: <CADvbK_cvH4Jn1B2G6HG1Eur5po75j2Y9dG9D65BYwpOfZE6VZQ@mail.gmail.com>
+Subject: Re: [BUG] sctp: WARNING in skb_trim() on partially pulled SCTP GSO skb
+To: Xinyuan Zhao <zhaoxinyuan24@mails.ucas.ac.cn>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 10:11=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
-ote:
+On Sun, Nov 29, 2026 at 9:21=E2=80=AFPM Xinyuan Zhao
+<zhaoxinyuan24@mails.ucas.ac.cn> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+> Hi Marcelo, Xin, and netdev maintainers,
 >
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 0
+> While fuzzing Linux 7.4.0-rc3 (upstream commit 4405c18) on x86_64 with
+> syzkaller, we hit a reproducible WARNING in skb_trim()
+> (include/linux/skbuff.h:3346, WARN_ON(skb_is_nonlinear(skb))) called from
+> sctp_ulpevent_make_rcvmsg() (net/sctp/ulpevent.c:728). We verified both
+> torvalds/linux master (7.4.0-rc4) and linux-next, and the affected code
+> paths remain unchanged.
 >
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
+> Summary / Root Cause Analysis
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
 >
-> - [Medium] The patch makes data buffers exclusive only for GSO skbs, but
->   the commit message's reason for doing so applies just as much to non-=
-=E2=80=A6
-> - [Medium] sctp: short GSO frag_list segment read in sctp_inq_pop() after
->   unshare
+> An SCTP GSO skb whose "cover letter" head_skb has been partially pulled
+> (e.g., by a TC/TCX ingress eBPF program calling bpf_skb_pull_data())
+> bypasses both skb_linearize() in sctp_rcv() and the frag_list switch in
+> sctp_inq_pop(), resulting in a nonlinear skb reaching skb_trim():
 >
-> --
+> 1. In sctp_rcv() (net/sctp/input.c:101, 120):
 >
-> sctp: unshare GSO skb frag_list members instead of linearizing
+>      bool is_gso =3D skb_is_gso(skb) && skb_is_gso_sctp(skb);
+>      ...
+>      if (((!is_gso || skb_cloned(skb)) && skb_linearize(skb)) ||
+>          !pskb_may_pull(skb, sizeof(struct sctphdr)))
+>              goto discard_it;
 >
-> The patch stops linearizing SCTP GSO packets in sctp_rcv(). It adds
-> sctp_gso_unshare(), which unclones the outer skb and takes exclusive
-> ownership of each frag_list member, using pskb_copy() for shared members
-> and skb_unclone() for the others. The stated goal is to keep data
-> exclusive, so that sctp_sf_authenticate() can rewrite the HMAC digest in
-> place without corrupting other readers.
+>    When is_gso is true and the skb is not cloned, sctp_rcv() skips
+>    skb_linearize(skb), leaving skb_shinfo(skb)->frag_list attached.
 >
-> > diff --git a/net/sctp/input.c b/net/sctp/input.c
-> > index 9494cfa51106c..89599fe4c2f1a 100644
-> > --- a/net/sctp/input.c
-> > +++ b/net/sctp/input.c
+> 2. In sctp_inq_pop() (net/sctp/inqueue.c:167-184):
 >
-> [ ... ]
+>      if (skb_is_gso(chunk->skb) && skb_is_gso_sctp(chunk->skb)) {
+>              if (skb_shinfo(chunk->skb)->frag_list)
+>                      chunk->head_skb =3D chunk->skb;
 >
-> > @@ -117,8 +153,14 @@ int sctp_rcv(struct sk_buff *skb)
-> >        * it's better to just linearize it otherwise crc computing
-> >        * takes longer.
-> >        */
-> > -     if (((!is_gso || skb_cloned(skb)) && skb_linearize(skb)) ||
-> > -         !pskb_may_pull(skb, sizeof(struct sctphdr)))
-> > +     if (!is_gso) {
-> > +             if (skb_linearize(skb))
-> > +                     goto discard_it;
-> > +     } else if (sctp_gso_unshare(skb)) {
-> > +             goto discard_it;
-> > +     }
+>              /* skbs with "cover letter" */
+>              if (chunk->head_skb && chunk->skb->data_len =3D=3D chunk->sk=
+b->len) {
+>                      ...
+>                      chunk->skb =3D skb_shinfo(chunk->skb)->frag_list;
+>              }
+>      }
 >
-> [Severity: Medium]
-> Can a trimmed trailing frag_list member end up being parsed as a
-> chunk header with fewer than four valid bytes behind it?
+>    This assumes a GSO head_skb ("cover letter") always has zero linear
+>    payload bytes remaining (data_len =3D=3D len) after pulling IP and SCT=
+P
+>    headers. However, if an ingress hook (such as a TC/TCX BPF program
+>    calling bpf_skb_pull_data(skb, 2048)) pulls bytes from frag_list[0]
+>    into head_skb's linear area beforehand, head_skb ends up with
+>    0 < data_len < len. Consequently, data_len =3D=3D len is false, and
+>    chunk->skb remains the nonlinear head_skb.
 >
-> Both length checks in sctp_rcv() look only at the aggregate skb->len.
-> One runs before the linearize/unshare step and the other after
-> sk_filter(). Suppose ___pskb_trim() cuts a multi-segment GSO skb so
-> that the last frag_list member keeps only 1 to 3 bytes. The total
-> length still passes both checks, but that member cannot hold a struct
-> sctp_chunkhdr.
+> 3. sctp_inq_pop() parses the first DATA chunk from head_skb and passes
+>    this nonlinear chunk->skb to sctp_ulpevent_make_rcvmsg()
+>    (net/sctp/ulpevent.c:728):
 >
-> Before this patch, a cloned GSO skb in that state was linearized.
-> sctp_inq_pop() only treats the remaining bytes as another chunk when
-> chunk->chunk_end + sizeof(*ch) <=3D skb_tail_pointer(chunk->skb), so the
-> short tail was ignored.
+>      skb_trim(skb, chunk->chunk_end - padding - skb->data);
 >
-> Now the frag_list is kept. If the member was trimmed before
-> sctp_gso_unshare() runs, pskb_copy() and skb_unclone() (through
-> pskb_expand_head()) both allocate a new head and copy only up to the
-> tail, which is p->len bytes. The bytes after that, up to
-> sizeof(struct sctp_chunkhdr), are uninitialized.
+>    Because skb_is_nonlinear(skb) is true, __skb_set_length()
+>    (include/linux/skbuff.h:3346) triggers WARN_ON(skb_is_nonlinear(skb))
+>    and returns early without trimming skb->len, leaving the cloned skb
+>    untrimmed when queued to the socket receive queue (and crashing
+>    systems running with panic_on_warn=3D1).
 >
-> sctp_inq_pop() then moves on to that member with
-> chunk->skb =3D chunk->skb->next and jumps to new_skb, which does:
+> Possible Fix
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 >
->         ch =3D (struct sctp_chunkhdr *)chunk->skb->data;
->         ...
->         chunk->chunk_end =3D ((__u8 *)ch) + SCTP_PAD4(ntohs(ch->length));
->         skb_pull(chunk->skb, sizeof(*ch));
+> In sctp_rcv(), if an SCTP GSO skb has linear payload data alongside
+> frag_list (or cannot be treated as a clean "cover letter" skb where
+> skb->data_len =3D=3D skb->len after pulling the SCTP header), linearize o=
+r
+> segment it before queuing; alternatively, handle nonlinear skbs safely
+> before calling skb_trim() in sctp_ulpevent_make_rcvmsg() (e.g., via
+> pskb_trim() or ensuring chunk->skb is linear).
 >
-> Nothing checks chunk->skb->len against sizeof(*ch) first, so a few
-> things follow:
+> Reproducer
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 >
-> - ch->length is read from the uninitialized part of the new buffer,
->   which KMSAN would report.
+> A standalone ~100-line C reproducer (attaching a 4-insn SCHED_CLS program
+> calling bpf_skb_pull_data(skb, 2048) to lo via BPF_TCX_INGRESS and
+> sending an SCTP GSO message over loopback) deterministically triggers the
+> WARNING immediately on a clean, untainted kernel:
 >
-> - skb_pull() returns NULL without advancing data.
->
-> - If the chunk is then rejected for its length,
->   sctp_make_abort_violation() copies chunk->chunk_hdr->length into the
->   ABORT it sends. Two bytes of uninitialized heap go out on the wire,
->   and the association is torn down.
->
-> Trimming a shared or cloned GSO skb before sctp_rcv() needs
-> CAP_NET_ADMIN in some namespace, for example tc, netfilter, or TEE
-> combined with AF_PACKET.
->
-> A socket filter attached with SO_ATTACH_FILTER can produce the same
-> short member from sk_filter(). That happens after sctp_gso_unshare(),
-> so the bytes past the tail are stale rather than uninitialized. The
-> header read past the member's len is still there in that case.
->
-> Should sctp_gso_unshare() drop a GSO skb whose frag_list members are
-> shorter than sizeof(struct sctp_chunkhdr)? Or should sctp_inq_pop()
-> check chunk->skb->len at new_skb and discard that segment? The second
-> option would also cover a trim done by sk_filter() after the unshare.
->
-I didn't expect BPF to change the SCTP GSO skb structure.
-
-The similar issue is also reported on:
-
-https://lore.kernel.org/netdev/20261130022102.31794-1-zhaoxinyuan24@mails.u=
-cas.ac.cn/
-
-I may drop a SCTP GSO skb if it ever pulled some data from the frag_list.
-
-> [Severity: Medium]
-> Can the non-GSO path still write into a shared data buffer? The commit
-> message gives this reason for the change:
->
->   "Data exclusivity matters because sctp_sf_authenticate() zeroes the
->   digest and writes the computed HMAC in place; shared data would corrupt
->   AF_PACKET readers or let a crafted packet pass AUTH on a second copy."
->
-> On the !is_gso branch, only skb_linearize() runs. It returns 0 right away
-> when !skb_is_nonlinear(skb). A cloned linear skb (dataref > 1) therefore
-> reaches the AUTH handling still sharing its data with the other clone.
->
-> Later, in sctp_sf_authenticate() in net/sctp/sm_statefuns.c:
->
->         memset(digest, 0, sig_len);
->
->         if (sctp_auth_calculate_hmac(asoc, chunk->skb,
->                                      (struct sctp_auth_chunk *)chunk->chu=
-nk_hdr,
->                                      sh_key, GFP_ATOMIC)) {
->
-> sctp_auth_calculate_hmac() in net/sctp/auth.c then writes the computed
-> HMAC to digest =3D (u8 *)(&auth->auth_hdr + 1). Both writes go into the
-> shared data area.
->
-> This state looks common on ingress. With an AF_PACKET tap active:
->
-> __netif_receive_skb_core()->deliver_skb()  (refcount_inc(&skb->users))
-> packet_rcv()  (skb_shared(skb), so it queues skb_clone(skb))
-> ip_rcv()->...->sctp_rcv()  (original arrives with cloned=3D1)
->
-> A tc mirred mirror produces the same state through skb_clone().
->
-> In that case, the AF_PACKET reader would see the digest field zeroed or
-> replaced by the HMAC the receiver computed. If two clones of a forged
-> packet reach the same association, the first fails AUTH but leaves a vali=
+>   https://gist.github.com/ilidanZtormrage/3ac261e41d217e2ce1d3880a7ac22ba=
 d
-> HMAC in the shared data, and the second one could pass.
 >
-> The non-GSO behaviour existed before this patch. Since the commit message
-> gives this exact hazard as its reason, should the non-GSO branch also cal=
-l
-> skb_unclone(), or something equivalent, before AUTH can write in place?
+> Crash Report (from clean standalone reproducer on 7.4.0-rc3)
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 >
-A legit one, although it's a pre-existing issue for non-GSO packets.
+> ------------[ cut here ]------------
+> skb_is_nonlinear(skb)
+> WARNING: include/linux/skbuff.h:3346 at skb_trim+0x153/0x170, CPU#1: tcx_=
+tmp/9402
+> Modules linked in:
+> CPU: 1 UID: 0 PID: 9402 Comm: tcx_tmp Not tainted 7.4.0-rc3 #1 PREEMPT(fu=
+ll)
+> Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-=
+ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014
+> RIP: 0010:skb_trim+0x153/0x170
+> Code: 5b 5d 41 5c e9 fe 77 15 f8 e8 99 1f 8f f8 e9 fb fe ff ff e8 8f 1f 8=
+f f8 e9 40 ff ff ff e8 75 20 8f f8 eb d6 e8 de 77 15 f8 90 <0f> 0b 90 e9 ef=
+ fe ff ff e8 a0 1f 8f f8 e9 62 ff ff ff e8 96 1f 8f
+> RSP: 0018:ffffc90010bbf2b0 EFLAGS: 00010293
+> RAX: 0000000000000000 RBX: ffff888023baa8c0 RCX: 0000000000000000
+> RDX: ffff8880262f2640 RSI: ffffffff89b0c4f2 RDI: 0000000000000005
+> RBP: 00000000000003b4 R08: 0000000000000000 R09: 000000000000038e
+> R10: ffff888028ec2ee3 R11: 0000001801060478 R12: 000000000000038e
+> R13: ffff888028ec24a8 R14: ffff88804d8de550 R15: 00000000000003c4
+> FS:  000000002c490380(0000) GS:ffff8880e9262000(0000) knlGS:0000000000000=
+000
+> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+> CR2: 000000002c49e000 CR3: 000000004d768000 CR4: 0000000000752ef0
+> PKRU: 55555554
+> Call Trace:
+>  <TASK>
+>  sctp_ulpevent_make_rcvmsg+0x417/0xab0
+>  sctp_ulpq_tail_data+0xc2/0xf70
+>  sctp_do_sm+0x3b50/0x5e50
+>  sctp_assoc_bh_rcv+0x392/0x740
+>  sctp_inq_push+0x25c/0x310
+>  sctp_backlog_rcv+0x169/0x590
+>  __release_sock+0x3a4/0x440
+>  release_sock+0x1e5/0x280
+>  sctp_wait_for_connect+0x1f3/0x750
+>  </TASK>
+>
+> Best regards,
+> Xinyuan Zhao
+>
+Hi, Xinyuan, Thanks for the report.
 
-I will address it together in the next post by moving skb_unclone() to
-sctp_rcv().
+I will also address this issue when posting the next version of this patch:
+
+https://lore.kernel.org/netdev/112afb6053d880d08bc768ecc72853357240ce29.179=
+5789564.git.lucien.xin@gmail.com/#r
 
 Thanks.
-
-pw-bot: cr
