@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796549015;
-	b=zMGsBNIjxX24mv1EFgrN1MRPOv/T+Q2jG++q7wC7kOnNLdVUf0Ckc8TA/P4dyd+AFHos
-	 8iEsdXsnGbg8VMxaciGEqwbWUMDClAHiBriLfGywY1OBezWcyzpmgifaLJDjHxhSfBlGZ
-	 7TdZp7Dz5pErg4GrMd9ZxGb+uKE8xMBnewtWVJ7rZgievTu09U9CHzWkTbwASqqY0ItQL
-	 AEWLGAKRs48sTZDA/gr/N8Vn0TWr8TQc2j9ypGz9AmK8gtgnMLyuaogBlh0+cISeB9k1N
-	 fg59KkRTtXUeyVRlp1gWBjj97Hh8HVOT8k+LFj2aP1hE+iEBz0Qp9I/ZzZGYmencwQA==
+	t=1796549017;
+	b=oWScClSuz5V+Q4trffUlV03v/GJw/M9VRYrKpakrVjSaTimKOptJr6wWbf6s/iSxQ0h3
+	 BAurbI/o+qT23EVVFxAMknKVlRa/3hYlfOvJixaTJ0/6Rf0Mx/mgJrPS6ndylNCBFVy0r
+	 e/WmXkOZXnoU7WGwErOAP06yC6so59HMg24t9mRjnLzi9qO24nLljxurs7g8xQdc5E07+
+	 4UFHHgWVTKdhBVjZIXVZXspOlib6LvSMA0ARu+cHr/aARBgUliQH+AHQv773lp6rVq7z2
+	 HCXQWS4zbtf4HPvLOn2rQwNgMhqLeasAbp500cK1UjJGo5D5uKk6nUiru9NHfRIJObg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796549015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796549017;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NWpNBsLa989pLzhZG9E0cXKnh2MbaZCWi+C67k6SfS0=;
-	b=ZCv7QedY0lLdKGhi/MzkiV+mT7XssmH1xkQuzfAGNlWtgo7Q/LyaqPZJYEUF7kvUVR8y
-	 WS4HQrihug79vS/K2N2zQmL//CgbaJwlibWVqqjuz9V6bhGlxORl3rhg0FcD1+Q9wgLOq
-	 QmuNTmrLRft8b4OYxlS7jdLH5IPVj76Vtv2ii7T2WefgvwYEZTrD3Khlaz2qVFIcYGgYQ
-	 SANEK567Slao5PqnnOXH3X5i5GapgCEdI7tcPIrmsY4P9V2e8yp10m+UrBWEzhLopVxz4
-	 EXnvW0DYFH0WzR6r07WntEafDDKDEn8YWXm+OxvPyS8ElAijwGD50VWrUrHjU1c6SBg==
+	bh=a0Dc7w0EnXNDn8FgTUBfpaWz6o77Zfy41do68e2JF9Y=;
+	b=UNsZTn8P1eEJ1Q/wNGCP1CekBaCHj07iJlig4UfdiAhJ0b717TBjZI7OdkBKVhrz0KJV
+	 cwD8DSzWf5UjEO6mxvwRarsQOm7mgutbH6i3bllp/0yAjKbG8oxP+MhlMLKEQqEkVxn1Y
+	 A0272UK8LXC0eGKrwxjt8MKbUzK4yQ47wY8yY5CCCbntJo7NtfmmDdRIJAdt3q/PD4xs8
+	 8sda2naU5zyJi7DEAJ5RFsZiGTKGN1BX/q5rOXpxhz4uj04NZlfUvuNAtdN3FgZwzP5ij
+	 bpGuTcF16rE3M+tXMjML0cevjSOg9sLNx6dTn1J6zfVR+iqdTOvB4gp5/TLrrwJhFQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OKPGhmWu;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QwnvPkU2;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88822606A687
-	for <linux-sctp@vger.kernel.org>; Sun,  6 Dec 2026 09:23:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88822606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418BF606A336
+	for <linux-sctp@vger.kernel.org>; Sun,  6 Dec 2026 09:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 418BF606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OKPGhmWu
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so2875238a12.3
-        for <linux-sctp@vger.kernel.org>; Sun, 06 Dec 2026 01:23:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QwnvPkU2
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso5472380a12.0
+        for <linux-sctp@vger.kernel.org>; Sun, 06 Dec 2026 01:23:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796549013; x=1797153813; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796549015; x=1797153815; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NWpNBsLa989pLzhZG9E0cXKnh2MbaZCWi+C67k6SfS0=;
-        b=OKPGhmWu+KQPOtKRiHtmVCf3ZgBgmdPryEROlJY8Y0DLVoWLwlUkfijiAFITYzK5I8
-         RsEKX52HXesr+enKSwyntOdNNftgMuSu6oL4uWXgivKjvjCNcwO8+g8mJ6C7pfvvT1BC
-         xwczfU26l65lFUH9m+3sI1lhfvPm0Kk4yLgGqM5+isRRF1r6MUGWwq37IFHTspec03l1
-         m2Oeuz1hr9y+1xHshOJxHUiE3T/4Ak/GEVW33UBLEsptTaFc1WfyqM/e2UzKVI7WrdEq
-         YK0bsJ8t9/rXnEOgYOVQRN8PGW0RqIlYVp4wePIDf4PX0c2wIihyG2Cs7P25PiqYP3hf
-         9Ybw==
+        bh=a0Dc7w0EnXNDn8FgTUBfpaWz6o77Zfy41do68e2JF9Y=;
+        b=QwnvPkU2ZXCa+3BcARmx3psXy2tAlnecGCCFxeUsaG6hHD/UtE7CEgehfG9TAWxj9X
+         MqnLi9bfOoG4e1GUZCamr03n6tHLI8pmlklGLynJoYsVySpA3zk9N2eWQU33zsbqtTxP
+         9fQeTd2aZqedmLlxcIocnsSIvkjdA1cuzCl+uinSiFJogI+zmCJNYwk6wbowa75GL7a7
+         nIIbUJ7vpEMAn589jLfrk25F1k89PO2wNJAKkxp9qMFY+k4o6Sg4DxGs98SqsJJLiJcw
+         CQvSO3rIAlFbUhxN7an1kU6c+4cVqZt8td7+CTwvsjSHN/EhHQ3BKNw70LvDn6yCWnXB
+         43uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796549013; x=1797153813;
+        d=1e100.net; s=20260707; t=1796549015; x=1797153815;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NWpNBsLa989pLzhZG9E0cXKnh2MbaZCWi+C67k6SfS0=;
-        b=r/tp7L09t2ki2l9O4aUApUXfNRF8UATbw4wr01muN09WtW7MNJWLlRuTw03/YX9KKx
-         OnwhsL9kAEB5ckVS4YGszr1zzE/Os+RqdaI9vNjEVmpZAcEgJBsJBcHhFqFEKHk2fX89
-         Mhv8nzT08VYM6YoRsOHTvV5QtE5X7tqHk3VDZJo4N3/nt7eA5litg/D71/migkWpt6M1
-         L86mbYaVUcuYkZ72ncmHIuQ7PjpLfLqUERL4NNx1AcMnSIqeUQPnM3+OXYKaQSPCdvQu
-         6H0zIBnahfvnaL8PhS44biMRIM5nKcnJmNoO+4hUBWIPlIOy3kWQGL5V7oDn8jwqwgT0
-         v2nQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRj+p4ul/JzEZb+I/1rlfbsIqgfPs32QmAJ195KDxC1SRAjRPgDFGG68OjRXj4kxrAoqltEheEahoy@vger.kernel.org
-X-Gm-Message-State: AB4q+uGl8OPQAUcXnp+bBa2kV6rLGDXKtZlx7nmiicFFpMvkccGYQGKG
-	B8t7SXsZ5dNZbepYRGbPH0L1f5M8ZvrIZHprYCzLf+5NBgR5QgfLIxb09YZKqz225w==
-X-Gm-Gg: AZFdTZdxkDuWooesCs5RYk3jpeWeuDk1htUsluvM65W2ZQHIo0jXFSsMQQIABIFcZPC
-	meteqNceapdEATCY31sJ/A91a9mjzD+UxL53SBPxoHC1+NxZ+5xXpO033VC4kGmxwkqh2KsTSyE
-	4Nf3fonmfMoD/QQl81nNmtc2t4u6cTyAmg4hyct4+5HfFAqPP+DOd/qoKO1loezJ/m6xD3kS4I6
-	sErh9bCJJFGp96YTjS0jbPrdvYqzVi15nzK5gmp6ENk5b22W/M51lkovgFdXycWYfK2N/RehDRG
-	IcLtSVv0nbfpyPaSvYr7J63VQsQzztKMzBkaNi1Q6CxQt/87ujmphM0ZTWfKOqxouEmAJjzOf8l
-	e1quiN9NE4dAXZaEgYtjsVm6Y6jGZpfSZSkBvOaFdMgA2Zwa57NkehxYocVOteN4k1j6qL0hp9T
-	loniC6oSPkddjJJMmxqFoxZWmZMVFoskweOs3+s+DjmbCt01RN4A26ayz8KIEv42mJql7MpgwUL
-	XAkMOUb2OACL6+3L30nAKvMuyLrx6z0r8BeLl5tXqx3+10/bGsMXw1tVIUitQXkBRlf0PHPkOwV
-	MArcWaMrxkWcCTfC3qi/QoIH8EXOKR1khHXkz+5GxDZZ2XiDaPXctqiHLIKH7qxg7vHdFDU9CmQ
-	eKktBIg9MSymoMDwYXWqS1yq/3Su84g1YC4H//Av5zHn9M6ux0DFrB1WvXnhd/tqLxvEp7cvisb
-	SpssBWLy41TvruxLOG6A2Rvhpf54CxOT9bM96MEZ9vDJzZ0FqnaszwHKWL90QyQpJ95apOcT8p0
-	eLn0F3JJ4KDp7ktDHbpYOhgmLfrhUPRsQ1w1Ny86iHc8fu728B9ALBqFTfa/gmeliHE0eB4TgXj
-	C2dBW5DqVWqxd+3KzUqmCSAm4bEQb+lFrkikktjU9Lw=
-X-Received: by 2002:a05:6402:4598:b0:6bc:df72:a55a with SMTP id 4fb4d7f45d1cf-6bcdf72b01emr1940456a12.42.1796549012073;
-        Sun, 06 Dec 2026 01:23:32 -0800 (PST)
+        bh=a0Dc7w0EnXNDn8FgTUBfpaWz6o77Zfy41do68e2JF9Y=;
+        b=z8OV91K13ppQEv8H00RcxN3Vf7ay4o6ecQUaPAH4RbCu26nwwhqiNG0zCWp3flxu+e
+         BltFTka/G3qONWse26TH8uDUc2VBQkH3cd37lmv9S+3z5I3S5baY2Cv4qd4PSHDOD+f7
+         aUngJ4K0BZKLVsJ+ntCODSRmNV1Q1wQB12ogs5mZrGMWwLw839K3yfWC/D6ma6ijCd//
+         QoBNE4WA8lCiprkQEwx6YWPD7XqEX+Zov3O/b/L+I1FrOYzHsVwubkc4Xabv8mv04kKC
+         tyMEfv2RzGY3AyoYRLRPIeLikRK62teXQfaAxFhKh2i+r9B/cxv2nDc2bWIPFenGD+/a
+         EpAg==
+X-Forwarded-Encrypted: i=1; AL+hErHQPzzpCEqmB7qXxMdOd/pIhoXGLHqP9mgA/fi/GDOHEqaLb5yBVmk4pkMYYEs8T3mBfEV8dvxCpd2S@vger.kernel.org
+X-Gm-Message-State: APuU4Z9hbRrpNGBhgeV1sachjF/yLIEqYRz0rHT1Fvy0uxOlJ0w8n0Vr
+	YCSXRbbTWlh0rk4C/oVBCQYcU1oiQYRjeuG755G+BgcdVmrutKsFYp67MgXOre199g==
+X-Gm-Gg: AZFdTZfe1fspzk4UPfiB0FnI9+s9Hg7Efq7/KP4/LhrNgINRmEzHZOV/nAhBX/Lb21D
+	kT+oT2xfbpRI4phFbsvv3bIIcCWKj1hoqPoCBulGGaWc+1PKIg3bU69HApVR2HYdv/EQtF2VkCk
+	6Hzoj4K6ylNMree+1L4oYmC013scN3yLJCVdXaPLhNjixyyLgpZ0POMxyKZ4cbOjjH534HOqB+3
+	OHDZ+atmHlyuPRX1xtbcAaZSZrE/2RHnJvWhebXN461BypElHZh3Mzq+M62SQcFxFPuaWW9oTsc
+	Tde2Yg8fphtFHoxApQkfg0sdKWHKMbDJBwDmr9O/WaGc3OvKXE1D7OlUKtpDlg/Rti8Pe3AIfHs
+	WDhl86Z/poaVuJyn9QezlZDmr7YnHebCkU2NgRJ1svFvN3uDiKKtYripDozgAPVMJ96i/ujSJ+t
+	UD2C77t2zcXpFVV3QlbFQ4aifLckjeqTU6C6Ehz6m5TP0qzo71MZr+iX1PblWG1XcD+ITSBzYmS
+	Up6k80bIqNtts5/Ep3D68YzDrh0QZMU6jri/GfG8oDYvhVg2WYxngXg/cvFHThm3WHqoPFnBCDz
+	ncn45vh64+ccJdRDneZ7qvoh0hOnMJejfsIX29d2sjTOy3o1Ov1fs/SEZEiv9/0M/QZFqqtJ2Cl
+	KS1Ol+ahdGyso7PIK2hm+ZIOeAJPUH7A1V9MZBM349KlAKPRfKDQ92mxmp43CilaB3PkfRCkfvh
+	1dU8b7WPQZ1gLfjBQlaVnhn3aKsLU/uGWfKg8/p+EaokU/9uSMe1BB8GThNbDoty/8tn7mtv789
+	ZRe/vD954dE0KJPYiGCkOl85KNQn3/7fm6tcj2oYAzrXp5kqbturAilY6xqpEVP9SvapELAUXKe
+	1hKj6nujkSA0/9mVw719E8Rwm00Bt61BWfrKdqpfn7gP
+X-Received: by 2002:a17:906:b7c7:b0:c54:e227:3f69 with SMTP id a640c23a62f3a-c54e22740edmr125088866b.23.1796549013747;
+        Sun, 06 Dec 2026 01:23:33 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54affbb4.dip0.t-ipconnect.de. [84.175.251.180])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc0070absm2346583a12.30.2026.12.06.01.23.31
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc0070absm2346583a12.30.2026.12.06.01.23.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 01:23:31 -0800 (PST)
+        Sun, 06 Dec 2026 01:23:33 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -103,9 +103,9 @@ Cc: davem@davemloft.net,
 	dahern@nvidia.com,
 	steffen.klassert@secunet.com,
 	nbd@nbd.name
-Subject: [PATCH net v2 1/3] net: gro: set the inner transport header of encapsulated fraglist packets
-Date: Sun,  6 Dec 2026 10:23:25 +0100
-Message-ID: <8ed3779da909096d09806cc2f87d79a5c4b89bf6.1796548830.git.julius@bairaktaris.de>
+Subject: [PATCH net v2 3/3] net: gso: count the SCTP header of encapsulated SCTP GSO packets
+Date: Sun,  6 Dec 2026 10:23:27 +0100
+Message-ID: <ff8be6c888c6a45940d53ea4cd241583abeefe60.1796548830.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796548830.git.julius@bairaktaris.de>
 References: <cover.1796548830.git.julius@bairaktaris.de>
@@ -120,116 +120,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The fraglist branches of tcp4_gro_complete() and tcp6_gro_complete()
-return before tcp_gro_complete(), and those of udp4_gro_complete() and
-udp6_gro_complete() before udp_gro_complete_segment(). Only the latter
-two set skb->inner_transport_header when skb->encapsulation is set:
-commit d51c5907e980 ("net, gro: Set inner transport header offset in
-tcp/udp GRO hook") added it to the regular branches only.
+skb_gso_transport_seglen() adds the SCTP common header for an SCTP GSO
+packet only in its unencapsulated branch. SCTP over UDP (RFC 6951)
+sends its GSO packets encapsulated: sctp_v4_xmit() and sctp_v6_xmit()
+add SKB_GSO_UDP_TUNNEL_CSUM and set skb->encapsulation and the inner
+transport header at the SCTP header. The encapsulated branch then
+counts only the outer UDP header, and skb_gso_size_check() adds the
+length of each frag_list member, which holds the chunks of one segment:
+every segment is counted 12 bytes short. The MTU checks of ip_forward(),
+ip6_forward(), ip_finish_output_gso() and ip6_finish_output_gso() then
+let segments that exceed the MTU by up to 12 bytes leave whole.
 
-The TCP fraglist branch completes the inner flow of every tunnel that
-GRO handles (UDP tunnel sockets, FOU/GUE, GRE, IPIP, SIT, ip6ip6,
-ip4ip6): tcp4_check_fraglist_gro() and tcp6_check_fraglist_gro() do not
-look at the encapsulation. The UDP one completes the inner flow of a
-UDP tunnel socket, whose udp_gro_complete() clears encap_mark, and of
-FOU/GUE, which clear it on receive; behind GRE, IPIP and SIT encap_mark
-stays set and the aggregate completes through
-udp_gro_complete_segment().
+Add the SCTP header in the encapsulated branch as well.
 
-Such an aggregate keeps an inner transport header from earlier
-processing. skb_gso_transport_seglen() computes the segment length from
-it, so the MTU checks of ip_forward(), ip6_forward(),
-ip_finish_output_gso() and ip6_finish_output_gso() compare a wrong
-length with the MTU; qdisc_pkt_len_segs_init() drops the aggregate with
-SKB_DROP_REASON_SKB_BAD_GSO when the offset lies in front of skb->data;
-and __skb_udp_tunnel_segment() sets the inner transport header of the
-packet it segments from it.
+An SCTP association over UDP with a 1500-byte path MTU, forwarded by a
+router whose egress has a 1496-byte MTU (QEMU, network namespaces): on
+net the router hands the egress 20 (IPv4) and 28 (IPv6) GSO packets
+with segments of up to 1500 bytes, in each of 2 runs; with this change
+none, and it counts the packets it refuses in FragFails and
+Ip6InTooBigErrors (5 runs, one with KASAN).
 
-Set the inner transport header in the fraglist branches as well. The
-transport header points at the inner TCP or UDP header there, as in
-the regular branches.
+The missing case was pointed out by the Sashiko review of the inner
+UDP header fix.
 
-With rx-gro-list on a virtio-net port of a router with VXLAN sockets,
-1000 VXLAN packets per case (outer IPv4, 1400 bytes; inner UDP or TCP
-over IPv4 or IPv6; outer UDP checksum zero or set) forwarded unicast
-over a 1400-byte route reached the receiver 35 to 195 times per case on
-net (2 runs of 12 cases), and 1000 times with this change (5 runs, one
-with KASAN).
-
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Fixes: 8d95dc474f85 ("net: add code for TCP fraglist GRO")
+Fixes: 600af7fd809a ("sctp: support for sending packet over udp4 sock")
+Fixes: 259db53ba593 ("sctp: support for sending packet over udp6 sock")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 Changes in v2:
 - No change; resend, rebased on net.
-- v1: https://lore.kernel.org/netdev/bf33ad6cb30391be0c7f80b4714fd96e9874ebd3.1795884313.git.julius@bairaktaris.de/
+- v1: https://lore.kernel.org/netdev/95ea9cf917be201aae1fd8c59d7a2582a7bbece1.1795884313.git.julius@bairaktaris.de/
 
-Changes in v1, since ipmr v6 1/5:
-- Name the IPv6 users of the segment length in the commit message.
-- v6: https://lore.kernel.org/netdev/7b97180d58a027672614af854d79e5639f17d180.1795295554.git.julius@bairaktaris.de/
+v1: new (Sashiko on ipmr v6 3/5).
 
- net/ipv4/tcp_offload.c   | 3 +++
- net/ipv4/udp_offload.c   | 3 +++
- net/ipv6/tcpv6_offload.c | 3 +++
- net/ipv6/udp_offload.c   | 3 +++
- 4 files changed, 12 insertions(+)
+ net/core/gso.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/ipv4/tcp_offload.c b/net/ipv4/tcp_offload.c
-index 7691be01da4d2..527313547091a 100644
---- a/net/ipv4/tcp_offload.c
-+++ b/net/ipv4/tcp_offload.c
-@@ -469,6 +469,9 @@ INDIRECT_CALLABLE_SCOPE int tcp4_gro_complete(struct sk_buff *skb, int thoff)
- 		skb_shinfo(skb)->gso_type |= SKB_GSO_FRAGLIST | SKB_GSO_TCPV4;
- 		skb_shinfo(skb)->gso_segs = NAPI_GRO_CB(skb)->count;
- 
-+		if (skb->encapsulation)
-+			skb->inner_transport_header = skb->transport_header;
-+
- 		__skb_incr_checksum_unnecessary(skb);
- 
- 		return 0;
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 243bd75302d83..8c77f6f95fb1a 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -972,6 +972,9 @@ INDIRECT_CALLABLE_SCOPE int udp4_gro_complete(struct sk_buff *skb, int nhoff)
- 		skb_shinfo(skb)->gso_type |= (SKB_GSO_FRAGLIST|SKB_GSO_UDP_L4);
- 		skb_shinfo(skb)->gso_segs = NAPI_GRO_CB(skb)->count;
- 
-+		if (skb->encapsulation)
-+			skb->inner_transport_header = skb->transport_header;
-+
- 		__skb_incr_checksum_unnecessary(skb);
- 
- 		return 0;
-diff --git a/net/ipv6/tcpv6_offload.c b/net/ipv6/tcpv6_offload.c
-index 71feb92aeac28..d1c0b1889d8bc 100644
---- a/net/ipv6/tcpv6_offload.c
-+++ b/net/ipv6/tcpv6_offload.c
-@@ -89,6 +89,9 @@ static __always_inline int tcp6_gro_complete(struct sk_buff *skb, int thoff)
- 		skb_shinfo(skb)->gso_type |= SKB_GSO_FRAGLIST | SKB_GSO_TCPV6;
- 		skb_shinfo(skb)->gso_segs = NAPI_GRO_CB(skb)->count;
- 
-+		if (skb->encapsulation)
-+			skb->inner_transport_header = skb->transport_header;
-+
- 		__skb_incr_checksum_unnecessary(skb);
- 
- 		return 0;
-diff --git a/net/ipv6/udp_offload.c b/net/ipv6/udp_offload.c
-index 7370bcb80332e..79346fc17df5a 100644
---- a/net/ipv6/udp_offload.c
-+++ b/net/ipv6/udp_offload.c
-@@ -176,6 +176,9 @@ int udp6_gro_complete(struct sk_buff *skb, int nhoff)
- 		skb_shinfo(skb)->gso_type |= (SKB_GSO_FRAGLIST|SKB_GSO_UDP_L4);
- 		skb_shinfo(skb)->gso_segs = NAPI_GRO_CB(skb)->count;
- 
-+		if (skb->encapsulation)
-+			skb->inner_transport_header = skb->transport_header;
-+
- 		__skb_incr_checksum_unnecessary(skb);
- 
- 		return 0;
+diff --git a/net/core/gso.c b/net/core/gso.c
+index eb95c9d2819b1..d62ced6f74f2a 100644
+--- a/net/core/gso.c
++++ b/net/core/gso.c
+@@ -158,6 +158,8 @@ static unsigned int skb_gso_transport_seglen(const struct sk_buff *skb)
+ 			thlen += inner_tcp_hdrlen(skb);
+ 		else if (shinfo->gso_type & SKB_GSO_UDP_L4)
+ 			thlen += sizeof(struct udphdr);
++		else if (unlikely(skb_is_gso_sctp(skb)))
++			thlen += sizeof(struct sctphdr);
+ 	} else if (likely(shinfo->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
+ 		thlen = tcp_hdrlen(skb);
+ 	} else if (unlikely(skb_is_gso_sctp(skb))) {
 -- 
 2.53.0
 
