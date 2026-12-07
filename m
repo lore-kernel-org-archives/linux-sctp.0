@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796648611;
-	b=xBKTMbcKVSvPDyIcOOpmhGBfS1MiE8Affns0y0ecq9TycixETWdrIB5qeLbuA7JJjGRy
-	 aICQTrXMwwwPIJUwtU6OnaLpQWVWxKAFEoCsZngTkBeBe41CSiZm5J5PRqjxG9wm5mEqe
-	 KauJjX46i3EIY2ckJnpnPJF1i04LWPluI/K3Ma7CEY3/+R5fwkkujALhxV4Vh0I6G2nS6
-	 KIxMBqhWTJ5fwPWy24r0fRlwETfINVAeJrDWjqQ61+DNmc74b6rppzwPxLcvxctoZCI+y
-	 GEjAdvja5+spguxDTEEdlHwgae7OaPAFMYZRpvRK9ED8TPiZ4pI/yY7vvyHch54NbZg==
+	t=1796659917;
+	b=yoKj+NxPKWKUvpSP0/O/JKrZueSW3XCir+Z0vSAX5TAzHfZNuR9n2tHCk9GbMrvg3vG5
+	 02viuKMxU4Ek858aNqtK4J3TBsO1UvfczSsrSXvUCb7oWB44AMxS7ToUIIp5ReY6Blx+1
+	 OOyhS7+5aK5/n197y5lou3bhjQgsX7T6rfa8tF19h4qExH0ybCl0pu5iRVnyRLqNe64zp
+	 C8iFyWUsuzqZJPGQnfJ4sXlhKnPxL2ZaR/2ZUG4Jm0jeQOUW1/5NfEAFxw9KUhnGttQOD
+	 aKPttcLdyxw4t4IlmsfVy7MchowvHi8gRr9LvWtb8HncpRBTv7OmoOiu6hYjBZXb+Lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659917;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HnVxqopRxtuuADY1J6l51OssH6AFiKpRpQIg4IjUkdQ=;
-	b=CZsK/FnW+aTBkmTkxnBOf4Lau4A9qBqPhRH8PXS7QHwfQWwQUnCdZD2cXozyyvGBlV3c
-	 y5SWRIg4u/zwVxUm96IonPr/uUBvJdi5KQ78rMC6zhyVo/E8BXX7dtkflwEjCb/AswuAb
-	 wyHOIas6I/9iwnbf0GqM9i6YQ0o8+q6kRco5VPHZV7EC866Jlm+Pf+QJoMJAH1IS8bl/c
-	 5kkwNPQv22b7+CvMIrWqfpOFjPH6zRy+6zRpU3lLIBe6DK6NwQYRcToH4oa7gqACMidUb
-	 wjMugaN2Ocr8LSvyt3flcrKLS3CtjADf93rn3JoTyF757nl5YfYLDErPHETaMf2K7iA==
+	bh=dYtzk1kQGoFVuPme87msDkmzeuB2Gxp4ijJ5Zhjilmc=;
+	b=m7B9lPyNWiNeQj5Vd7z4cw2UPTn/eIJ1DEk226SjzheggJJOuZui1c6zaYJdgDjjPPDC
+	 Og0wedy8aVac8H0SEtB7S1AISjdBfF801bCRGu8Xu5+CihX6MzjBfSlbAXy8HSyiWQZMU
+	 HSKj8ClJVJ72wR43sYN3edgHfVU6080lUMMw0aPJh2CzHho6Z1LKj1x8bdqFrVFI1Sz5U
+	 cyGHOctCflNeABi2fWugLCVJlsLiAC0CpIUAfA+Wg/g8RJXlpyPmgvr3mBKh5gBHuTjsO
+	 nxDZgdSmR8lSGasL4+BsgMUb5b4gwRDPBMFBuXl/C8K8yeATkHBcB6hn8LfasFCBHhg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qHP0hzkT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX4+nvUF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF843606A322
-	for <linux-sctp@vger.kernel.org>; Mon,  7 Dec 2026 13:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF843606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE2C606FC75
+	for <linux-sctp@vger.kernel.org>; Mon,  7 Dec 2026 16:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE2C606FC75
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qHP0hzkT
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d60183f9so3905428c88.1
-        for <linux-sctp@vger.kernel.org>; Mon, 07 Dec 2026 05:03:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796648609; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX4+nvUF
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1847458b3a.3
+        for <linux-sctp@vger.kernel.org>; Mon, 07 Dec 2026 08:11:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796659916; cv=none;
         d=google.com; s=arc-20260327;
-        b=tCQkARkAjWyZM/X/rtYVmbC3BiCA9dpbeWMtN3Zar62CfWGUer92t8ViJjJBaR778B
-         uDJTPSzKLD1sgIfAlfWIqIEemVkN927U9A+0h9ccflmIZBG+emQNSGeWIx3s9U4YfeyL
-         FJw9BafngC7MlGsfDYEXMgD/5Ewuw2HaLahnQnBdL2zMNEDSY36xvULTFcvuYYFSRUBL
-         1onEsvEqutDhny1XTZ0hXcc5lJ7vaL54+bIb97fJKFYx7u4MoFf+VwGbkfMODqIwyDFq
-         uc9rTdHCf4x+jDyZOxYfb5PTwWqZgro82fzZgap5YbSAanI4CDXCmI9A5JQvHRGaNMv/
-         tQag==
+        b=NDEh/XseQcz7kwJh/uEfoRehBIOMDmrc4tX4s1U7e3OECRH4ultT7IWZvSr1uXDRQ+
+         fB+t9LexZLHiQUczH9N3WDPFVdpINF8QollamKax4tBmaeSwzEi9+9NldgV1IqWzCsKQ
+         FiaqzZOAar2uEkPkUbOwlxDj/WbSwcy0S40bQSMBBrQzNxWS3Wh41UX28/WXCG5U9mYD
+         Nd2QhT7ACC+0fwN3ObPfIAUPZ3MQMmqrEOYsYDfeSuR+wQa2/CKYnArQgcWK46fPwQ7r
+         8Urm0ux2cTnDrRAlcJeiqBs8ZvkICbr0fYBXigQM4fJmCWdCLnzXJNI60L+e000YPqUI
+         /zLA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=HnVxqopRxtuuADY1J6l51OssH6AFiKpRpQIg4IjUkdQ=;
-        fh=gkhVcB71Vkg13AzbYC4cQ8g1Yea6bLr99Gie95mhlKA=;
-        b=oYCcgJ3nWFMl04qjNUHaf78HMHjoaCEUX/Hdyg86jg5WrPxL4bgxFgqiy4d+u3K7J0
-         2nXs4yk5wm3c5Skmf8hBaERCkliswapWXRaaXo00DQSg9jcrxhB/1KSNJRaNHIAr3JhI
-         Lo5DxGKeuqHvewdp/vytAcrXp9rqHa+dy/nnzFAzZLd+E8HvFRJnwSOsOlLyr4HEFCGM
-         yC++Pclq6+2oLuoD/vfipdwxhu3gDgZ9/wZhD0T8IfhEbp3HHOYf4aEPxf3tlsl6Nu+i
-         2CeC3on3HfcSed7+MJvFG6nFccaV4PKg2fZDeQ8LiSc1PKKY8OllJOvEOc9r8AiHV/wL
-         MHyg==;
+        bh=dYtzk1kQGoFVuPme87msDkmzeuB2Gxp4ijJ5Zhjilmc=;
+        fh=XXIpJU7SsVsy1UJRVfLeW+SG/axuxxfW+WIPguzJS3w=;
+        b=MVV4CTIsW+VDFFToCb7D4X9StbhZLuWkyKo7SFicd9KIXVkDUUe0/LAzfeXZCR1qZw
+         GaofJcA76ntegB3UXtyMejeb9TJaTanSQSeEf+nDbzvVpKKwxFB+NLozHIKLNhXQj+L8
+         YPerTcDkj6hiOr2aCPrsmStzqGzJuHh4oW3u9K1fnEUFE0ZM44M7C3hAhohBugnCOYTW
+         APze8XZqIjarnkj15rjtUCIFTf814pedrq6Sbkx1YwQMAchy90XDC64h0TLDH+mB0pfE
+         bb5XqwmeHcwWbZHMp8u2u2yv8JL1jq9f1WSsIXhUhQ8CF5dxedXj+fUAYGGB0eClaZKp
+         HOkw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796648609; x=1797253409; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796659916; x=1797264716; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HnVxqopRxtuuADY1J6l51OssH6AFiKpRpQIg4IjUkdQ=;
-        b=qHP0hzkTe5/wpsPjR/OZWeVUcvBXObtoM/oj6yWd0GuRDnceo1g4LBbtRLpWfC8QCr
-         K78DB2Z8t1WgM5nSbmpxa253lclidgkAxzjDsarkiXrqIbYevuo1wh3xp0OlmiTdsMLf
-         K0RkE0P+f5S+vLjA0u/pvQDTKDqLGVfLS12z2RmZJiSlNJRhigdbscvU56R8q3hCcaPO
-         FXPe5ZShsOCTU5JHK4SbqYqN3HEAOBHmTbrGGBnPrib3pVjKnFa/VR8qPQEUJSdW9YaV
-         ZUf5tiCq93yWcGYngAVT3CpGquP8sqv5sab++TrGXuU5A1Nx2202GlaNebyC60hHfMAR
-         Yxdw==
+        bh=dYtzk1kQGoFVuPme87msDkmzeuB2Gxp4ijJ5Zhjilmc=;
+        b=JX4+nvUF3k+CG2iholSmYwGZ6vBd1MQoB91skn+mRIZnEt7jn/yuIIrwWzyLNOwJah
+         NZHrWwWBTfVTzijk6++mEqZ7AWKFTh4gw5mvxeFqt8NQe9DnT9HhsSHPMaI+9ux356Ls
+         K0q+wmI2AjfJljB6O3FFxWYgeOrZHZxG/vwUXlXUstWEeCd+Gd/LAvQTp+zdo8PdK5cD
+         OKLbtVcNeMOOl0WWx+7EuIYkLmf26pQrABNkH5lP7MgWRCnL1I44OZVpyMEn7kLGnN6X
+         Ymb/vfTHQJyahvhe6kd7p6jBVawBREBYgeEZ0xhN4CPO5nvY8M3EEvV1epLvwwVWtdDS
+         slKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796648609; x=1797253409;
+        d=1e100.net; s=20260707; t=1796659916; x=1797264716;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HnVxqopRxtuuADY1J6l51OssH6AFiKpRpQIg4IjUkdQ=;
-        b=D91FN3B/phtb+RpSi64e8Clm4KM7F+IlPY5cONjWHdZOxNmQS+wdmQookGLDECc9hv
-         7GuhhfkdacJMm8ue5vIQCyxGb/3Iz53AqQWmwrk6rXHLe1AhLJa3OkYKHX7Fit/fbDQq
-         GFy8nEh5S7noq0/FvAeXzdirGq1SE8YR1Avjr6mYoaNlHISBmQm69OPCcnI89J5C9d0x
-         h8PwR8YHtgqEJIuPMV+4TwWZ7bl2g0D8V/hFQL5LrAzikODareCLbnABornbspN46pX+
-         KSV81gMz9Er5d/+PeoJiqilOiSyV/X5F386YNPH7mTCtoJQnhq5RDVgWCSyqu1YcKh2l
-         peSw==
-X-Forwarded-Encrypted: i=1; AL+hErFpzpYq7QMi0Zwvs8RbSGNOJnPByQt95cvInkGQWWKvwc0NziWUjs74/SqYpfntbhf+mqIouN8GwJvZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8X6k9rn92RQsBC0wSIv62r/VwdNdHeVRa14rxHw9hh7LcqvOdC
-	+8HynwaCWNMoL1EaHga/qjna+ru0qtoeFt68P6ZRHZVQGpbhPj54ypr5VHgtzW/Zu6GkowzXN5k
-	DgfNKHM33b6ZMUE+dDZgTXEkENVOsRMcgXI3QrITI
-X-Gm-Gg: AZFdTZeyLwlicUC3TEZkLx9FTRySh+4lSvrcSACrVb6xzkmbQOlUKmqAPqdIy5pZndA
-	QFwiw8hPYqN8m6XkHI4Rw3o0Sp2n0zBxiXhBjI+OlIqTZeFG4XNu7zOQa0+l6uMVNOuOHkdK/X2
-	vqhtKW6GelczFmFqF0dfXAYBOKzjo0gjtmmEguou3G/d55xu0mZV3cXTNR20PUi87+DH1QFie0G
-	XnBb1mTIzh+o/3TTLyys5yNjjajRPj1A2TxzI/Qxxdmb55B6NtCl+u5vbtj1CDG2D5D+7YOfkDh
-	2wmk9Fraysx00U+pqH2a767oBl2VLRJiI6zNTWkSStPja55UJjQIMrcZwOj/9wK2Ci8WgcAzbKy
-	zIQv9ZJ9CdZ2zaV6QsTrrHTlYBItVJ2oGAkCkSMWKHsxT/tqEYe7Cs+SQIiib8yAa/Kr8MKSgKb
-	kmvcHCF1DWXar6a+mLm+yXgkiQjU/0D2tk6AupHq7+DLLUXdXC
-X-Received: by 2002:a05:701b:270e:b0:156:6676:d0e2 with SMTP id
- a92af1059eb24-1b5d70fb998mr9196249c88.10.1796648607310; Mon, 07 Dec 2026
- 05:03:27 -0800 (PST)
+        bh=dYtzk1kQGoFVuPme87msDkmzeuB2Gxp4ijJ5Zhjilmc=;
+        b=2PQpFVEAVvRV8p1Dkymc/nsp6j66wU9jHuEfU46K6RYpwK65x98pNQyianuvz3lJUk
+         VCTDz48o3vysQNJwdouK9bO3p2tdg0rPdPoZIkaGvAGtuH8q/ujOA2I3eYwS113AvtYG
+         jONNT/kkuj7uCxmzEpyI+DnTMF3SNFJrUIy2EnLHSBOLq6uUQ+xFpmFEaJXUQgsZp6E9
+         L8WE8AztARpWAvH21GY1bE/Ffl3cC9Kj9K5kWnoFCwNAFCR96hQpJm+e6mBYM+XLq4+3
+         eKM5dxeF6w2UTnFNiQA/w/EAfKUoEfLL1OsHYq9SvMudSZm3kxKzjUIMugFcLQmw+Qel
+         JvuA==
+X-Forwarded-Encrypted: i=1; AL+hErH46IpBVBoWiamGwc02cEpqEXIvai2cZhVRQcUEX/1viIulE7LIZ8aFaqiEHWe3yzUT8pwmUt8x/qax@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ9LaFXF10Bt0roYyYjAos0phmZQ3CKKD97oE7Z9x3Pmt3vCZd
+	hTWYTLhTEfNWBQdTU4AeKce4agohXR1Aunlmzbw6rDeaWir5fgXVTy54U/YtwWrrOcrjk49JleO
+	vA5J1+ajykrnYoGmvdfOvTU3xSgbV1MY=
+X-Gm-Gg: AZFdTZdHTwOuSr1fTMfOC1UyoHtHpIMhHU4DEmYRaV3mN833SUbbVQBlGoTjnjmhZ8b
+	6v4mEpTmRWHkl9RpnmZInkRgomPiQL/p1cPVXKEvDLKHwCeDMAYXYyqqt8zMRBqYABgDb1UxzzX
+	APFYG1oa+2O5u84a39qzJ1Sirvz87eoRRv2GgqVVdFnWeBgWSdndWp70ked/MNGg9Z4e5WpL9Nc
+	/DtOLv+QmKJPMzD4epiaB/PwI+n+HhqC3tgwNwhabNA7WcBAuLB9cvgYI9zRwzihWS/38apx1ln
+	KqP6OdeJYSZtVgQZj3Tvutoh+wIAIeGAyFeqUG+oygo9fsXZAmb+Obyr4lMl3OfGIKJpuGXRtdC
+	U5EVRdibfRDZqo2+nGSoDvb+cZEXOqYTn3WhjqJonOcqKLc21pJiSKBuXDRw2iYkV5t4j5/zQ1H
+	s5IPhsY3cjZzAQvrrlXUNEj84YIJDxgU8EXQeR
+X-Received: by 2002:a17:90b:2dc3:b0:3a6:f1d2:57f8 with SMTP id
+ 98e67ed59e1d1-3b5e0537a71mr9280542a91.2.1796659916078; Mon, 07 Dec 2026
+ 08:11:56 -0800 (PST)
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -105,243 +105,69 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205172057.53933-2-bestswngs@gmail.com> <CAAVpQUDV5kNyQbcQk2RsOeR5h8xJiQMo0yEdU-2cvXpoaKxcsQ@mail.gmail.com>
- <CANgPUi0EoeBv7tukRpp6P6vMtU5Os5f20+TAWneQXM1ftu3NHw@mail.gmail.com>
-In-Reply-To: <CANgPUi0EoeBv7tukRpp6P6vMtU5Os5f20+TAWneQXM1ftu3NHw@mail.gmail.com>
-From: Kuniyuki Iwashima <kuniyu@google.com>
-Date: Mon, 7 Dec 2026 05:03:14 -0800
-X-Gm-Features: Aa3M54pPFsUeK6pEinmKhBjNA7gSIDQcQoW_2Phn6s7kSo6ZblTGO-UlbDi3CKc
-Message-ID: <CAAVpQUDdvhwZDaji2e8HgeBzC9Gwp0Gjs0g0nPjhpUkFV0=1QQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
-	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	Geliang Tang <geliang@kernel.org>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
-	Xin Long <lucien.xin@gmail.com>, netdev@vger.kernel.org, mptcp@lists.linux.dev, 
-	linux-sctp@vger.kernel.org, bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, 
-	Xiang Mei <xmei5@asu.edu>
+References: <20261202165010.50048-1-bugs@stellman-greene.com>
+In-Reply-To: <20261202165010.50048-1-bugs@stellman-greene.com>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Mon, 7 Dec 2026 11:11:42 -0500
+X-Gm-Features: Aa3M54qmKmoBo8i7W2jjUJQf3JODOGtplDWIRTkU0iqoRjcN4ssAg0FOkLaRwUw
+Message-ID: <CADvbK_fvg4J1C4JEothfZBFDpKRtb2iSnTOGkw+a4_1k0K3w_Q@mail.gmail.com>
+Subject: Re: [PATCH net] sctp: validate the Unrecognized Chunk cause length
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 3:10=E2=80=AFAM Weiming Shi <bestswngs@gmail.com> wr=
-ote:
+On Wed, Dec 2, 2026 at 11:50=E2=80=AFAM Andrew Stellman
+<bugs@stellman-greene.com> wrote:
 >
-> Kuniyuki Iwashima <kuniyu@google.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=887=
-=E6=97=A5=E5=91=A8=E4=B8=80 12:25=E5=86=99=E9=81=93=EF=BC=9A
-> >
-> > On Sat, Dec 5, 2026 at 9:21=E2=80=AFAM Weiming Shi <bestswngs@gmail.com=
-> wrote:
-> > >
-> > > sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. Wi=
-th
-> > > init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
-> > > uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
-> > > calls security_sk_clone() while newsk is still half-initialized and
-> > > newsk->sk_bpf_storage still points to the parent's storage. Early BPF
-> > > hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state i=
-n
-> > > sk_fullsock(), dereferences sk_bpf_storage, and calls
-> > > refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
-> > > cause early free after sk_clone() sets it to 2, or refcount saturatio=
-n
-> > > and underflow in sock_put():
-> > >
-> > >   refcount_t: underflow; use-after-free.
-> > >   kernel BUG at lib/refcount.c:37!
-> > >   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-> > >   RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
-> > >   Call Trace:
-> > >    <IRQ>
-> > >    bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
-> > >    bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
-> > >    bpf_trampoline_6442635922+0x4c/0xb4
-> > >    sk_filter_charge (net/core/filter.c:1255)
-> > >    sk_clone (net/core/sock.c:2594)
-> > >    inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
-> > >    tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
-> > >    tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
-> > >    tcp_check_req (net/ipv4/tcp_minisocks.c:934)
-> > >    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
-> > >   Kernel panic - not syncing: Fatal exception
-> > >
-> > > Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
-> > > when __GFP_ZERO is not set. Remove the conditional refcount_set() in
-> > > bpf_sk_storage_clone().  Move security_sk_clone() out of sock_copy() =
-to
-> > > after the clone is initialized and before it is exposed: before
-> > > security_inet_csk_clone() in inet_csk_clone_lock() and
-> > > mptcp_sk_clone_init(), and before sctp_sock_migrate() in
-> > > sctp_clone_sock().
-> > >
-> > > Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM pr=
-ograms")
-> > > Reported-by: <co+c4bff1ab7d214997@bugs.sh>
-> > > Assisted-by: LLM
-> >
-> > This tag is obsolete.
+> From: Andrew Stellman <astellman@stellman-greene.com>
 >
-> Will remove it in v3.
+> sctp_cmd_process_operr() reads the chunk type inside an Unrecognized
+> Chunk cause without checking the cause length. A 4-byte cause passes
+> sctp_walk_errors(), so the type byte is read from past the cause. In
+> the case run, it comes from an ASCONF chunk bundled after the 8-byte
+> ERROR chunk, and asconf_capable is cleared.
 >
-> >
-> >
-> > > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> > > ---
-> > > v2:
-> > >   - Move security_sk_clone() out of sock_copy() into inet_csk_clone_l=
-ock(),
-> > >     mptcp_sk_clone_init(), and sctp_clone_sock() (Kuniyuki Iwashima).=
- Place
-> > >     it before sctp_sock_migrate() in sctp_clone_sock(), since migrati=
-on
-> > >     already exposes and unlocks newsk via assoc->base.sk.
-> > >   - Document the caller requirement in sk_clone().
-> > > v1: https://lore.kernel.org/netdev/20261202185641.4035600-2-bestswngs=
-@gmail.com/
-> > >
-> > >  include/net/bpf_sk_storage.h    |  7 +++++++
-> > >  net/core/bpf_sk_storage.c       |  7 -------
-> > >  net/core/sock.c                 | 12 ++++++++----
-> > >  net/ipv4/inet_connection_sock.c |  1 +
-> > >  net/mptcp/protocol.c            |  1 +
-> > >  net/sctp/socket.c               |  2 ++
-> > >  6 files changed, 19 insertions(+), 11 deletions(-)
-> > >
-> > > diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storag=
-e.h
-> > > index 2926f1f00d65..6435c319ef11 100644
-> > > --- a/include/net/bpf_sk_storage.h
-> > > +++ b/include/net/bpf_sk_storage.h
-> > > @@ -29,6 +29,10 @@ struct sk_buff;
-> > >  struct nlattr;
-> > >
-> > >  #ifdef CONFIG_BPF_SYSCALL
-> > > +static inline void bpf_sk_storage_init(struct sock *sk)
-> > > +{
-> > > +       RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
-> > > +}
-> > >  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
-> > >  struct bpf_sk_storage_diag *
-> > >  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
-> > > @@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_d=
-iag *diag,
-> > >                             int stg_array_type,
-> > >                             unsigned int *res_diag_size);
-> > >  #else
-> > > +static inline void bpf_sk_storage_init(struct sock *sk)
-> > > +{
-> > > +}
-> > >  static inline int bpf_sk_storage_clone(const struct sock *sk,
-> > >                                        struct sock *newsk)
-> > >  {
-> > > diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
-> > > index 1c59300af05c..02203b89e16e 100644
-> > > --- a/net/core/bpf_sk_storage.c
-> > > +++ b/net/core/bpf_sk_storage.c
-> > > @@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, =
-struct sock *newsk)
-> > >         if (!sk_storage || hlist_empty(&sk_storage->list))
-> > >                 goto out;
-> > >
-> > > -       /*
-> > > -        * The maps lead to newsk as soon as an element is linked, bu=
-t
-> > > -        * sk_clone() sets sk_refcnt only later.  Until then it holds=
- whatever
-> > > -        * the slab object held before: no reference can be had yet.
-> > > -        */
-> > > -       refcount_set(&newsk->sk_refcnt, 0);
-> > > -
-> > >         hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
-> > >                 struct bpf_local_storage_elem *copy_selem;
-> > >                 struct bpf_local_storage_map *smap;
-> >
-> > Why are these churn still needed ?
+> Check that the cause holds a chunk header before reading its type. A
+> short cause no longer disables ASCONF.
 >
-> Sorry, I forgot to explain this in the commit message.
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> Tested only on net-next 19c484e12ed2 in arm64 QEMU with KASAN, with a
+> debug print added and an injected ERROR chunk: asconf_capable changed
+> from 1 to 0 without the fix and stayed 1 with it.
+> Found with Quality Playbook
+> (https://github.com/andrewstellman/quality-playbook) running Claude Opus
+> 5; the fix was drafted with OpenAI GPT-6 (Codex).
+> A reproducer is available on request.
 >
-> bpf_sk_storage_init() was only to avoid #ifdef CONFIG_BPF_SYSCALL in
-> sk_prot_alloc(), and zeroing sk_refcnt in sk_prot_alloc() made this
-> refcount_set() redundant. I can drop the bpf_sk_storage.{h,c} changes in
-> v3 and use #ifdef in sk_prot_alloc() instead.
+>  net/sctp/sm_sideeffect.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 >
-> >
-> >
-> > > diff --git a/net/core/sock.c b/net/core/sock.c
-> > > index 5675053625e6..a4c0075aa4c4 100644
-> > > --- a/net/core/sock.c
-> > > +++ b/net/core/sock.c
-> > > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const s=
-truct sock *osk)
-> > >
-> > >  #ifdef CONFIG_SECURITY_NETWORK
-> > >         nsk->sk_security =3D sptr;
-> > > -       security_sk_clone(osk, nsk);
-> > >  #endif
-> > >  }
-> > >
-> > > @@ -2283,6 +2282,11 @@ static struct sock *sk_prot_alloc(struct proto=
- *prot, gfp_t priority,
-> > >                 sk =3D kmalloc(prot->obj_size, priority);
-> > >
-> > >         if (sk !=3D NULL) {
-> > > +               if (!(priority & __GFP_ZERO)) {
-> > > +                       refcount_set(&sk->sk_refcnt, 0);
-> > > +                       WRITE_ONCE(sk->sk_state, 0);
-> > > +                       bpf_sk_storage_init(sk);
-> > > +               }
-> >
-> > Same.
+> diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
+> index 35f540fb15fc..e9c77577dc0c 100644
+> --- a/net/sctp/sm_sideeffect.c
+> +++ b/net/sctp/sm_sideeffect.c
+> @@ -997,6 +997,10 @@ static void sctp_cmd_process_operr(struct sctp_cmd_s=
+eq *cmds,
+>                 {
+>                         struct sctp_chunkhdr *unk_chunk_hdr;
 >
-> I tested a kernel with only security_sk_clone() moved and
-> init_on_alloc=3D0. security_sk_alloc() right below still runs before
-> sock_copy(), so an lsm/sk_alloc_security prog calling
-> bpf_sk_storage_get() hits uninitialized sk_state/sk_refcnt/sk_bpf_storage=
-,
-> or a dangling sk_bpf_storage on a recycled tcp_sock:
+> +                       if (ntohs(err_hdr->length) <
+> +                           sizeof(*err_hdr) + sizeof(*unk_chunk_hdr))
+> +                               break;
+> +
+>                         unk_chunk_hdr =3D (struct sctp_chunkhdr *)(err_hd=
+r + 1);
+>                         switch (unk_chunk_hdr->type) {
+>                         /* ADDIP 4.1 A9) If the peer responds to an ASCON=
+F with
+> --
+> 2.53.0
+>
 
-Well, simply block bpf_sk_storage_get() from the hooks
-in the verifier side then.
-
-No one has hit this, so there are no real use cases.
-
-
-
->
->   BUG: KASAN: slab-use-after-free in bpf_sk_storage_get+0x5ae/0x690
->   Call Trace:
->     <IRQ>
->     bpf_sk_storage_get+0x5ae/0x690
->     bpf_prog_1d4816f59791fee8_check_sk_alloc+0x43/0x60
->     bpf_trampoline_6442564797+0x65/0xfd
->     security_sk_alloc+0x168/0x230
->     sk_prot_alloc+0x122/0x280
->     sk_clone+0x81/0x1800
->     inet_csk_clone_lock+0x37/0x7b0
->
-> Also in sk_clone(), sk_filter_charge() runs before
-> bpf_sk_storage_clone(), where 22f100bd0134 zeroes newsk->sk_refcnt only
-> if the parent has sk_storage. Our fentry/sk_filter_charge reproducer
-> still panics on refcount underflow unless sk_refcnt is zeroed earlier.
->
-> >
-> >
-> > >                 if (security_sk_alloc(sk, family, priority))
-> > >                         goto out_free;
-> > >
-> > > @@ -2507,6 +2511,8 @@ static void sk_init_common(struct sock *sk)
-> > >   *
-> > >   * If @lock is true, the clone is locked by bh_lock_sock(), and
-> > >   * caller must unlock socket even in error path by bh_unlock_sock().
-> > > + * Caller must call security_sk_clone() once the clone is initialize=
-d
-> > > + * and before exposing it to concurrent readers.
-> > >   */
-> >
-> > No need to add doc.
->
-> Ok, will drop it in v3
->
-> Thanks,
-> Weiming
+Acked-by: Xin Long <lucien.xin@gmail.com>
