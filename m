@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843870;
-	b=Fp9FIFDNZonNIHHmefZ105deuFFKSsElwD4ySMSl+7qGBXhPc87BnBTEdq7IOtLNqb2s
-	 uykCQNVGSIj/TQS6w7QH3JQ6OA30HYpDVKKnV2KGoXhWvn7KLsYDMPlEOmjBVJCkIMlPF
-	 2wNcYy8l7K7eagMqrR7bXQa2aQziClV8MvLfaVPIYu8HIcj4RXrwsTTL33OWRjri8EBzG
-	 jtucc1LKKwIS4qlCk6i5nudW/9UvAkkmFlhhG2PTdgX7+DgXXQHGdYYPC5r3QqbD1oXim
-	 paMFt0zwLQ/D5Bm8f5AwBvCayqZb9BxhxJA4N3g2XzQyC0R1BXcWSAEPu5ciJHmirzg==
+	t=1796843877;
+	b=0D/S7lUAJ78YkZB4m5QSjilyAJDSi67llqrUtV/tMOnD3dlW4x+mZEgUB78/P9L2Gmdc
+	 dzIb4BXBrOdAKoInRIgBIlqnRrtVMHMnvmfxdHqWA+M+wGAunn+kRnOZ3qju6dQX7uS2v
+	 yu6Bdc6Zix8D1uDsT5caAUBjunAa7Gb147k6Ejtc8gl89pzMgmHsXwdimiQG/Td9mhYgR
+	 u6g497ifq7rWrywlTITxbIhGVtYBZ5OsjyRrlKchl/uK+gODt+QqnI+4+Doo1s01kpAgQ
+	 9WvBCyjVEJtNnJrlKYtVYxH8qo7qBx567sn3XipsCoegcCaHmOu22iraYIH5DrFxXRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=AplzvHz7EBKHomgaexiPWDsWvhabQSA+EKZg5mE5SMI=;
-	b=HnhFwK0rr+m2UonOHJGdy8esb0qgstKMXSCLwbmRGZZbrz2yJUj7jomw3pkIcMUwdQem
-	 E8tmIBWATGRFDgaQGH7QdaWDfUpOXMg7jml3uGfu0clExMJSmAfUmjm3WxMcHvUAHToFd
-	 9unMRL0CklO0Pw0V5vnf9gmNDOcZ9+PTstRbHyr+mZOamSs5825W2FA0B54KLpp4sm9OY
-	 Dv2L7ppJNbAeTJSF6wvZZfoLwIJUSYk0Wc9ROfkuunoHVBUwpPT6K7qGRys1Gni7vDh1V
-	 uuymFGZRoRn2Sj20AYhgYrmXhxAHBULqK9PgSFZ/GVmiQdJZiXjkofzdSH5z+a/Pbdg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GxGZMa9riZht4SBL7kNJnWAtTxhuD4/eYsRPvTT54wg=;
+	b=V9L9MgwvCv6qIupO4M+urrpv9BBmPAekWgoGqWK9khNZ8Cfd/LmjmYFeEVT/U9hvomNK
+	 pPeAQmtAo8f7617ZK0cirUedmfhwVqjWBDbcJcFPtfwYPu2Pylnxe1Kd8P1lf9fmfrG9K
+	 InycVkUbtPQn388GYxtCvypYBI416a+Vi3QmWB2zsu3LUgGWPvelhyfQl0pw0YpLHFhs4
+	 Xv6ijrfte6HHP9Y/NDiiDr1P3hHwI8kR/CGvkVuE1PYgZaGe6ze5zAN0OVV9LnrORH3/j
+	 idHLbAeQuM2bYmQ+ev3jHl4+KhKNJANXazA9ClV8FyH0W7wuk/X9eIWl6mj8lCQgp/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cellusys.com;
 	spf=pass smtp.mailfrom=cellusys.com;
-	dkim=pass header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=K5w+A8Wb;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=FfhxPaRJ;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5D1606A323
-	for <linux-sctp@vger.kernel.org>; Wed,  9 Dec 2026 19:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B5D1606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481AA606A323
+	for <linux-sctp@vger.kernel.org>; Wed,  9 Dec 2026 19:17:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 481AA606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cellusys.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cellusys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=K5w+A8Wb
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so10531255e9.2
-        for <linux-sctp@vger.kernel.org>; Wed, 09 Dec 2026 11:17:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=FfhxPaRJ
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so1670205e9.1
+        for <linux-sctp@vger.kernel.org>; Wed, 09 Dec 2026 11:17:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cellusys.com; s=google; t=1796843867; x=1797448667; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AplzvHz7EBKHomgaexiPWDsWvhabQSA+EKZg5mE5SMI=;
-        b=K5w+A8WbavBvChEKCtuD4axgEqz7rBtqT8EpefXJcVac3p7hc1X3DrV5jHjOy/cPZX
-         RZbtxuj6uZJa35itLZEGSzJ2jryi8m5F9IvkhvdsgIEBPV9gjlS9wfIzuQrCdy774qF7
-         JlhQYLafpTw2+9m5RU72GZkyagDaL0FrWa/OIskeYWai7ChrKr58XD+AwyYlvKDg6wbB
-         ks2PuKTYgOvGqy3m93cHKX0YXzOu1wj4SFXevt9Vv2z38NEHCCLyw4Hzpu62V2n+G78i
-         nB0DVBcZBQMk8tDsw4dByoz8wMXzaFY2kMlvEFTRdUpc/uKbUWM/5fT02P8IoxDkomdF
-         RFoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843867; x=1797448667;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=cellusys.com; s=google; t=1796843876; x=1797448676; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AplzvHz7EBKHomgaexiPWDsWvhabQSA+EKZg5mE5SMI=;
-        b=nYm/VYie3j4BY3fG0NCihbAYQ1HV7kzFhyPBzdbTD1MWVMNKVhrvM5ixSNQ9AXdOHP
-         yA0awpir5sALp9SDv0ftkft6LFAQ3bNzk8L5M0Jc8bLH0LD5u5mzpm/yozMJAGegOAWn
-         TTZfx3X3FDv9nlKs2Ob0bXRnaxmFw2Jrbo7Cy/YB0Gc6mYQf6S3N8M9KfCmOk/UQ1mzG
-         81LNnYYQ8eJSO9LY+67qieyvlxwHi/XMCDtjEFS73hsGX/AXkUXE8nwOVbLwojp66kNq
-         Xfj8+mvjJXIHpAP/pwcEJ00P7huM6/0pL28zWONfXLjDin9HbiHTIx5p3K81R8APmxI7
-         p81A==
-X-Gm-Message-State: APuU4Z/YK+UKEAwIkQqxjA4uI5AGvnxOXA3uuZrf9bqMBDeaV9mzse7/
-	3AQ8IbbwklRfB15EfldprqeBqdIo+Y03Yuu+/JX4zOpt2GqR0KomFIHRaQu2oBaIAwg=
-X-Gm-Gg: AZFdTZfActz6xWKm6A0BU4e2LhpDidbcqBhPkYtxEVZVqiSSY0WfI49G66noXffQlA3
-	z3geWLFm9TUbr5fEwfHH5BE2oBgXKYl4d8p0FPS9Nt4uErs8jZe15bu7EtCuKW8tCp3X+s6Pk07
-	MIm+A5SMO88iSaRLs9b8YI14zUdJS4hbYgbdXPA8rQVtGpZsAdiYWxvfTNBXvR9+55C22SfBGN8
-	dQ0WM0yfIyAoeaAnXS+8glsXq4Bw7fZUWNJaNBFzO4BMDDCp64UbgTlEYwe2cLBSsWz6oAzWNgl
-	vvq/kIq2q0mCzDPrcA7UwXbSE/F5kc8odENgbVVKtNXakLu4BzGWpqw/eBPrpEEV4ObeaSs6Lfg
-	dHp9WjGp5fFs0XN9TlvacMWtvianNcW9VDyXw68tjFEMzL6hWtiB+5l6SwB9bjR/xQ3Thy9GFDm
-	De0NsQOPSlhyVlmaSQk9enWDW/eiSCjtQw7uiuaLyuCxCSsO1jQv2Mtmwzaow4p4SsuyRcvJsr5
-	mTct7vzGULCjKtqsAIO1cUwbHfGs0VzHy4nUbAd+6utrLXcbfsbzsBM5OAyozGUObKT/ChDKhYo
-	JxLjKbLaVQGTUTMNys7MfeFMbimcAkYIxqhKldlwINU0+TJPFJ/5IMk/uN0bVpVVGDYkLO8TQ5s
-	iX0kcIZrK7oBSPEbZXN7Odoal5vvFxnLZI+J3K3lB
-X-Received: by 2002:a05:600c:630f:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bc0ed4822cmr67751815e9.27.1796843867498;
-        Wed, 09 Dec 2026 11:17:47 -0800 (PST)
+        bh=GxGZMa9riZht4SBL7kNJnWAtTxhuD4/eYsRPvTT54wg=;
+        b=FfhxPaRJ7FZTh0fM3kum9/EJLxJSxSwsfQllcEmg4fjOXRk/B3yYdAzgwzKPKAqWPJ
+         xDOk8HY42k/fGmcUlOq2W+SV2+JRQFyFvpeAHCbeHbtxc7rHUKLZvMN6LZQp74hzXyvx
+         9wSS+6Q/d+R0zI1Gv4JTEo9Qk5lGoBwMMnsHL5A1TVsw44gUEVxEIapOhTc6Bbx556ZF
+         T3DWU+4XD/Xnw1N3QP2BDmubPB1hrbCWwzN6zXaeal/3tc+LoFqaWRSbTNicIOjy6VNV
+         AgH5C0AinXmcFovb+mXxMbD/z90XOa7VowJ6G9T8awR9RKriUvDqrxCdO1lUU4f37zrK
+         MFWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843876; x=1797448676;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GxGZMa9riZht4SBL7kNJnWAtTxhuD4/eYsRPvTT54wg=;
+        b=yxm3h+uKIys/jcvkdLhLSZMoyAZ5x1HXeodZOrA4rgjxP8K7enslGvDSyEM/zljTsZ
+         BASN8ke2jh+YSIHY8SUWtHGdlY4z6PErZ9Q6c1HrxgiusLR4wU/F17/0r/owaXYfuPCk
+         AzKdahU0HA+jsyvMsofRCNVaQcHDfCQUaG05lLGpwGGnTbqOZcuHhjVqxOrogMl/dXmg
+         QKM93WCE/L9BW4vvq/KJ3MKZdy9p7uJ8eNPXZNK2gMxJVlRzMPJgkqGgJ4xZldbo4RwA
+         8TU8pTQD0i2bTnu1m823wxhfqpLEs/z8i8JW4QwptnukiD2BvR+Y1eTzPiDPr1Y845MC
+         wkrA==
+X-Gm-Message-State: APuU4Z8tKrPenv2vb0x7qGFYq5JDE517woKOm0o+kE1dT4G+yV3MStWo
+	KFByt77rgweUP16JAy1SKYEpyN0vmVFR4Zw5b1/BZDNr49MVS8ULEAbicI8FsRo6qok=
+X-Gm-Gg: AZFdTZe4R3wOwOtv5dJWoVIF0ujgHsEjIi8qIiy2/PpnK6GPTb0uGoxnlY7yP9UKBGZ
+	HeFULAlqBpweB3+7ZPXYdivQ23p0qtLPG+3MNSOzT146Zhquihz8FJ6LhHW7/N2v6TGh4H2MRey
+	sO0xkmhBWjfs5UyBnto5BJuZto9J/iGEA2eNfQBuxdjzWPRM1TTq1/BUdqaRlXFCUhoXJ9f/XYO
+	nnH2PsycxxysHDkT9ZBBhLId93hQSRPD7RpHsC9/DdcYY41hYtSO6uzncshLK+I+1j+UT1puiLB
+	tVSDP8rxQqK3dsoXS6iRMripX1B0+4snP1WvBl/jPzBHznlqjseORIrQhiVrn45KAijcja5jEbY
+	mG3HJKGtwXxwTt9ilXeh0nkTCwyrOtgPPv23v758W08u+2eDK/g85O8Kp48XVP1qnxcvpg6U6Mo
+	ShQBswZd0EtSUbHXCgWRAmr3qPdtYMlIV45+iuqL3HO/kQ9Quk3BZ6oICoSYF3ZePpTctBMVC6L
+	BAOerGeWpOBhVFR3iV0mr4NDPpTj8FQRVXSXdC6sSVfa8zUst29ID3mutO7ZE7ON/q3DFMDW7OC
+	C8D1qAVgLt3+7RJqg9WMXATjyNCfgRkZc8/6G8gkT6/qNqhQwc2HBlXtxVl9tkxWqx5v+snQ+/r
+	Op8PEoK1fpS3bG4v+uoM=
+X-Received: by 2002:a05:600c:46d4:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bc19d0b4fdmr9691325e9.0.1796843875689;
+        Wed, 09 Dec 2026 11:17:55 -0800 (PST)
 Received: from dscRocky-build.localdomain (ip-83-147-170-154.wfd.metro.digiweb.ie. [83.147.170.154])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19ff5277sm7679415e9.15.2026.12.09.11.17.46
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19ff5277sm7679415e9.15.2026.12.09.11.17.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:17:47 -0800 (PST)
+        Wed, 09 Dec 2026 11:17:55 -0800 (PST)
 From: Warren Briggs <wbriggs@cellusys.com>
 To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
 	Xin Long <lucien.xin@gmail.com>,
@@ -89,10 +91,12 @@ Cc: linux-sctp@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Warren Briggs <wbriggs@cellusys.com>
-Subject: [PATCH net v5 0/2] sctp: peer state after an INIT collision or a peer restart
-Date: Wed,  9 Dec 2026 14:17:05 -0500
-Message-ID: <20261209191707.3301-1-wbriggs@cellusys.com>
+Subject: [PATCH net v5 1/2] sctp: carry peer capabilities across an INIT collision
+Date: Wed,  9 Dec 2026 14:17:06 -0500
+Message-ID: <20261209191707.3301-2-wbriggs@cellusys.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261209191707.3301-1-wbriggs@cellusys.com>
+References: <20261209191707.3301-1-wbriggs@cellusys.com>
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -104,118 +108,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch 1 is v5 of "sctp: carry peer capabilities across an INIT
-collision". Its changes since v4 are listed in the patch.
+sctp_assoc_update() folds a temporary association into the existing
+one. It is called through sctp_sf_do_assoc_update() from
+sctp_sf_do_dupcook_b() when an INIT collision is resolved, and from
+sctp_sf_do_dupcook_a() when the peer restarts. Besides the transport
+list, the AUTH parameters, the stream state of an association not yet
+established and, on a restart, our own TSN state, it copies only
+asoc->c, peer.rwnd, peer.sack_needed, peer.auth_capable and peer.i.
 
-v4: https://lore.kernel.org/all/20260928190401.1641260-1-wbriggs@cellusys.com/
+The remaining peer capability bits therefore keep whatever the
+surviving association held before, rather than what the peer
+advertised in the INIT being processed. In the collision case, with
+the surviving association still in COOKIE-WAIT, that is the value it
+was created with.
 
-Patch 2 is new. While testing the restart part of patch 1, a stream
-reconfiguration request still pending when the peer restarts was
-found to make every later request on the association fail. The
-problem is already in net and is not caused by patch 1, but its fix
-relies on patch 1 taking strreset_outseq from the new association, so
-the two are sent together.
+Forward TSN is the visible case. The INIT-ACK is built from the
+temporary association, so it advertises Forward-TSN-Supported; once the
+collision is resolved the surviving association holds
+peer.prsctp_capable == 0, and the first FORWARD TSN chunk the peer sends
+is answered with ERROR "Unrecognized chunk type". ecn_capable,
+asconf_capable and reconf_capable are lost in the same way.
 
-Not covered by this series: when an INIT collision is resolved on an
-association that is already established, sctp_sf_do_dupcook_b() does
-not tear down an ASCONF still in flight, as sctp_sf_do_dupcook_a()
-does on a restart, while patch 1 takes addip_serial from the new
-association in that branch. That case needs its own look and is left
-for a separate patch.
+ASCONF and RE-CONFIG also depend on two inbound sequence counters,
+peer.addip_serial and strreset_inseq, which sctp_process_init() derives
+from the peer's Initial TSN (initial_tsn - 1 and initial_tsn) on the
+temporary association only. Without them the surviving association
+would have the capability but discard the peer's ASCONF and refuse its
+RE-CONFIG requests as out of sequence, so they are re-derived from the
+copied peer.i.
 
-Testing. Both patches were tested on net at 06fe740f7bec, built and
-booted as the running kernel with sctp as a module. Three sctp
-modules were compared on that kernel: net unchanged, net with patch
-1, and net with both patches. Each test ran in a network namespace
-with both ends of every association on the same host, using plain
-sockets only.
+On a peer restart the surviving association is already established,
+and its own outbound counters, addip_serial and strreset_outseq, have
+moved on with each ASCONF and RE-CONFIG request it has sent. The
+restarted peer expects them to start again from our Initial TSN, which
+the restart keeps: sctp_tietags_populate() retains it, and
+sctp_unpack_cookie() bases both counters of the new association on it.
+They are therefore taken from the new association in the ESTABLISHED
+branch, next to next_tsn. Without that the restarted peer discards our
+ASCONF and answers our RE-CONFIG request with bad sequence number.
 
-INIT collisions happen in practice when both ends of a link connect to
-each other at the same time, for example M3UA or Diameter peers that
-both reconnect after a link failure. For testing, one was made on
-demand: one socket connects before anything is bound at the peer's
-address, and the ABORT that draws is dropped with iptables, so the
-socket stays in COOKIE_WAIT. A second socket is then bound to that
-address and connects to the first, and the kernel resolves the two as
-a collision. The surviving association's peer state was read back and
-exercised in both directions.
+The two address flags fail the other way round. sctp_process_param()
+clears ipv4_address and ipv6_address and sets them from the peer's
+Supported Address Types, but only on the temporary association. The
+surviving association keeps the permissive defaults from
+sctp_association_init(), so it can believe a peer supports an address
+family that peer never advertised.
 
-Read back from the collided association:
+peer.adaptation_ind is recorded on the temporary association in the
+same way, so the SCTP_ADAPTATION_INDICATION notification raised after
+the merge reads a stale value, or none.
 
-prsctp_capable   SCTP_PR_SUPPORTED            unpatched 0, patched 1
-reconf_capable   SCTP_RECONFIG_SUPPORTED      unpatched 0, patched 1
-asconf_capable   SCTP_ASCONF_SUPPORTED        unpatched 0, patched 1
-ecn_capable      SCTP_ECN_SUPPORTED           unpatched 0, patched 1
-ipv4_address     sctp_diag sctpi_peer_capable unpatched 1, patched 0,
-                 with the peer advertising IPv6 only
-ipv6_address     sctp_diag sctpi_peer_capable unpatched 1, patched 0,
-                 with the peer advertising IPv4 only
+intl_capable is lost too but is deliberately not carried here. It
+selects asoc->stream.si and affects the fragmentation point, and the
+outqueue may already hold data when the merge runs, so changing it
+safely needs more than a copy. It will be addressed in a separate
+patch.
 
-Outbound, sent by the collided association with patch 1:
- - SCTP_RESET_STREAMS puts a RE-CONFIG on the wire; unpatched, the
-   call fails with ENOPROTOOPT and nothing is sent.
- - sctp_bindx(SCTP_BINDX_ADD_ADDR) puts an ASCONF on the wire;
-   unpatched, nothing is sent.
- - a PR-SCTP message it abandons is followed by a FORWARD TSN;
-   unpatched, none is sent.
- - DATA it receives in a CE-marked packet is answered with an ECNE;
-   unpatched, none is sent.
+peer.auth_capable is already carried, added by commit 1be9a950c646
+("net: sctp: inherit auth_capable on INIT collisions") for the same
+reason. This extends that to the rest of the block.
 
-Inbound, sent by the peer to the collided association, with patch 1:
- - a FORWARD TSN is accepted; unpatched, it is answered with ERROR
-   cause 6.
- - a stream reset request is performed; unpatched, it is answered
-   with bad sequence number.
- - an ASCONF (set primary) gets an ASCONF-ACK; unpatched, none.
- - the adaptation layer indication in the peer's INIT reaches the
-   application with the value sent; unpatched, it does not.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Xin Long <lucien.xin@gmail.com>
+Signed-off-by: Warren Briggs <wbriggs@cellusys.com>
+---
+Changes since v4:
+ - on a peer restart, take addip_serial and strreset_outseq from the
+   new association in the ESTABLISHED branch, as found in review of
+   v4.
+ - the commit message covers both callers, the INIT collision
+   (sctp_sf_do_dupcook_b) and the peer restart (sctp_sf_do_dupcook_a).
+ - rebased on current net.
+ - a stream reconf request left pending across a peer restart, found
+   while testing this version, is fixed separately in patch 2.
 
-Peer restart: the peer of an established association was aborted
-with its ABORT dropped, then reconnected from the same address and
-port, raising SCTP_RESTART on the surviving association. That
-association sent one ASCONF and one stream reset request before the
-restart and one of each after. Unpatched, after the restart the
-ASCONF got no ASCONF-ACK and the stream reset request was answered
-with bad sequence number. With patch 1, the ASCONF was acknowledged
-and the stream reset was performed.
+Changes since v3:
+ - re-derive peer.addip_serial and strreset_inseq from the peer's
+   Initial TSN, so inbound ASCONF and RE-CONFIG are accepted.
+ - dropped intl_capable, to be handled in a separate patch.
+ - carry peer.adaptation_ind.
 
-Pending request across a peer restart: as above, but with one request
-left unanswered across the restart by dropping the peer's RE-CONFIG
-answers until the restart had completed. This was done for an
-outgoing SSN reset, an add outgoing streams request and an
-association reset. Without patch 2, the old request was retransmitted
-after the restart and answered with bad sequence number, and a new
-request of the same kind then failed too (tested unpatched for all
-three, and with patch 1 alone for the first two). With patch 2, the
-old request was not retransmitted, the application got a FAILED
-event for it, the outgoing streams were back as they were before the
-request, data was sent on stream 0, and a new request of the same
-kind was performed.
+Changes since v2:
+ - dropped asoc->peer.hostname_address. The field no longer exists,
+   removed by commit bd4b28189469 ("sctp: delete the obsolete code for
+   the host name address param").
+ - wrapped the commit message at 75 columns.
+ - added the Fixes tag.
+ - retargeted at net, subject prefix corrected.
 
-Pending request never transmitted: sctp_bindx(SCTP_BINDX_REM_ADDR) was
-asked to remove the association's last address, so the delete was kept
-pending and every control chunk other than ASCONF was held back, and
-an add outgoing streams request was then queued but never sent. The
-peer then restarted. A Linux peer sends its COOKIE ECHO to the source
-of the INIT ACK, which is an address the existing association does not
-know yet, so for the test it was sent to the address the peer first
-connected to instead. With patch 2 the application got a FAILED event
-for the request and the outgoing streams were back as they were before
-it. This case relies on patch 2 finding the request without the
-transport check: with that check, there was no event and the added
-streams stayed.
+Changes since v1:
+ - added ecn_capable, asconf_capable, reconf_capable and intl_capable,
+   the missing fields identified in review of v1.
+ - also added ipv4_address and ipv6_address, which are set from the
+   peer's Supported Address Types on the temporary association and are
+   lost at the merge in the same way.
 
-Warren Briggs (2):
-  sctp: carry peer capabilities across an INIT collision
-  sctp: drop a pending stream reconf request on peer restart
+ net/sctp/associola.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
- include/net/sctp/structs.h |   1 +
- net/sctp/associola.c       |  14 ++++
- net/sctp/stream.c          | 150 +++++++++++++++++++++++++++++++++++--
- 3 files changed, 158 insertions(+), 7 deletions(-)
-
-
-base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+index 4521be3bd85a..9a78fd8ec80c 100644
+--- a/net/sctp/associola.c
++++ b/net/sctp/associola.c
+@@ -1107,8 +1107,19 @@ int sctp_assoc_update(struct sctp_association *asoc,
+ 	asoc->peer.rwnd = new->peer.rwnd;
+ 	asoc->peer.sack_needed = new->peer.sack_needed;
+ 	asoc->peer.auth_capable = new->peer.auth_capable;
++	asoc->peer.prsctp_capable = new->peer.prsctp_capable;
++	asoc->peer.ecn_capable = new->peer.ecn_capable;
++	asoc->peer.asconf_capable = new->peer.asconf_capable;
++	asoc->peer.reconf_capable = new->peer.reconf_capable;
++	asoc->peer.ipv4_address = new->peer.ipv4_address;
++	asoc->peer.ipv6_address = new->peer.ipv6_address;
++	asoc->peer.adaptation_ind = new->peer.adaptation_ind;
+ 	asoc->peer.i = new->peer.i;
+ 
++	/* Re-derive sequence counters from the peer's Initial TSN */
++	asoc->peer.addip_serial = asoc->peer.i.initial_tsn - 1;
++	asoc->strreset_inseq = asoc->peer.i.initial_tsn;
++
+ 	if (!sctp_tsnmap_init(&asoc->peer.tsn_map, SCTP_TSN_MAP_INITIAL,
+ 			      asoc->peer.i.initial_tsn, GFP_ATOMIC))
+ 		return -ENOMEM;
+@@ -1134,6 +1145,8 @@ int sctp_assoc_update(struct sctp_association *asoc,
+ 		asoc->next_tsn = new->next_tsn;
+ 		asoc->ctsn_ack_point = new->ctsn_ack_point;
+ 		asoc->adv_peer_ack_point = new->adv_peer_ack_point;
++		asoc->addip_serial = new->addip_serial;
++		asoc->strreset_outseq = new->strreset_outseq;
+ 
+ 		/* Reinitialize SSN for both local streams
+ 		 * and peer's streams.
 -- 
 2.43.7
 
