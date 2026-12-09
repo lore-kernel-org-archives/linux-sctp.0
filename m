@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819596;
-	b=ktmxE6cN1oCnZjRKS25VpvIc0B5c7dkJL0LUPTbXBWeE9g4UXy3yUUkhHtCVHJQ4IZlx
-	 QuOK4VNqXVcJcIZrOIfR09xM/Yy3x25ChS+aNWaeWyBsGunYPeTUfJ6/Ew7WOujQHAs8I
-	 9vC2CiAoAY5l71D4V0JFGll2fkgVViACJeVFYCPagGuRdDK18U+z9EFNCL0e2TItmf+mn
-	 B5gpL4uAPSiXW119kRlixZs4WBFvWLJWRfJgy8v0LauvGnIIwIKMes51PhcrsYPwlXk/U
-	 gSUYAsMpBBgs8omO/GtUDFAHEO5SGg3R4szBD7RUAByKSbKR9qhRRGiJU2SzOhPpRvg==
+	t=1796831252;
+	b=O+rlvXFBCiT/Ahi3WWpfZTQhm1+PI5B/mrPsxcPyJ5b/LPK1X2C+CBTWmMfqe7g1xkvR
+	 emGgckNLGf5RWWlkcxR8XmZ/mEycflWn1eeBWM7USWnXBVMCLFv6POHlwiN4LJYC26dJ2
+	 BqbRnL8IW1HPjcz+otduQo92ClysqlQ0PT1xf76+wekI9zBuyC5fwSng/XdQFjjaCM7BZ
+	 tWcPtBknDHWs05s+hI9MqO58o19xSbBiPvYTU5ai+iJ0niGveTQsnh3/VxwLDr51Dku34
+	 ttejH0+gfgmm6BJallLnNwX5STsbWl7gcSxnARtE+Yt8GDTurTGrR/bLqdcVukILVvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819596;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831252;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=0/Sed6c0TKAMP32N2c5iS0/+C/l9MhFHbbGkLbi6QVG0lruSsMyBwV86I+sm0c/FGlFJ
-	 rmks2KMZbFYn8WuHpojUWbZSoIXklXWze2usY3AYw/LrN3LFAEt2DU1fRt/J4raBvX9uZ
-	 au0hT7kQw/FYxKN15Wp23v1F/JQ11mCb5HGoYddeNn22Rj7RiGyN4ovduCxTgGVXVwuEN
-	 0/CThVvSeKu20pGkfV+TZfY/PDIaQMV3jelVskgfshS3dC3x7lz2D3r3HpGIi+louRBDW
-	 kFZm5MXLFLM/D9idT8GxgC0CUD0yudqpX/3TFj/dtqEnvePbMRp0RhrCDjHmSQG/Xaw==
+	bh=S8bZIDDRx0Hbpv71bikyTXj2Fb3OUYl4YT6QlKbRvI0=;
+	b=dm9lmASOhu+R6/lM22n4kw+6Lr7ofxA9ZvzeJjq0V3seaTCSazatoyTf9xHf14cwEFkN
+	 LyLPXntfaZU7Js2NvqaVbPeUpM7+Wv8Nv3wHYl+snFGLSAf/CaZm+D+kNVUN7XVZ0TSa6
+	 qXzLaYmS0unIMlBADpEnLsn10km9Y40HikYbuXtDb0LzFAAs2Q11kVlhZgcu28R5qevsg
+	 on6U1PndbGV0vamuY7PCKCDIGHdirdqPAhnO9xwBNhFAFiW+2xNjQwV7biwWzbMgHdFsK
+	 bDoqgiHgqOfWVspcgJmpG7j6Wnd1IRbuCXo1E9Gll8zF4sYAU9V+rk/3FpNBM7hnSOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TD5+I8xK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV06tC8T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D88606A32D;
-	Wed,  9 Dec 2026 12:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3E0606A31D;
+	Wed,  9 Dec 2026 15:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TD5+I8xK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379981F00A06;
-	Wed,  9 Dec 2026 12:33:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV06tC8T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92B861F0092B;
+	Wed,  9 Dec 2026 15:47:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819595;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TD5+I8xKUwbw0n1CAQtkhSiYyEkYfsMQct1dTtR6uFXtW5803t+Skb6CcFiDcOj7X
-	 Bz1rXSsmhw+dvwtnzBifCD7k5iR4DQR/17+T/T9o7sGalVatx9o9+ufntcDF7YpM9N
-	 IafTM48l6FTJqxf2xHaDAVvSN5exw67skiZ6mdwB4f/Bw6Jx1zwaXORgzf0KqgTcTU
-	 qqzovhzKuQANMdgBkLastYhs6+dZ8W6nG+B2it53L/9Wt+wOgS7tMXhW9/INbT2o2/
-	 cx0UIQKKAtzxdBuAhrsqnmhRST4qvT1NEBVQsiXzS2rEp5Hf0GS/6k+Kq3FKXhw1sK
-	 k9o88/4HZKDvw==
-From: netdev-bot+sinfo@kernel.org
-To: Shawn Shao <shawnq1@163.com>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
- Xin Long <lucien.xin@gmail.com>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] sctp: validate SACK gap-ack block ranges
-Date: Wed, 09 Dec 2026 12:33:14 +0000
-Message-ID: <179681959471.3307.2342361820259880074@kernel.org>
-In-Reply-To: <20261209122748.3833098-1-shawnq1@163.com>
-References:
- <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
- <179635072618.3146.12542354371056584235@kernel.org>
- <willemb.269cbda263ff@google.com> <20261209122748.3833098-1-shawnq1@163.com>
-Auto-Submitted: auto-generated
+	s=k20260515; t=1796831252;
+	bh=S8bZIDDRx0Hbpv71bikyTXj2Fb3OUYl4YT6QlKbRvI0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nV06tC8TVFvKUQygQbr+xIsoLAr09rBmlhCJ8rR2RcaiPe/PLyYr/FekXZCpK8Wwy
+	 Fcp9TMvitkUXpnhp7canF1+UC78/MXsQac7xZg3jWWfaJMLgx3duvuXwAxe38yLQP7
+	 XndXmONL4TXkl7ufp8Z4xRyqNR7qlyg+3AIJEvM3z0qnIAqXVVOeqLvkdqbF67uxAh
+	 B5pT+6L7SYXZ85UHYqeb3U1hhnBDx8Dqz80uPmcp0UQnel/MTnz7bh+AGNprPL8JCZ
+	 X4yS4kFmg8cOiyItkZ/BIgn0jGLkSZ2uVlef0zfDdRhgMC/2r/KKd+ual/jovz9k23
+	 g+8A5Hv44VFLw==
+Subject: Re: [PATCH net 1/2] sctp: copy only the error cause into a remote
+ error notification
+From: netdev-bot+sashiko@kernel.org
+To: kq5y@proton.me
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 09 Dec 2026 15:47:31 +0000
+Message-ID: <179683125107.3148.11485560670915267533@kernel.org>
+In-Reply-To: <20261205144434.28458-1-kq5y@proton.me>
+References: <20261205144434.28458-1-kq5y@proton.me>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -69,21 +64,135 @@ List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi!
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Low priority / nit picks for your consideration:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+- [Low] Userspace-visible change in recvmsg ancillary data for
+  SCTP_REMOTE_ERROR notifications.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Pre-existing issues:
+- [High] A remote peer can make the receiver queue one SCTP_REMOTE_ERROR
+  notification skb per error cause in an ERROR chunk, with no limit…
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+--
+
+sctp: copy only the error cause into a remote error notification
+
+This patch changes sctp_ulpevent_make_remote_error(). The
+SCTP_REMOTE_ERROR notification is now allocated with
+sctp_ulpevent_new() at the size of the current error cause, and only
+that cause is copied into it. Previously the code used skb_copy_expand()
+on the remainder of the ERROR chunk and trimmed the result afterwards.
+
+> diff --git a/net/sctp/ulpevent.c b/net/sctp/ulpevent.c
+> index 8920ca92a0115..da899e8168d91 100644
+> --- a/net/sctp/ulpevent.c
+> +++ b/net/sctp/ulpevent.c
+> @@ -389,27 +389,23 @@ sctp_ulpevent_make_remote_error(const struct sctp_association *asoc,
+>  	/* Pull off the ERROR header.  */
+>  	skb_pull(chunk->skb, sizeof(*ch));
+>  
+> -	/* Copy the skb to a new skb with room for us to prepend
+> -	 * notification with.
+> +	/* Copy only this cause into the notification, not the rest of the
+> +	 * chunk.
+>  	 */
+> -	skb = skb_copy_expand(chunk->skb, sizeof(*sre), 0, gfp);
+> -
+> -	/* Pull off the rest of the cause TLV from the chunk.  */
+> -	skb_pull(chunk->skb, elen);
+> -	if (!skb)
+> +	event = sctp_ulpevent_new(sizeof(*sre) + elen, MSG_NOTIFICATION, gfp);
+
+[Severity: Low]
+
+Does this change the ancillary data that recvmsg() returns for
+SCTP_REMOTE_ERROR notifications?
+
+The old skb came from skb_copy_expand(chunk->skb, ...). That goes
+through skb_copy_header()->__copy_skb_header(), so the notification
+kept the received packet's tstamp, mark and priority. The new skb comes
+from alloc_skb() through sctp_ulpevent_new(), so all of these fields
+start at zero.
+
+Notifications have event->chunk == NULL, so sctp_recvmsg() hands the
+notification skb itself to sock_recv_cmsgs():
+
+net/sctp/socket.c:sctp_recvmsg() {
+    ...
+	if (event->chunk && event->chunk->head_skb)
+		head_skb = event->chunk->head_skb;
+	else
+		head_skb = skb;
+	sock_recv_cmsgs(msg, sk, head_skb);
+    ...
+}
+
+So with SO_TIMESTAMP or SOF_TIMESTAMPING_RX_SOFTWARE set, the
+application would now get the time recvmsg() ran instead of the ERROR
+packet's arrival time. This is because __sock_recv_timestamp() uses the
+current time when skb->tstamp is 0. SO_RCVMARK and SO_RCVPRIORITY would
+now report 0.
+
+The ABORT path in sctp_ulpevent_make_assoc_change() still uses
+skb_copy_expand(chunk->skb, ...). After this patch, the two
+notifications built from received chunks would no longer match here.
+Many other notifications built with sctp_ulpevent_new() already lack
+this metadata, so this may be acceptable.
+
+Is the change intended? The commit message says the notifications were
+"byte-identical". That is true for the payload. Since the patch is
+tagged for stable, could the commit message also mention the metadata
+change?
+
+[Severity: High]
+
+This is a pre-existing issue and was not introduced by this patch. Is
+there anything that limits how many of these notification skbs a peer
+can get queued?
+
+sctp_cmd_process_operr() builds and enqueues one notification for each
+cause:
+
+net/sctp/sm_sideeffect.c:sctp_cmd_process_operr() {
+	while (chunk->chunk_end > chunk->skb->data) {
+		...
+		ev = sctp_ulpevent_make_remote_error(asoc, chunk, 0,
+						     GFP_ATOMIC);
+		if (!ev)
+			return;
+
+		asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
+		...
+}
+
+A reassembled ERROR chunk of about 64KB can hold roughly 16K 4-byte
+causes. Even with the smaller allocation here, each skb still costs a
+few hundred bytes of truesize.
+
+sctp_ulpevent_set_owner() charges each skb to sk_rmem_alloc. However,
+neither sctp_ulpevent_make_remote_error() nor sctp_ulpq_tail_event()
+checks that against sk_rcvbuf or calls sk_rmem_schedule().
+sctp_ulpevent_make_rcvmsg() does both for DATA.
+
+Suppose the application subscribes to SCTP_REMOTE_ERROR and does not
+read from the socket. Could a remote peer then grow kernel memory
+without limit by sending ERROR chunks like this?
+
+A later patch in this series, "sctp: admit remote error notifications
+like received data", appears to fix this. It checks rx_count against
+sk_rcvbuf before allocating, calls sk_rmem_schedule() afterwards, and
+keeps walking the causes when one is dropped.
+
+> +	if (!event) {
+> +		skb_pull(chunk->skb, elen);
+>  		goto fail;
+> +	}
+
+[ ... ]
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205144434.28458-1-kq5y%40proton.me
