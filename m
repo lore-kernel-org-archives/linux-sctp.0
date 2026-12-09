@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796783017;
-	b=KstlclGM09bYULcJt7FQwEV8Qgg0ZU4ovt5cu70xlVihvPZZhDln/SNymF1I80FRdmsE
-	 /5aTMTjIZr5tW30sTYEd2fYhSnHK8EN3KQhEOJ+rTf3w7I3EYSKZ2A++BuAaKbkGG6P6R
-	 S/jz5QUbeYrXjs7erEDI/AwInhp+FFdDqTqBMipTFdB9Ea2LrDLlMTc21n8aCg6c5e5rd
-	 ZiRq6yYJkE+lgJ9/KfuwP34pcPC8HdXVnaQDSTIfWtgoiZRXQbeQDLgQhcICi2Do1Yp4m
-	 qQMN/GFZpyeQMUCws95IItwcBXboWKg3ZDwfZRaQE2oUdId6gwxFBxrlx9xNHu4Pn9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783017;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796790073;
+	b=dQ5h/e561I7RWdh1HAwvEKB35UnnFb95JNBzKpFuXb44enDWx/cVhWH+Yux9/P//l+C2
+	 gTnonsNR+nr1PkjYHxgi9LjQK5ZNJaPjZqqrVP3dUtI/q2EBt2PUeSEap9vRg9kaPXhi+
+	 Kzk3nsRU2pkAq/21ZUS5hJda4s8rD/tlm2Kjlbd5fZaIDKvm6tEuVToChmIpnbhqhNesN
+	 yyOP4qadxa2fNDIS3njjnn0HmzMNXpXguvcACmz8hwusvnic/gUw7h5Iyr5w2zzqG14GP
+	 WYJM9ozKtPVC3htJJ6nQ83J2UgYWyeop3Mtukf9neHiQBhT0nqprM83WdXXWliymPEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XRCGgOMdy9v7aFikj51RfCMztaMIRPG5dSBbbT5dyYo=;
-	b=lkw/aasRXRNFBi2GIqBmfpfre+1Q30t8hX55neO+sFvJNWqyuGUQs+/dkKJTOXQbU/kp
-	 xhZHkYWO5vxSggS666qn6D5uLrjZzIoN45KE0cNkrpudMI9oaFekZXVZ0uMlWg9trqixp
-	 BgFu+ycIM0IsJ42gb6g+FNnzin7n9f952lj8l8wMDfO3rqvo24KKE+w4tsgXHEXeE1cwK
-	 98XVTGm0M0CKuD3p7KawI3b8Gl/GofTyQUvGaO87Wm3m3qXsigQHXbEsS4LI36PWbLj7F
-	 PQiMhtxJxOye0H6brR9RNNWwaSC+f1MJhLUaXMhvd9Awdip8HGV76Ggg/bILBSOjkpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a7lWTdQd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=0RqeXwvQzNwEP+5caJejqvlB+zhL13cfJtt/HfXy3Wk=;
+	b=xqvkhsmP/uunNwO926Xccmrpdz4GjMGsv1AXXx9h4ke2qkNPjbbKh2SdDUf0cSC4pVHf
+	 1CxsZOr/Qd4fS9sg5xu0ffLnJ56md2eudJr+erjIN+JkAa02v2notBeL6Z4ziqHxOre7i
+	 KQi8veULfpCc7PBefBxqYpQcAw1F0aTl05OwpHYYK/DnSNhWOpTkAdeemYoneX+04sRcA
+	 O+s2s0PrpyyRpDFxZF6niZbmIbf/Fc6JqeGcjXNtC9HUPuZzDkSXXdjHUOsjKh8ORwkSE
+	 v3BtQ2WXe/JeCbkPJi4Bc1Ho12XtTUmS4P/XrX/dKNUnDUCPyULPVLxBbjywBuIvylg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aAtEKGJO;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BB3606A32D
-	for <linux-sctp@vger.kernel.org>; Wed,  9 Dec 2026 02:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74BB3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F55606A33E
+	for <linux-sctp@vger.kernel.org>; Wed,  9 Dec 2026 04:21:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F55606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a7lWTdQd
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so326064a91.1
-        for <linux-sctp@vger.kernel.org>; Tue, 08 Dec 2026 18:23:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796783015; cv=none;
-        d=google.com; s=arc-20260327;
-        b=N77Ka0reYpsqoIlCQLuc3RPkouJxpwHNv35LmqVuH/0JrtcMS4hpvaXvBT1pqO8KMQ
-         +bD9Vg+QOnNJdFFN0d4ow0vfhvi0vMQDrEkFS5IKQ6E64mcd56fKxItZYz9xvqza6Vo5
-         9TaTsAHnGKu2PGuZ55kaaQQK/ZXN2iCVffNqYhUn1R0o+vUY2z3O0Am+tr9PkLll72Ab
-         6CDUc2IgLmmHl79BKSHZwBSp/16v5FfnHnS7drJp1cqPOcAAgjvIuZ+mPqqtlNNh2bW0
-         NUjBHA+RFLlalFinZVO6l9KuhoMDPGX/SVxB/fz0Wz9lkD0tqPF+2P49D0auT/VxVC5R
-         VCuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=XRCGgOMdy9v7aFikj51RfCMztaMIRPG5dSBbbT5dyYo=;
-        fh=ZkNKdos54VITgOmVfYLNMNd6q+UXNFuzPkNAOQFy3A4=;
-        b=gAf1TyyXVlKaZHZOIRC3KEAOuLQa4cxm7DXZJFrpF3qXukC8Nc9rT5sZz/HG9GXnXR
-         TI9wPU2OCTsfSrg0osXDpLj5SG1/FxmQcFag2bbW4yZ04P8Oxrn0SmM9PQ6fu0JLOVJk
-         VsXeq5bWd+B934i4DBh9d0rgE1G4b2lgl3zvyhs4PgNCIFYbUCmBk+PCKaoOj+1BTTwC
-         zYc+Ce3D3nzeMk0QAv4DuIh9Ml0tpGdX5//tOfiymQgoH+vclHSj/e0IEgKAGSwwBC6a
-         6QvNgDIqvXUmhZudDn7Bmco8fCKgsfb2epfKZg22atZwE39yBSPjiKbHKZ/+NWeFp5VI
-         /vkQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aAtEKGJO
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94a7d3639e1so101850885a.2
+        for <linux-sctp@vger.kernel.org>; Tue, 08 Dec 2026 20:21:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796783015; x=1797387815; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XRCGgOMdy9v7aFikj51RfCMztaMIRPG5dSBbbT5dyYo=;
-        b=a7lWTdQdRegdNqoiI6wwSc4Eea1PUKFW1eTUgLbUzTdyxE7fB/fRN7mdX6OuP1NVHm
-         /pZ6RnZ+Ln8RzPkcta+TDnfqJNdADgydJgfKj/GY9aNmWo/f/3H/QC4Hb0rY6phCeJmk
-         D+BrOxYoxAq11IKxRckttimRJMLWZD4jP0vUCVlVVF2Z7GuNREp5dfcBYdYv4ywW4fSn
-         tu/dWvac12LEK5KeCS5EFEK7NQZ953sDV0tVshLytkL8+4Fu2kWLjAejGpp7oEhFrkUO
-         UgS8hWplwCnavBvGAH33eZlMt0Sou8xSe9jocJrLaBQXWrAqH16wBtRw/jvpHUbiSGRO
-         8rbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796783015; x=1797387815;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796790072; x=1797394872; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XRCGgOMdy9v7aFikj51RfCMztaMIRPG5dSBbbT5dyYo=;
-        b=u1vrPt++QUXKlnktqhfdubtNy7Zs6EgLI1vpL5VNxKlANhbAkhu+5ltZeO7wHYK7W9
-         TXB83amsn321vMJfYhF4Np20eXvEmFchsggcbLcBMh4ouOPAvp8BxlfVDCFaR7G0Ud5+
-         tL6H9qHfnsteRJlutwORXrdL7tdnMsGved/1R9LyPRxkvRQ8LW/EfZfsB5xvLiYgpRkA
-         o2wYoJGSz099dbXQsMpp5RhUSHIY4eckVePU81G/Y0/cfVrBAv65mkGkWnuuzKO9XeNr
-         aGW9GpyBSQtIqavju9WKedrwslp7bf1MTToia7cV/86Y1CO6DWqApKW4uEtylV/kJW+C
-         TAuw==
-X-Forwarded-Encrypted: i=1; AL+hErFLZB65LvcSA8z11Kx+hreVTnB2bHcH9OcbqWtMdVRfv7OG1nP32LKM0I0GuSuo3Myk200zz8v5HOoP@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsRJroIXI5dhgz05EYEMPrN3yMo6T/rhafkvMarTNxQE9CJICy
-	2lwiSM5Cq5c5vdD3Uh2CW9ctyyq1dvHlJQKP5ZfkrIJ4VS0IXrm/zgMi5PGzmzkLK8n/oWD5zEi
-	oAJRdQ20Z9P42puJWmbK0cOESpzGpyGg=
-X-Gm-Gg: AZFdTZf19H0rSMlBoFDQ1WnyT//v5H1jgteOa+Fq2UHSg5pfa+Rf8jjkUZHht0uIvJ2
-	JIuN34W+jC0tbyq/enW/GXy8GsegXbz1tTtAtRGDM/W5UgQHYakOtbtgclg4NB1fITyzLwIdlxZ
-	+wuTKr0f/Vlzs93haXLOmYVr3iHM7RDaqGJOQAlA9UFe1gH+SP/ho+vSUCM4k+W5vvHMW/i8FoF
-	ySo+/aeEr7gvbacssU+X5tKmfZGu2b3gs1UmMchn7/RY4IKzsoXUuyE5k0gGal7YUL9pWn+UP4J
-	usLKKxOhS/4/6iizV07FWEgFfGaeQbunTNvDOkuZ29cD9K5UMkmrYAep9wTfLAxkU34FOOUZgXR
-	qOH8pzFDWJPsHxy0mxMtpYNq5ZXlHwNjE6Lw3G34SMVSq30ERtzrpnAm6vb7WG8De3uAqyZ0M67
-	9HUoCtr0Ax3CAZp98I4W8YXo+bPzKsAJHBYzZwPBsbrL5eEA9SUfsEJfxK1g==
-X-Received: by 2002:a17:90b:2689:b0:3ac:ffb8:183b with SMTP id
- 98e67ed59e1d1-3b86f4e5982mr1620813a91.51.1796783014628; Tue, 08 Dec 2026
- 18:23:34 -0800 (PST)
+        bh=0RqeXwvQzNwEP+5caJejqvlB+zhL13cfJtt/HfXy3Wk=;
+        b=aAtEKGJOfm7/NOXycdxiGCQXWcej4WdmyOJJkmJFN5L5DXUDSLJgN/jVXHsp6s3JX5
+         roY+NmY/soGr71soQfoakNmIN9Fefe2miRpTJTaKyGH+XPweMatC2f8OqbWbFhFZrPQk
+         SjnLwpOP7km99iHgEOwhrwwZlp5ZSQ60SOKhTTDCxx7OPsxZcMeU6PO6U1cuuGVcnPYn
+         PGAoLWTYCEs7O49imY+bgOJ2X9FjCjKsg+4VPyA6x5ytuGz2jhkbplUC407utpH88mqy
+         bzbxUQNqaoRAqUeU7L7jIMOrGd3BWmU7OYxSLa3GrsE59hVv3X+lG4AoJ3mxBwki7/XN
+         8QZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796790072; x=1797394872;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0RqeXwvQzNwEP+5caJejqvlB+zhL13cfJtt/HfXy3Wk=;
+        b=KzVb7Bfm4Jp+JcpuGKoXGb2QlOHePJk0n0hFGHuiTAQJSAYwgR0n7sC1dFZgzQbww9
+         Q+fEiwRazaTzJK+gu5dEF9FZcFuhtC7NwWjSKbfUaqPt+UmDEsPVpjV1ESqYgtuNt78q
+         KCwgE7AOJKlWMvIw8OKHjvo+Qv4zWA5xoI/EmdfDXOf60nUNWMFGCMFDsOMUfpEpTJK2
+         7vsTAsr0CH9WWwBPxVBcngVM7DpsKqhTrQZl3YrNHIo6jNVW/mHKrOdz19uvA1I599ZY
+         cYCjYKFFYJS3n5Vx926a+9qXtvqd5oktpXpI1gCVnblM2rROk+/sEvVkKOtIMZsbWhWF
+         mlrQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0ejyPFeMMZ+Ayeo+6gPSheM+R09SPWWwoJ9vlZkW8t+8Jp2byXzazCEU3xoe7pr6ecOMCGdfJ+pmG@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Eb8R5EygyE2ete4ptu0B8L8mhBTJAg1v0uHkHtDok9LAG61jb
+	5v4GjSzJ4yOrPJ3lZToAlFHCvk9psmPyR5awNCgzmCmAOjjimmiGjCKMKWYiMvRVcE8a1J9eq6j
+	zoChF/IlBaA==
+X-Received: from qvbrd6.prod.google.com ([2002:a05:6214:4ec6:b0:921:6405:b9a0])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2710:b0:948:48b8:6738
+ with SMTP id af79cd13be357-94ac2ea7926mr262664285a.7.1796790071568; Tue, 08
+ Dec 2026 20:21:11 -0800 (PST)
+Date: Tue, 08 Dec 2026 23:21:11 -0500
+In-Reply-To: <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -104,189 +77,197 @@ List-Subscribe: <mailto:linux-sctp+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207195516.1108605-1-ryosuke@ikotaslabs.com>
- <CADvbK_c68GhNw8Ek2TcXmVDugVDFn-+dx_mq2WpbXXjcWL-2Bg@mail.gmail.com> <CAN2NGG4+_VQ-jUQ2rqjNZH659+drSzD_RKiTAm4Hrg9NGDt6eQ@mail.gmail.com>
-In-Reply-To: <CAN2NGG4+_VQ-jUQ2rqjNZH659+drSzD_RKiTAm4Hrg9NGDt6eQ@mail.gmail.com>
-From: Xin Long <lucien.xin@gmail.com>
-Date: Tue, 8 Dec 2026 21:23:23 -0500
-X-Gm-Features: Aa3M54qUo2R72SgqegP5PMSksPivgtez7C1eDdI_XUm8wKIOEgpkE3bUUnVUvbA
-Message-ID: <CADvbK_fhqLUFnj_h68B8f9CifeA7X9w602JvLSj1Rrs173cPDw@mail.gmail.com>
-Subject: Re: [PATCH net] sctp: only roll back unused implicit associations on
- send errors
-To: ryosuke@ikotaslabs.com
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org, 
-	netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Yudai Fujiwara <yudai@ikotaslabs.com>, Satoki Tsuji <satoki@ikotaslabs.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
+Message-ID: <willemb.269cbda263ff@google.com>
+Subject: Re: [PATCH net] sctp: validate SACK gap-ack block ranges
+From: Willem de Bruijn <willemb@google.com>
+To: Shawn Shao <shawnq1@163.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
+	Xin Long <lucien.xin@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, Dec 8, 2026 at 6:09=E2=80=AFPM <ryosuke@ikotaslabs.com> wrote:
->
-> Hi Xin,
->
-> Thanks for the suggestion. I tested it on 13781efe819f (x86-64, KASAN
-> and lockdep) in three builds with the same .config: the unmodified
-> base, the base with everything from your mail (the CLOSED check and
-> both ESRCH cleanups), and the posted patch.
->
-> Your version fixes the reported case. With two senders to the same
-> destination, where the second queues a record and the association is
-> established before the first send times out, the association survived
-> the timeout in 3/3 runs (base 0/3, posted patch 3/3).
->
-> The interleaving cleanup also looks fine. With intl_enable=3D1, an
-> interrupted handshake wait returns EINTR instead of ESRCH. The
-> association stays usable if the peer completes the handshake, and is
-> reclaimed by the T1 timer if the peer does not respond. I tried both
-> orders of the two senders.
->
-> No KASAN or lockdep reports appeared on any build.
->
-Hi, Ryosuke
-
-Thanks for the testing and analysis.
-
-> Two cases behave differently from the posted patch. Both are IPv4
-> loopback as UID 65534 with intl_enable=3D0 and sndbuf_policy=3D0, and eac=
-h
-> result was the same in 3/3 runs per build.
->
-> 1) First send fails after ASSOCIATE
->
-> sctp_sendmsg_to_asoc() calls sctp_primitive_ASSOCIATE() before
-> sctp_datamsg_from_user(), so the association has already left CLOSED
-> when the copy fails. On a new SOCK_SEQPACKET socket with no
-> association, a single one-byte sendto() from an unreadable buffer
-> returns EFAULT on all builds. With your version the listener still
-> accepted the association and sent a 41-byte record back, which
-> recvfrom() on the original socket returned intact with the right
-> address and port. On the base and with the posted patch the
-> association is removed: the peer address lookup returned EINVAL and
-> the listener did not become readable within two seconds.
->
-
-I think this is acceptable, since EFAULT and ENOMEM are very rare cases.
-Even if this happens, it won't stop users from calling sendmsg() again
-to send the messages.
-
-Unless Marcelo has different opinions?
-
-> 2) Another send waiting on the same CLOSED association
->
-> Two sends wait for send-buffer space on the same new association,
-> still CLOSED. A signal interrupts the creator, which returns EINTR
-> while the other send is still waiting. On the base and with your
-> version the destination lookup returns EINVAL right away. With the
-> posted patch the association is still there (ID still 0). I then made
-> room in the buffer and sent another one-byte record to the same
-> destination to wake writers. That record arrived on every build. The
-> waiting send returned ESRCH on the base, timed out with EAGAIN with
-> your version, and succeeded with the posted patch, with its own record
-> delivered too.
->
-
-We can avoid this by not applying the improvement of ESRCH clean ups
-at the time.
-
-Thanks.
-
-> The second case already fails on mainline, and your version changes
-> its errno from ESRCH to EAGAIN. The first is a change from mainline: a
-> failed sendto() now leaves an established association behind. The
-> initiating_sends counter in the posted patch is there for these two
-> cases.
->
-> If both are acceptable to you, your version is the much smaller fix.
-> Which would you prefer for net?
->
+Shawn Shao wrote:
+> Hello,
+> 
+> sctp_sack_update_unack_data() subtracts each Gap Ack Block's width
+> from a 16-bit count of outstanding DATA chunks. The SACK path does
+> not validate that the ranges are well-formed. With one outstanding
+> DATA chunk, an established peer can send a SACK with start=65535 and
+> end=0; this makes the reported SCTP_STATUS.sstat_unackdata wrap to
+> 65535.
+> 
+> The patch validates Gap Ack Blocks before processing the SACK. It
+> discards zero, inverted, overlapping, or out-of-order ranges. If a
+> well-formed block acknowledges a TSN that has not been sent, the
+> association is aborted as required by RFC 9260, Section 12.4.
+> 
+> The trigger requires an established SCTP association and a SACK with
+> a valid verification tag and CRC32c. The demonstrated issue is
+> incorrect protocol accounting observable through getsockopt().
+> No crash, memory corruption, information disclosure, or privilege
+> escalation was observed.
+> 
+> Gap Ack Block offsets are relative to the Cumulative TSN Ack, as
+> defined in RFC 9260, Section 3.3.4:
+> https://www.rfc-editor.org/rfc/rfc9260.html#section-3.3.4
+> 
+> Tested source revision:
+> HEAD commit:    7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+> git tree:       194227446ae61b4971eea1b7bed06856fe3cc477
+> source version: v7.3-23903-g7cd8495c0f162 (Linux 7.4.0-rc4)
+> compiler:       gcc 11.4.0, GNU ld 2.38, GNU Make 4.3
+> QEMU:           6.2.0, x86-64 TCG, one vCPU
+> 
+> The complete console logs, kernel configuration, reproducer, and
+> reproduction scripts are available here:
+> 
+> console output:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/console-output.txt
+> kernel config:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/kernel-config.txt
+> reproducer:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/poc.c
+> PoC build script:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/build-poc.sh
+> initramfs builder:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/build-initramfs.sh
+> QEMU runner:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/run-qemu.sh
+> patch:
+> https://gist.githubusercontent.com/shaos26/08241891ab01c14e900a41e9b09cb4b4/raw/32b58cba46b785e30df07414ed0ef7f25045ccd9/fix.patch
+> 
+> The reproducer uses a TUN device to emulate the SCTP peer. It sends
+> one DATA chunk and then injects a SACK for the selected mode. Build
+> the kernel from the tested revision with the supplied configuration,
+> then run:
+> 
+>     set -eu
+>     work=$(mktemp -d /tmp/sctp-sack.XXXXXX)
+>     cd "$work"
+>     gist_id=08241891ab01c14e900a41e9b09cb4b4
+>     gist_revision=32b58cba46b785e30df07414ed0ef7f25045ccd9
+>     gist_base=https://gist.githubusercontent.com/shaos26
+>     gist=$gist_base/$gist_id/raw/$gist_revision
+>     for file in console-output.txt kernel-config.txt poc.c \
+>         build-poc.sh build-initramfs.sh run-qemu.sh fix.patch; do
+>         curl -fL "$gist/$file" -o "$file"
+>     done
+>     git clone \
+>         https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+>     cd linux
+>     git checkout 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+>     mkdir build
+>     cp ../kernel-config.txt build/.config
+>     make O=build olddefconfig
+>     make O=build -j"$(nproc)" bzImage
+>     cd ..
+>     sh ./build-poc.sh poc.c poc
+> 
+> Run the baseline modes against the unmodified kernel, then apply the
+> patch and run the same modes:
+> 
+>     run_modes() {
+>         prefix=$1
+>         for mode in gap range overlap valid nogap; do
+>             sh ./build-initramfs.sh "$mode" "$PWD/poc" \
+>                 "$PWD/linux/build/scripts/gen_init_cpio" \
+>                 "$PWD/initrd-$mode.cpio.gz"
+>             sh ./run-qemu.sh "$PWD/linux/build/arch/x86/boot/bzImage" \
+>                 "$PWD/initrd-$mode.cpio.gz" \
+>                 "$PWD/$prefix-$mode.log"
+>         done
+>     }
+>     run_modes base
+> 
+> Apply the supplied fix.patch and rebuild the kernel:
+> 
+>     git -C linux apply --check sctp.patch
+>     git -C linux apply sctp.patch
+>     make -C linux O=build -j"$(nproc)" bzImage
+>     run_modes fixed
+> 
+> The modes are: gap, an inverted start=65535/end=0 block; range, a
+> start=1/end=65535 block that acknowledges unsent TSNs; overlap, the
+> same one-TSN block twice; valid, one block acknowledging the sent
+> TSN; and nogap, the same SACK with no Gap Ack Blocks.
+> 
+> Observed sstat_unackdata, SctpInPktDiscards, and SctpAborteds:
+> 
+>     baseline gap:       65535, discard 0, aborts 0
+>     patched gap:            1, discard 1, aborts 0
+>     baseline overlap:   65535, discard 0, aborts 0
+>     patched overlap:        1, discard 1, aborts 0
+>     baseline range:         2, discard 0, aborts 0
+>     patched range:  association aborted, discard 1, aborts 1
+>     baseline valid:         0, discard 0, aborts 0
+>     patched valid:          0, discard 0, aborts 0
+>     baseline nogap:         1, discard 0, aborts 0
+>     patched nogap:          1, discard 0, aborts 0
+> 
+> The association stays established for the inverted and overlapping
+> ranges. The range mode closes it because that block acknowledges
+> TSNs not sent. Both valid controls continue to work.
+> 
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> 
 > Thanks,
-> Ryosuke
->
->
-> On Tue, 08 Dec 2026 11:38:58 -0500, Xin Long <lucien.xin@gmail.com> wrote=
-:
-> > On Mon, Dec 7, 2026 at 2:55=E2=80=AFPM Ryosuke Iwahashi <ryosuke@ikotas=
-labs.com> wrote:
-> > >
-> > > An addressed send can create an association and wait for send buffer
-> > > space with the socket lock dropped. Its peer transport is already
-> > > visible to other senders. If another sender queues a record before
-> > > the creating send fails, rollback tears down an association that can
-> > > still have receive events on the socket. With message interleaving, a
-> > > peer can also deliver data before the initiating send copies its reco=
-rd.
-> > >
-> >
-> > Hi, Ryosuke,
-> >
-> > Can you try fixing by rolling back only a still-unused implicit
-> > association in sctp_sendmsg()? like changing the check under the
-> > 'if (new)' branch to:
-> >
-> >                 if (err < 0 && asoc->base.sk =3D=3D sk && !asoc->base.d=
-ead &&
-> >                     sctp_state(asoc, CLOSED))
-> >                         sctp_association_free(asoc);
-> >
-> >
-> > Also, as it's checking !asoc->base.dead with the fix, as a improvement =
-you can
-> > delete these ESRCH returns for already dead asoc in sctp_sendmsg_to_aso=
-c():
-> >
-> > @@ -1886,15 +1886,11 @@ static int sctp_sendmsg_to_asoc(struct
-> > sctp_association *asoc,
-> >                 if (asoc->ep->intl_enable) {
-> >                         timeo =3D sock_sndtimeo(sk, 0);
-> >                         err =3D sctp_wait_for_connect(asoc, transport, =
-&timeo);
-> > -                       if (err || sk->sk_shutdown & RCV_SHUTDOWN) {
-> > -                               err =3D -ESRCH;
-> > +                       if (err || asoc->base.dead)
-> >                                 goto err;
-> > -                       }
-> >                         err =3D sctp_sendmsg_check_stream(asoc, sinfo);
-> > -                       if (err) {
-> > -                               err =3D -ESRCH;
-> > +                       if (err)
-> >                                 goto err;
-> > -                       }
-> >                 } else {
-> >                         wait_connect =3D true;
-> >                 }
-> >
-> > and in sctp_wait_for_sndbuf():
-> > @@ -9340,11 +9341,10 @@ static int sctp_wait_for_sndbuf(struct
-> > sctp_association *asoc,
-> >         for (;;) {
-> >                 prepare_to_wait_exclusive(&asoc->wait, &wait,
-> >                                           TASK_INTERRUPTIBLE);
-> > -               if (asoc->base.dead)
-> > -                       goto do_dead;
-> >                 if ((!*timeo_p) || (transport && transport->dead))
-> >                         goto do_nonblock;
-> > -               if (sk->sk_err || asoc->state >=3D SCTP_STATE_SHUTDOWN_=
-PENDING)
-> > +               if (sk->sk_err || asoc->state >=3D SCTP_STATE_SHUTDOWN_=
-PENDING ||
-> > +                   asoc->base.dead)
-> >                         goto do_error;
-> >                 if (signal_pending(current))
-> >                         goto do_interrupted;
-> > @@ -9374,10 +9374,6 @@ static int sctp_wait_for_sndbuf(struct
-> > sctp_association *asoc,
-> >
-> >         return err;
-> >
-> > -do_dead:
-> > -       err =3D -ESRCH;
-> > -       goto out;
-> > -
-> >  do_error:
-> >         err =3D -EPIPE;
-> >         goto out;
-> >
-> > Thanks.
+> Shawn Shao
+> 
+> ---
+>  net/sctp/sm_statefuns.c | 24 +++++++++++++++++++++++-
+>  1 file changed, 23 insertions(+), 1 deletion(-)
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index 6a4205de0aa69..79d297af661d4 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -3457,7 +3457,11 @@ enum sctp_disposition sctp_sf_eat_sack_6_2(struct net *net,
+>  {
+>  	struct sctp_chunk *chunk = arg;
+>  	struct sctp_sackhdr *sackh;
+> -	__u32 ctsn;
+> +	union sctp_sack_variable *frags;
+> +	__u32 ctsn, max_offset, last_end = 0;
+> +	__u16 num_blocks, i, start, end;
+> +	static const __u8 err_str[] =
+> +		"Gap Ack Block acknowledges a TSN that has not been sent:";
+>  
+>  	if (!sctp_vtag_verify(chunk, asoc))
+>  		return sctp_sf_pdiscard(net, ep, asoc, type, arg, commands);
+> @@ -3497,6 +3501,24 @@ enum sctp_disposition sctp_sf_eat_sack_6_2(struct net *net,
+>  		return SCTP_DISPOSITION_DISCARD;
+>  	}
+>  
+> +	/* Gap Ack Blocks must describe sent TSNs in ascending order. */
+> +	frags = (union sctp_sack_variable *)(sackh + 1);
+> +	num_blocks = ntohs(sackh->num_gap_ack_blocks);
+> +	max_offset = asoc->next_tsn - ctsn - 1;
+> +	for (i = 0; i < num_blocks; i++) {
+> +		start = ntohs(frags[i].gab.start);
+> +		end = ntohs(frags[i].gab.end);
+> +		if (!start || start > end || (i && start <= last_end))
+> +			return sctp_sf_pdiscard(net, ep, asoc, type, arg,
+> +						commands);
+> +		if (end > max_offset)
+> +			return sctp_sf_abort_violation(net, ep, asoc, chunk,
+> +						       commands, err_str,
+> +						       sizeof(err_str));
+> +
+> +		last_end = end;
+> +	}
+> +
+>  	/* Return this SACK for further processing.  */
+>  	sctp_add_cmd_sf(commands, SCTP_CMD_PROCESS_SACK, SCTP_CHUNK(chunk));
+>  
+> -- 
+> 2.43.0
+> 
+
+Please add an appropriate Fixes tag, address the Sashiko findings
+(including the drop semantics, RFC reference, and email-formatted commit
+body), and answer the sinfo query in v2.
+
+pw-bot: cr
