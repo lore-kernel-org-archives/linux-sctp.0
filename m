@@ -1,72 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009072;
-	b=vAokJ65t1/4J8kTCsTQKse9rGpHta2GtJEuAdGa9AIx5/vv5oYKSmG9psA++G3ZerzWl
-	 VxOrn29xMqbpQYY+TdUY1qTbtW2/imnn+u+h6G2jbQLq5U+3UL9Chyvi+WtTccbcvZaWb
-	 FPdCljcpF9n60kwniER5e7kbh5vfRrF0Ew7T8NVsosXutSjI4mAYnhbIGjrzw5iV8gwwi
-	 KMSYeT+tTnldyVqYAyrrkhO29BS79ejJLWAyhvbpjrC5MuAQIHHft/OmUvDZ73YFswUIM
-	 KORPKEFzTqPHFTWZrx6rzdzB/XDKt7R2iPMEipb8IN3WbADfFVfMeRsniXHncZVdUUQ==
+	t=1797038113;
+	b=LyKcxLND+r06M2YF3A6GYDPU2uPlafLUMsY46z7xpiI6G14YuOf055aO/FDLpyJiSmyK
+	 p9hvi/vVmca/MZHlk8QkNM1lwYhaTyZeeJWPqQHJRO2cUZ9Q7JjCkbjvFj/vwbumbFjFS
+	 P8oHp0j+Dy45581V/UMyCvq03QNZTrDnen1h5xCyWcy5+8Q/fsb0SjoxiJx6SJziWv4RX
+	 brn/RrmebABG1PmYb3r05tHuKP3czfI5gDMGbxnbmVDham6/7gEgS+BOQGFr1NS0qXXqd
+	 NXMSPjGYenV/5Dytf2kKcbmplR0wc96+T9OpSAObwHPgh1k1uynSi8/3aNfosMzl1dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009072;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Jh/oEZrL6BHCDspDCDJ2lDM3r6PitonxxVPGOrdUN+c=;
-	b=WqtswfdsbwuKJmO/exWRD33GagyDuPKJs8nBkp0gc0/esKrgHto8IeD/SV29OhaBTC/d
-	 kDxDci0/aac8tNoho1NXFdFNw4fPvEKptW2KgD/6Yw9XPwZ59JZ7HeyIIuDrtaUQCPDmT
-	 AkP/rEAEbSTMm+06umfnCFPZTPX+XnNFgyj/uONznHVdHmXp0AsH4veik9qCxHty3tnLx
-	 HjmxQq6b8tt5v1BuRHWCeJO9wptICGlLOoIDkQaNksAA0YtCf0pklJeyQ+F5mS4MdlJcu
-	 0zP1QwH7U9+iSPGDTOOaXvB+d33PWVkefw4Y5DV+5eIbgvaIgBQ896ghEwjjGoneF+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038113;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=P2M/IGnLBJIiGX6Fdp3XXwkQJeI3f8hrykDT8++XGkY=;
+	b=laugLC2YR4aAj+dd21TEHFb88E82GThlZigM4V84wAxVKtXMqzWw0A8zAm/UFXbH6i0q
+	 RAA6i36tYpTSUmlJZCYtY+wuO+WB0JGktgyL6NCOjZUQLFW/+hULQTBOrKOQroHLvrDkJ
+	 QR6DFpBKU9ELy0yglJmFR2R0nffmX/AoXl0nGERxjsqYAQbx/1XTQYP1k8QVwMWT6Tm9n
+	 lqFd7uzj1lgolFBVFpMwq/YHRI86peJCjjFF19quj+GczqH5IKVivmfPVIKurihP9JbU0
+	 Dmz2DPYbwnnLM9oOZ9rVRBWSVsgEpWaQPf03KSORgn2EiTD0crSiGOzVYT9v0zHoMLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dtq25CPi;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7WrsPzV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE18606A325
-	for <linux-sctp@vger.kernel.org>; Fri, 11 Dec 2026 17:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE18606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4733606A325;
+	Sat, 12 Dec 2026 01:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dtq25CPi
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38355b03cb8so1110087eec.0
-        for <linux-sctp@vger.kernel.org>; Fri, 11 Dec 2026 09:11:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797009070; x=1797613870; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jh/oEZrL6BHCDspDCDJ2lDM3r6PitonxxVPGOrdUN+c=;
-        b=dtq25CPidcJoAJ7itayxPaJDMC7pVyCO+MLwTsDeiFw777P4jWPuXa3rDmz3v/7v3Y
-         VKEk4qXrDTK+FiHPqQnhqqqUMBgy3gsU0lbVF7tXPVDqpVZ9Q/5+wdRfKg3w10vRiN+O
-         FB5VE+C5EApVdWGuqXlOTbl6+WDCAVZ/lBwNhUm8bXOKuvb1AfS5xgXQJCRHP4QShFfY
-         J4jP41izule3+QRV/+FsrmuWgJ9vCpJddj+VIr/VVG2emmR10BaP79pCoYPe4VL20jf8
-         0Q1ke5BEI0WnQcYVmFJ0SmPzykpKnnfyE77nZEhS6eWx5sLQjvs2XknCFyQB1wD/gPiE
-         kj5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009070; x=1797613870;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jh/oEZrL6BHCDspDCDJ2lDM3r6PitonxxVPGOrdUN+c=;
-        b=LrxrOQL9BCS9llBBD/mWkAChVdeN6artirfzcGqD2kwMNor2J25yToxdH2TJpPiCI5
-         x+x2UIk2xEYyRD3wq6kZ6gBmXDXIqpwXc5jsY779odQnb9v7JQs0gePGEOiTSOR/aFjJ
-         xgYai4lvBj/R0unKORC0Z9g6sCBpwEPTGE+4md5Iru388fiNBKP9Pcej0b3dFFCWlZc7
-         DPIiGYCmyrEKHGtBokB6SFEIAuEQ6Cjelm3B8cUCVzSaYg7CaGzKcGCovqTtsj3NQAyP
-         gOBpudApYwwKESvl44/6NB4730q7BAG60bv1Ragy4n9rQJ5UCiepd7+z1zZxixxipFI5
-         3PNw==
-X-Forwarded-Encrypted: i=1; AL+hErHNO8PwUSrLnlkJqhMdmJQcNtDeFI7yH+KhMGb1NVqa3IysBiCNOqwSgvob2XtOocjjfS/Xi/W6rue8@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUIgDZwHsiDL6qYhgioOV/Uq91D/4BoH0bdFdLJOkqVzuHqnoM
-	KFYe0HiopdVmDJzHKZu9SNYtK5Mdd1ylsVAYUWcoGmyFLfkVmwX7TNpUH6lAkwcwdbdKPITiM18
-	ggmxo9mDTDQ==
-X-Received: from dybow9.prod.google.com ([2002:a05:7300:ec09:b0:386:d33:70e9])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:5346:b0:36e:aa5c:7851
- with SMTP id 5a478bee46e88-389e36669b7mr3382675eec.27.1797009069638; Fri, 11
- Dec 2026 09:11:09 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:11:06 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7WrsPzV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B274C1F00936;
+	Sat, 12 Dec 2026 01:15:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797038113;
+	bh=P2M/IGnLBJIiGX6Fdp3XXwkQJeI3f8hrykDT8++XGkY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=R7WrsPzVprbJLkOyDxVCSn9wvwVDCUdTqzVhSXuhYnAwsu2lp4adnG5TmPzX+TEaA
+	 3BBLNTAS0oWiybNyqIH5vEXwjMLDAnTYvYt6pPLtFtF7LgoTWDXfygVcY+1TvtC1CT
+	 HoNjYhc2UigCBVlryskesLyjtUu7pFUtYILPIxpCBS8GjMODIZVA4xznsODZj105x/
+	 DB55wLPgfgGPjxVDkJ16sqAGxJpfq9Wq6Oq7VHCRmkoQK4+dJi/B7GztZrVrcWQARn
+	 e4V09vLF2RHmTUiR+eQ8Wc4ZwLKl8wQvIH3r8q/oOMLae5WaIRB96z+8116Yhx6sYi
+	 TZXyNO7/xlncw==
+Subject: Re: [PATCH net v2] sctp: validate SACK gap-ack block ranges
+From: netdev-bot+sashiko@kernel.org
+To: shawnq1@163.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org
+Date: Sat, 12 Dec 2026 01:15:12 +0000
+Message-ID: <179703811223.3148.5590217191670744045@kernel.org>
+In-Reply-To: <20261209122748.3833098-1-shawnq1@163.com>
+References: <20261209122748.3833098-1-shawnq1@163.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -75,373 +61,244 @@ List-Subscribe: <mailto:linux-sctp+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211171106.2775243-1-irogers@google.com>
-Subject: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl handlers
-From: Ian Rogers <irogers@google.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-proc_sctp_do_rto_min(), proc_sctp_do_rto_max(), proc_sctp_do_auth(),
-proc_sctp_do_udp_port(), and proc_sctp_do_probe_interval() point
-tbl.data at an uninitialized stack variable new_value before calling
-proc_dointvec() on writes.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-proc_dointvec() can return 0 without writing to tbl.data, for example on
-a zero-length write (*lenp == 0) or a write at a non-zero file offset
-ignored by proc_first_pos_non_zero_ignore(). What happens next depends
-on stack auto-initialization:
+Critical: 1 · High: 0 · Medium: 1 · Low: 2
 
-- With the default CONFIG_INIT_STACK_ALL_ZERO=y, new_value is 0, so a
-  zero-length or non-zero-offset write silently resets settings to 0:
-  proc_sctp_do_auth() sets auth_enable to 0 (disabling SCTP-AUTH),
-  proc_sctp_do_udp_port() passes its SYSCTL_ZERO lower bound, sets
-  udp_port to 0, and calls sctp_udp_sock_stop() (tearing down active
-  SCTP-over-UDP tunnel sockets), and proc_sctp_do_probe_interval() sets
-  probe_interval to 0 (disabling PLPMTUD probing). rto_min and rto_max
-  return -EINVAL because 0 is below their lower bound.
-- With CONFIG_INIT_STACK_NONE=y, proc_sctp_do_auth() stores
-  uninitialized stack bytes into net->sctp.auth_enable and
-  sctp_sk(sk)->ep->auth_enable (leaking them on the next read), while
-  the other four handlers return -EINVAL or apply stack garbage if it
-  happens to fall in range.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Address all five handlers without introducing data races or stale
-writebacks on ignored writes:
-- Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-  proc_dointvec_minmax(), which validates against extra1/extra2 and
-  leaves the target unchanged on ignored writes.
-- In proc_sctp_do_auth() and proc_sctp_do_udp_port(), return early on
-  reads (!write) and hold sctp_sysctl_mutex across new_value
-  initialization, proc_dointvec(), and the conditional WRITE_ONCE() and
-  control-socket update so concurrent writers cannot desynchronize
-  net->sctp.{auth_enable,udp_port} from net->sctp.ctl_sock.
-- In proc_sctp_do_probe_interval(), return early on reads (!write),
-  initialize old_value and new_value via READ_ONCE(), and only update
-  the sysctl with WRITE_ONCE() when new_value != old_value.
+- [Critical] A peer can make the kernel read past a stack variable by
+  sending one packet with a SACK followed by a SHUTDOWN.
+- [Medium] sctp: sack_gap_ack_blocks placement inflates struct sctp_chunk
+  slab size
+- [Low] The patch adds a validated `gap_ack_blocks` parameter to
+  sctp_check_transmitted(), but the SFR-CACC 'SACK contains gap acks'…
+- [Low] sctp: commit message omits discovery method, RFC citation, and
+  repeats subject
 
-Converting other readers of these net->sctp fields outside sysctl.c to
-READ_ONCE() is left for a separate change.
+--
 
-Discovered via Clang's -Wconditional-uninitialized on an x86_64
-allyesconfig build; Gemini assisted with triaging the warning, drafting
-the fix and commit message, and writing the QEMU test scripts. Without
-this patch on an unmodified kernel booted in QEMU (built with
-CONFIG_INIT_STACK_NONE=y, no kernel modifications or error injection), a
-zero-length write:
+sctp: validate SACK gap-ack block ranges
 
-  fd = os.open("/proc/sys/net/sctp/auth_enable", os.O_WRONLY)
-  os.write(fd, b"")
+This commit checks the Gap Ack Blocks of an incoming SACK in
+sctp_sf_eat_sack_6_2(). If any block is malformed, the whole gap list is
+ignored, but the cumulative TSN Ack and a_rwnd are still processed. The
+validated count is stored in a new chunk->sack_gap_ack_blocks field and
+passed to the outqueue consumers instead of num_gap_ack_blocks from the
+SACK header.
 
-corrupted auth_enable from 0 to -29894, and the same zero-length write
-or os.pwrite(fd, b"1\n", 1) returned -EINVAL on rto_min, rto_max,
-udp_port, and plpmtud_probe_interval.
+> diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
+> index 3dafa6e6cab3b..20acd7cdfc8c2 100644
+> --- a/net/sctp/outqueue.c
+> +++ b/net/sctp/outqueue.c
 
-Build-tested with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized.
-Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-CONFIG_KCSAN_STRICT=y, and CONFIG_PROVE_LOCKING=y: all five sysctls
-preserve their values across zero-length and non-zero-offset writes,
-reject out-of-range and negative inputs, and pass concurrent
-read/write/ignored-write stress (including multi-writer contention on
-sctp_sysctl_mutex across auth_enable and udp_port) with no KCSAN or
-lockdep reports in SCTP. Also ran tools/testing/selftests/net/sctp_vrf.sh
-(all 24 IPv4 and IPv6 tests passed).
+[ ... ]
 
-Fixes: 4f3fdf3bc59c ("sctp: add check rto_min and rto_max in sysctl")
-Fixes: b14878ccb7fa ("net: sctp: cache auth_enable per endpoint")
-Fixes: 046c052b475e ("sctp: enable udp tunneling socks")
-Fixes: d1e462a7a5f3 ("sctp: add probe_interval in sysctl and sock/asoc/transport")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
+> @@ -1275,8 +1278,8 @@ int sctp_outq_sack(struct sctp_outq *q, struct sctp_chunk *chunk)
+>  	}
+>  
+>  	sack_ctsn = ntohl(sack->cum_tsn_ack);
+> -	gap_ack_blocks = ntohs(sack->num_gap_ack_blocks);
+> -	asoc->stats.gapcnt += gap_ack_blocks;
+> +	gap_ack_blocks = chunk->sack_gap_ack_blocks;
+> +	asoc->stats.gapcnt += ntohs(sack->num_gap_ack_blocks);
 
-Notes:
-    v4:
-      - Serialize proc_sctp_do_auth() writes with sctp_sysctl_mutex
-        (matching proc_sctp_do_udp_port()) so concurrent writers cannot
-        desynchronize net->sctp.auth_enable and sctp_sk(sk)->ep->auth_enable
-        (netdev-ai Sashiko review).
-      - Drop Acked-by: Xin Long since proc_sctp_do_auth() changed; fresh
-        ack welcome.
-      - Re-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-        CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y (adding multi-writer
-        sctp_sysctl_mutex contention stress across auth_enable and udp_port)
-        and tools/testing/selftests/net/sctp_vrf.sh (24/24 passed).
-    
-    v3: https://lore.kernel.org/r/20261207180053.227964-1-irogers@google.com
-      - Describe the default CONFIG_INIT_STACK_ALL_ZERO=y impact (silent
-        zeroing of auth_enable and probe_interval, and UDP tunnel teardown
-        via sctp_udp_sock_stop() on udp_port) per netdev-ai Sashiko review.
-      - Carry Acked-by: Xin Long and add Daniel Borkmann to CC (blamed
-        Fixes: co-author flagged by NIPA cc_maintainers).
-      - No code changes from v2.
-    
-    v2: https://lore.kernel.org/r/20261201174440.1437470-1-irogers@google.com
-      - Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-        proc_dointvec_minmax() (Xin Long).
-      - Return early on reads (!write), use READ_ONCE()/WRITE_ONCE() with
-        new_value != old_value gating in proc_sctp_do_auth() and
-        proc_sctp_do_probe_interval(), and hold sctp_sysctl_mutex across
-        new_value initialization and proc_dointvec() in
-        proc_sctp_do_udp_port() (Willem de Bruijn, Xin Long).
-      - Reproduced the unpatched stack leak/-EINVAL in QEMU with
-        CONFIG_INIT_STACK_NONE=y and verified the fix under
-        CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y, and
-        tools/testing/selftests/net/sctp_vrf.sh.
-    
-    v1: https://lore.kernel.org/r/20261119170342.1508789-1-irogers@google.com
+[Severity: Critical]
+Can gap_ack_blocks be stale here when sctp_outq_sack() is reached from
+SCTP_CMD_PROCESS_CTSN instead of from a real SACK?
 
- net/sctp/sysctl.c | 152 +++++++++++++++-------------------------------
- 1 file changed, 49 insertions(+), 103 deletions(-)
+Only sctp_sf_eat_sack_6_2() writes chunk->sack_gap_ack_blocks.
+sctp_inq_pop() reuses the same struct sctp_chunk for every chunk in a
+packet and for frag_list skbs. It resets some per-chunk fields, but not
+the new one:
 
-diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
-index 2b94c211427d..1d89cb786be9 100644
---- a/net/sctp/sysctl.c
-+++ b/net/sctp/sysctl.c
-@@ -45,10 +45,6 @@ static unsigned long max_autoclose_max =
- 
- static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 				 void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write, void *buffer,
--				size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write, void *buffer,
- 				 size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
-@@ -98,7 +94,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_min,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_min,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = SYSCTL_ONE,
- 		.extra2         = &init_net.sctp.rto_max
- 	},
-@@ -107,7 +103,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_max,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_max,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = &init_net.sctp.rto_min,
- 		.extra2         = &timer_max
- 	},
-@@ -419,62 +415,6 @@ static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 	return proc_dostring(&tbl, 0, buffer, lenp, ppos);
- }
- 
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_min);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_min;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_min = new_value;
--	}
--
--	return ret;
--}
--
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_max);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_max;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_max = new_value;
--	}
--
--	return ret;
--}
--
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
- 				   void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -485,6 +425,8 @@ static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
- 	return proc_dointvec_minmax(ctl, write, buffer, lenp, ppos);
- }
- 
-+static DEFINE_MUTEX(sctp_sysctl_mutex);
-+
- static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
- 			     void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -492,30 +434,30 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
- 	struct ctl_table tbl;
- 	int new_value, ret;
- 
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
-+	tbl.data = &new_value;
- 
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.auth_enable;
--
-+	mutex_lock(&sctp_sysctl_mutex);
-+	new_value = net->sctp.auth_enable;
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0 && new_value != net->sctp.auth_enable) {
- 		struct sock *sk = net->sctp.ctl_sock;
- 
--		net->sctp.auth_enable = new_value;
-+		WRITE_ONCE(net->sctp.auth_enable, new_value);
- 		/* Update the value in the control socket */
- 		lock_sock(sk);
- 		sctp_sk(sk)->ep->auth_enable = new_value;
- 		release_sock(sk);
- 	}
-+	mutex_unlock(&sctp_sysctl_mutex);
- 
- 	return ret;
- }
- 
--static DEFINE_MUTEX(sctp_sysctl_mutex);
--
- static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write,
- 				 void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -525,36 +467,37 @@ static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write,
- 	struct ctl_table tbl;
- 	int ret, new_value;
- 
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
-+	tbl.data = &new_value;
- 
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.udp_port;
--
-+	mutex_lock(&sctp_sysctl_mutex);
-+	new_value = net->sctp.udp_port;
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		struct sock *sk = net->sctp.ctl_sock;
--
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		mutex_lock(&sctp_sysctl_mutex);
--		net->sctp.udp_port = new_value;
--		sctp_udp_sock_stop(net);
--		if (new_value) {
--			ret = sctp_udp_sock_start(net);
--			if (ret)
--				net->sctp.udp_port = 0;
-+	if (ret == 0) {
-+		if (new_value > max || new_value < min) {
-+			ret = -EINVAL;
-+		} else if (new_value != net->sctp.udp_port) {
-+			struct sock *sk = net->sctp.ctl_sock;
-+
-+			WRITE_ONCE(net->sctp.udp_port, new_value);
-+			sctp_udp_sock_stop(net);
-+			if (new_value) {
-+				ret = sctp_udp_sock_start(net);
-+				if (ret)
-+					WRITE_ONCE(net->sctp.udp_port, 0);
-+			}
-+
-+			/* Update the value in the control socket */
-+			lock_sock(sk);
-+			sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
-+			release_sock(sk);
- 		}
--
--		/* Update the value in the control socket */
--		lock_sock(sk);
--		sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
--		release_sock(sk);
--		mutex_unlock(&sctp_sysctl_mutex);
- 	}
-+	mutex_unlock(&sctp_sysctl_mutex);
- 
- 	return ret;
- }
-@@ -564,23 +507,26 @@ static int proc_sctp_do_probe_interval(const struct ctl_table *ctl, int write,
- {
- 	struct net *net = container_of(ctl->data, struct net,
- 				       sctp.probe_interval);
-+	int old_value, new_value, ret;
- 	struct ctl_table tbl;
--	int ret, new_value;
-+
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
-+	old_value = READ_ONCE(net->sctp.probe_interval);
-+	new_value = old_value;
- 
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.probe_interval;
-+	tbl.data = &new_value;
- 
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0) {
- 		if (new_value && new_value < SCTP_PROBE_TIMER_MIN)
- 			return -EINVAL;
- 
--		net->sctp.probe_interval = new_value;
-+		if (new_value != old_value)
-+			WRITE_ONCE(net->sctp.probe_interval, new_value);
- 	}
- 
- 	return ret;
+net/sctp/inqueue.c:sctp_inq_pop() {
+    ...
+		chunk->data_accepted = 0;
+		chunk->pdiscard = 0;
+		chunk->auth = 0;
+		chunk->has_asconf = 0;
+		chunk->end_of_packet = 0;
+    ...
+	chunk->subh.v = NULL; /* Subheader is no longer valid.  */
+    ...
+}
+
+Suppose a peer sends one packet with a SACK carrying N valid gap blocks,
+followed by a SHUTDOWN. sctp_sf_do_9_2_shutdown() queues
+SCTP_CMD_PROCESS_CTSN (sctp_sf_do_9_2_shut_ctsn() does the same in
+SHUTDOWN_RECEIVED). sctp_cmd_interpreter() then builds a header-only SACK
+on the stack:
+
+net/sctp/sm_sideeffect.c:sctp_cmd_interpreter() {
+    ...
+		case SCTP_CMD_PROCESS_CTSN:
+			/* Dummy up a SACK for processing. */
+			sackh.cum_tsn_ack = cmd->obj.be32;
+			...
+			sackh.num_gap_ack_blocks = 0;
+			sackh.num_dup_tsns = 0;
+			chunk->subh.sack_hdr = &sackh;
+			sctp_add_cmd_sf(commands, SCTP_CMD_PROCESS_SACK,
+					SCTP_CHUNK(chunk));
+    ...
+}
+
+In that case sctp_outq_sack() gets gap_ack_blocks = N from the chunk,
+while sack points at the 12-byte sackh on the stack.
+
+Wouldn't every frags = (union sctp_sack_variable *)(sack + 1) access then
+read past the end of sackh? That covers frags[gap_ack_blocks - 1].gab.end
+for highest_tsn, sctp_acked() via sctp_check_transmitted(), the
+sctp_mark_missing() pass and sctp_sack_update_unack_data().
+
+The stack bytes read this way would be treated as gap ranges. They could
+mark outstanding TSNs as tsn_gap_acked, lower outstanding_bytes and
+flight_size, move highest_sacked, and trigger fast retransmit. With a
+large N the read could also run past the end of the stack.
+
+Before this patch, the PROCESS_CTSN path read num_gap_ack_blocks = 0 from
+the dummy header. Could chunk->sack_gap_ack_blocks be cleared in the
+PROCESS_CTSN case or in sctp_inq_pop()? Or could the count be tied to the
+header that is actually being processed?
+
+[ ... ]
+
+> @@ -1481,7 +1487,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
+>  		}
+>  
+>  		tsn = ntohl(tchunk->subh.data_hdr->tsn);
+> -		if (sctp_acked(sack, tsn)) {
+> +		if (sctp_acked(sack, gap_ack_blocks, tsn)) {
+
+[Severity: Low]
+This isn't a bug, but later in this same branch of
+sctp_check_transmitted() the SFR-CACC check still uses the raw count from
+the wire:
+
+	if (sack->num_gap_ack_blocks &&
+	    q->asoc->peer.primary_path->cacc.
+	    changeover_active)
+		transport->cacc.cacc_saw_newack
+			= 1;
+
+The matching reset in sctp_outq_sack() now uses the validated count:
+
+	if (gap_ack_blocks)
+		transport->cacc.cacc_saw_newack = 0;
+
+When a malformed gap list is ignored, the reset is skipped, but
+cacc_saw_newack can still be set to 1. I could not find a visible effect,
+because sctp_mark_missing() is not called when gap_ack_blocks is 0.
+
+Should this test also use the new gap_ack_blocks parameter, so that all
+outqueue consumers see the validated count as the changelog describes?
+
+[ ... ]
+
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -3498,4 +3501,24 @@ enum sctp_disposition sctp_sf_eat_sack_6_2(struct net *net,
+>  	}
+>  
+> +	/*
+> +	 * The outqueue expects Gap Ack Blocks in ascending, non-overlapping
+> +	 * order.  If the list cannot be used safely, ignore its gap information
+> +	 * while still processing the cumulative TSN Ack and a_rwnd.
+> +	 */
+> +	frags = (union sctp_sack_variable *)(sackh + 1);
+> +	num_blocks = ntohs(sackh->num_gap_ack_blocks);
+> +	max_offset = asoc->next_tsn - ctsn - 1;
+> +	for (i = 0; i < num_blocks; i++) {
+> +		start = ntohs(frags[i].gab.start);
+> +		end = ntohs(frags[i].gab.end);
+> +		if (!start || start > end || end > max_offset ||
+> +		    (i && start <= last_end))
+> +			bad_gap_ack_blocks = true;
+> +		last_end = end;
+> +	}
+> +	if (bad_gap_ack_blocks)
+> +		num_blocks = 0;
+> +	chunk->sack_gap_ack_blocks = num_blocks;
+> +
+>  	/* Return this SACK for further processing.  */
+>  	sctp_add_cmd_sf(commands, SCTP_CMD_PROCESS_SACK, SCTP_CHUNK(chunk));
+>
+>
+
+[Severity: Low]
+The changelog still does not say how this problem was found.
+Documentation/process/maintainer-netdev.rst asks that every netdev bug
+fix state in plain English how the issue was discovered. There is no
+Reported-by: or similar trailer here that would imply it. Was this
+found by code inspection, by a fuzzer, or from a report against a
+running system?
+
+The commit body also still begins with a second copy of the subject
+line. That looks like a leftover from turning the email into a
+commit.
+
+Neither the changelog nor the new comment in sctp_sf_eat_sack_6_2()
+references the specification. The validation rejects blocks with a
+zero Start, Start greater than End, overlapping or out-of-order
+blocks, and blocks beyond the highest TSN sent. Could you cite the
+relevant part of RFC 9260 Section 3.3.4 so it is clear which of these
+rules come from the protocol and which only reflect assumptions made
+in outqueue.c? As far as I can tell, both the discovery information
+and an RFC reference were already requested during v1 review.
+
+[ ... ]
+
+> diff --git a/include/net/sctp/structs.h b/include/net/sctp/structs.h
+> --- a/include/net/sctp/structs.h
+> +++ b/include/net/sctp/structs.h
+> @@ -599,4 +599,6 @@ struct sctp_chunk {
+>  	struct sctp_chunkhdr *chunk_hdr;
+>  	struct sctphdr *sctp_hdr;
+> +	/* Gap Ack Blocks accepted for SACK processing. */
+> +	__u16 sack_gap_ack_blocks;
+>  
+>  	/* This needs to be recoverable for SCTP_SEND_FAILED events. */
+
+[Severity: Medium]
+Placing the new __u16 between sctp_hdr and sinfo seems to cost more
+than two bytes. On 64-bit, struct sctp_sndrcvinfo is 4-byte aligned
+and currently starts at offset 112, right after the sctp_hdr pointer.
+With sack_gap_ack_blocks in front of it, sinfo moves to offset 116,
+and the following struct sctp_association *asoc pointer then needs
+another 4 bytes of padding.
+
+Unless I miscounted, sizeof(struct sctp_chunk) grows from 256 to 264
+bytes. The trailing __u16 bitfield word (rtt_in_progress,
+tsn_gap_acked, fast_retransmit, tsn_missing_report and the rest) is
+also pushed from the fourth cacheline into a fifth one.
+
+sctp_chunk_cachep is created in sctp_init() with SLAB_HWCACHE_ALIGN.
+On machines with 64-byte cachelines every chunk object would therefore
+be rounded up from 256 to 320 bytes. That cost applies to every DATA
+and control chunk on both the transmit and receive paths.
+
+In addition, sctp_set_owner_w() charges sizeof(struct sctp_chunk) to
+sk_wmem_alloc, sk_wmem_queued and asoc->sndbuf_used for every
+outbound DATA chunk, so the usable send buffer shrinks too.
+
+There is already a 6-byte hole at the end of the structure after the
+__u16 bitfields. Could the field go there instead, and could you
+confirm the layout with pahole?
+
+Alternatively, the count is only needed while one SACK is being
+processed. Is it possible to avoid storing it in struct sctp_chunk at
+all, for example by validating the gap list in sctp_outq_sack()
+against the header it is handed? That would also tie the count to the
+SACK header actually being processed.
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209122748.3833098-1-shawnq1%40163.com
