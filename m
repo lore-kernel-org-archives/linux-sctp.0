@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193373;
-	b=Cbr/ZHnLKQZqudxyAHeyPFD9sGdTBBzYW0uvyCyaeQ8n5homDfMi2cNnQjoBBhlYh1kr
-	 4Hbfu5hppqHpQnk2bRBG4PY+sQDgjvfYOSymwdonEyZOWmifjbI1Wxk70GD+Teecfc10c
-	 1Eo8sOSLEM01HEHTGhcf9J6TahSdFRpJj5nx23qdssYRZKl0brTyr4qXkZdVR8gO8FDY6
-	 JKeyMy2z5r4miDSCFf+KVRnzUBubw33DJaRbLlKYlTuiUPf0dCon79cC39tR8aPLTzCw/
-	 BBG5OZ1T1n4bmAmoyaUnOVwq2yCnHL18JnEGZYfk7cE8txH055rYdsnJJSeUBD7ypyA==
+	t=1797196291;
+	b=jfeHiX9GKSH1Zt2YxW1W8bBGgrqv4tKS1d2HTjBEM205lVdjjyCu9LGDfUjMJXBx/AjK
+	 SzOnGcmhKpyilkgsWLICiJt3XUedje1DNkvgAoc4kHMCB9g3Ua7VhydRoHEBw7/ZmvPNv
+	 j0YaBwILmJgmHV9xiGZclXbY2hv13yoTVrT/tYAKc2VveyzqvG0Nc5nJs54uz1050ArFS
+	 /40/ZvQCk4YoJyfm1c/X7zRk5KEodFYHks1ypTBCfgr12EPTY7IC1gLz6dggR6mt8CIoW
+	 7FtxV/BR3BVrEIyyH8BIPU0XDciLAvUhKnD/1bBFN1NcXFp0c1ppgW4kGd+i+r3YfBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193373;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1mu1qJz5LTGmdx4gWPOlCaPlGEXa7BPGr3L/K3gv9ko=;
-	b=mX2ysD248/UIAUJmBoO1AMoiS1I59ZaEicGeFfabz2u4oOETXS8sPfcm4zA+g1xcqTbG
-	 Pblh5Dkjm9f7+YICkAoENNS0D3wuhcUeVrEDTsob09SDGpBStuSCmqEWonia/aZBq8YFu
-	 EZsKjQ1ThACwYFD9SNkYrL64BrKIf8XQUeV+WoGmuiz9nBgvDuDhiSzs/53ASEVyny4ot
-	 kCkFkKwN1DpQupRuanlJG4sUP7zDuH5O4PYgYGsiuewA8fg98jtSK3P/5gBR8RRjQv75o
-	 k0rKVj8FQMk6WwMJ58zMkyhw7rctHK7F9/uDu35tM/Rb0Mpp18JZihevfFP5dJWNKqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ahwcX6RNeOzVq/MEWufYt1lEy7xtdKR0nx540sHXGqE=;
+	b=1W7pXG98UQlf2CuYNUoGQwgZBbY2byzjiy7IGTU6Lx/It2DZ2uI+T61CF+2AgTTgoAEq
+	 v/MLr8d8AKBxlH6gSvsZjGOdzwOvAPVPQ0m3QgZ5XLvu1djBlzu/AITSGW7TnlXB4xvcg
+	 07gSSvroDNvQBFlKFs+3BKjp2FUZkseLymRipLxJSYX5Cchlqsy65a4/NL3qfB0dw3zn5
+	 L54Q8yxS6KGNnk5ABA6t54CxDfbxe/hlB6gaSUdZ1neSqgcIqaWmdUumsceV/jMkyHVUG
+	 SCWFHbanC0WSozb09C0QlEW/IBMzQJGZZonifqyx8d8sFG5ZVhzxKLTIoHYCslgbHxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV7jly8A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUAMTQQY;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BC4606A682;
-	Sun, 13 Dec 2026 20:22:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207CD606A32E
+	for <linux-sctp@vger.kernel.org>; Sun, 13 Dec 2026 21:11:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 207CD606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV7jly8A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB4E1F01563;
-	Sun, 13 Dec 2026 20:22:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193372;
-	bh=1mu1qJz5LTGmdx4gWPOlCaPlGEXa7BPGr3L/K3gv9ko=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AV7jly8AilxICQcbkF0jnga6at2oQKXDxnWGnkSuLoEFNpWkf/wjJcvqKCJk+2JwZ
-	 Y+crQUZpWnyhB8yi4eLiArR1oy/uqYFtYiIxB63YgejjbVRLBIUmSD2GwwC4jOYL78
-	 54ZsgZPzAZNzQdoTye0bxFR/E9PSIWu3/Ul7s+kfN3l/UXb9w0XWHMB4ZFPRxxWmjx
-	 ebInPk42lmAIDzVE5bNYHKYo/SGBcH3tH1N7Gc3flOgsMJVDsbHCIbZDSvtKQ9J1DA
-	 jr5K7Bvgx4/CgivcfWtQWkuFgKKk3K0w8Q3sggdWWqaXK8q7Beq8rxFsz2jtTrTfIz
-	 Nh1JlBlHjYiFw==
-Subject: Re: [PATCH net v5 2/2] sctp: drop a pending stream reconf request on
- peer restart
-From: netdev-bot+sashiko@kernel.org
-To: wbriggs@cellusys.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 20:22:51 +0000
-Message-ID: <179719337181.3136.17691656860070138149@kernel.org>
-In-Reply-To: <20261209191707.3301-3-wbriggs@cellusys.com>
-References: <20261209191707.3301-3-wbriggs@cellusys.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUAMTQQY
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a3c08d6928so3519563c88.0
+        for <linux-sctp@vger.kernel.org>; Sun, 13 Dec 2026 13:11:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797196290; x=1797801090; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ahwcX6RNeOzVq/MEWufYt1lEy7xtdKR0nx540sHXGqE=;
+        b=HUAMTQQYhjJkboWR7CxVdYIsNVpv35BhKL4K80crYH6AWrW0MLO8s6zdkImKrYolhI
+         VxRlqnIq0ZrhDS3D8KbEbX7DDd/wzrdTQSlCkjX1cuB8bBhHdhUz2pzUKzyofC+EP27P
+         +iyb7Y+23ZWIkU/+pQIubXH/cp9clDEjEgduBvvhuwlHr6lfkOuzBT+sZX1XBaDrDVrN
+         5+/mTnF8ss3oKkN+yDmtcpwDG5uoROIucqrTlB0gYYeT9mEXlzU4v+RNfwRKTIBeXlqn
+         LxROB/MX3+pfoHT27YxvQ1L8Cf//4a5d+r3jMtAr1ksw4e/rrAfNwZ3JGJISqasOmkNI
+         DY2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797196290; x=1797801090;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ahwcX6RNeOzVq/MEWufYt1lEy7xtdKR0nx540sHXGqE=;
+        b=FREO5r1KcbjBfXIZGyLZNnUssOWHq6wownVJFIL5/bqSO6T1s1WVI3ghk+GeTApano
+         wsMzGX0a1GKW3aXUasQ+3Dzbd9PPI0hhmu/NxOCYEIvY0ZlvQzmClapBfVDlcSOapMYu
+         IunqUUJn7/cDg8yFytMvLUK8y5zKY+H7ieXk8KTXo1E06KbLAW8TSHH1JcfFR66ZH7lK
+         4Byw4sUaaF0j/sq9GNDpxT2ZuboXEIhiOtVZmzw2MHSxZxFtM77ecgdY5RYDiMjuR7xh
+         wgSLzXtOYMTE2dhFMwotsmkEHIEwBywv9vp0RQIAuPfcPktolf7utw/TdCUsK4JAQRu8
+         dZBA==
+X-Forwarded-Encrypted: i=1; AL+hErGJ0MuYG2Ar4vdx4QvyYqWuyK6JRA3tpCKOSs2DiJmrG/pxTn9DM1bLVPYIvjIt8EyMf14eFoAMtyJX@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVNyZBnmsGZoon8IsZDwaBz64LhyK8oSUaN4Yyo2sIgWBWqrlI
+	EDhKhp7KGOfvbynCgdG3EaElQGGMsgUkO3CSA+Y6IO3kxLsQdGBplLcz
+X-Gm-Gg: AZFdTZc5uzaIjjUDEz9rE4fT7Fp65QefkggtobqWs7UmZx1Rp0nKKJG5b1tXWT1bbfA
+	GQL/87RRpo/ZkmsDr+HecCvJEQiI/a8QR3PtVqr7esSrOZx5Q4zNF2GpHBclRAJLIXKCc7EESyy
+	6RHj79jvty0Q+QlJd9ngIM0jlRyBCF0PpzzPIJrcFGh4NsLQCu8YxeS0pLWPOz19twAW0/NDciJ
+	l2UbZItoQzSs1bTIn9hKKGheLrevmBKA3pVYzmHk6Z3bj4c94kKxU/Ezb2hxYMqQKQF+CL8Hu/r
+	Zv/YosZLjTQfvt8EgK/5w43UYPVbgR2/dxEe2nbQ1TLVa2qPik9hgwjkNFfnwi5I62rXjJF46wq
+	SBbW6YhrWr1xpqAKQUvrV3suxH/SWFpqBP2KqShcboRm4+I5P/JkuAJDOwGSPnfrS1rO4xw2CYB
+	W68nGfawAHdbgqturBPW1fPzQbtTJfIZvasXC0c9+O6WN40X4M1MS7pUfp0htgPlbhsZisifgdI
+	peoki5+ml2saFRqWqjstmu1SKy2z1oVmxw+89ghUXACuhxOaxjQujzvToTVz5xWXQgt2DI9dFV/
+	r3HvFJDqxBY22RH37wNgjreCqQd3kixJ2dkAq9e97wYEKnq7dlQPfgGGju2dBHtXAl9OPc33XVb
+	ndpS5bnCOfCfNHVmaiVQk8rVic8Br/Vl+7zKyRI5lJfPKQ+yYqNoXv/zw
+X-Received: by 2002:a05:7300:fd08:b0:387:cb1:2214 with SMTP id 5a478bee46e88-389f63d5f1bmr6606426eec.22.1797196290048;
+        Sun, 13 Dec 2026 13:11:30 -0800 (PST)
+Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm23146750eec.3.2026.12.13.13.11.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:11:28 -0800 (PST)
+From: Austin Schuh <austin.linux@gmail.com>
+To: Xin Long <lucien.xin@gmail.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Austin Schuh <austin.linux@gmail.com>
+Subject: [PATCH net 0/9] sctp: fix abandoned messages, late fragments and partial delivery
+Date: Sun, 13 Dec 2026 13:11:12 -0800
+Message-ID: <20261213211121.1036527-1-austin.linux@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -64,386 +106,120 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+This series fixes six problems in the SCTP data path, found while working
+on our userspace SCTP message bridge application, which uses PR-SCTP,
+and adds selftests that reproduce each of them on an unmodified kernel.
 
-Critical: 1 · High: 1 · Medium: 1 · Low: 0
+Sender, PR-SCTP:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+ 1. A message whose lifetime runs out after part of it was sent and
+    acked is never skipped: the unsent rest is freed without TSNs and no
+    FORWARD TSN is sent, so the receiver waits for it forever and the
+    stream, then the association, stalls.
+ 2. If the chunk a transport is timing for RTT is abandoned, RTT
+    measurement stops for good on that transport, and the RTO stays where
+    it was, backed off or not.
 
-- [Critical] sctp: sctp_stream_reconf_purge() leaves stream->out_curr
-  dangling on rollback
-- [High] sctp_stream_reconf_purge() (net/sctp/stream.c) does not handle
-  the one case the commit message says it covers: a RECONF request that…
-- [Medium] sctp: sctp_assoc_update() updates prsctp_capable before reconf
-  purge
+Receiver:
 
---
+ 3. A fragment of a skipped message can arrive after the FORWARD TSN.
+    For an ordered message, the receiver then aborts the association.
+    For an unordered I-DATA message, the fragment is merged into the
+    next message.
+ 4. With fragment interleave on, messages that waited in the lobby during
+    partial delivery are overtaken by the ones the reassembly queue
+    releases when it ends.
+ 5. A FORWARD TSN about an earlier message, retransmitted ones included,
+    aborts a live partial delivery, losing a reliable message and
+    stalling its stream.
+ 6. With SCTP_PARTIAL_DELIVERY_POINT set, partial delivery starts with a
+    gap below the message: an ordered message is handed over ahead of
+    the one before it, or the stream stalls.
 
-sctp: drop a pending stream reconf request on peer restart
+Patches 7-9 add the selftests.  7 and 8 add cases to sctp_ifwdtsn.sh for
+1 and 2.  9 adds sctp_inject, a scripted peer that sends exact chunk
+sequences over AF_PACKET, for 3-6: the orders that trigger them only
+come up by chance with a real sender over a lossy link.  Each fix names
+the cases that fail without it.
 
-This patch adds sctp_stream_reconf_purge() and calls it from the
-established branch of sctp_assoc_update(). When the peer's verification
-tag changes, it drops a pending stream reconfiguration request, undoes the
-request's local effects, reports it to the user as failed and releases
-asoc->strreset_chunk. The parameter walk moves into
-__sctp_chunk_lookup_strreset_param(), so requests that were never
-transmitted can be purged too.
+The fixes are independent, except that 5 and 6 touch the same partial
+delivery code and are ordered to apply in sequence; they should be
+backported together.
 
-> diff --git a/net/sctp/associola.c b/net/sctp/associola.c
-> index 9a78fd8ec80c3..49a02567c8abd 100644
-> --- a/net/sctp/associola.c
-> +++ b/net/sctp/associola.c
-> @@ -1147,6 +1147,7 @@ int sctp_assoc_update(struct sctp_association *asoc,
->  		asoc->adv_peer_ack_point = new->adv_peer_ack_point;
->  		asoc->addip_serial = new->addip_serial;
->  		asoc->strreset_outseq = new->strreset_outseq;
-> +		sctp_stream_reconf_purge(asoc);
->  
->  		/* Reinitialize SSN for both local streams
->  		 * and peer's streams.
-> diff --git a/net/sctp/stream.c b/net/sctp/stream.c
-> index 30037d0ca160e..94ee96adc6f97 100644
-> --- a/net/sctp/stream.c
-> +++ b/net/sctp/stream.c
+Testing: on net/main (base below) in a virtme-ng VM with KASAN, lockdep
+and kmemleak:
+ - each commit built and run on its own against the final selftests:
+   every new case fails until its fix and passes from then on, and on
+   the tip the new sctp_ifwdtsn cases pass 10 runs out of 10 and the
+   sctp_inject ones 5 out of 5;
+ - with any one part of a fix taken out (the TSN map limit and the
+   SEND_FAILED change in 1, each of the three RTT measurement clears in
+   2, the unordered skip expiry in 3, each of the three partial delivery
+   checks in 5), only the cases for that part fail;
+ - the RTT cases also pass with HZ=250;
+ - the unsent_tail cases also pass with each stream scheduler;
+ - sctp_ifwdtsn.sh, sctp_inject.sh and sctp_vrf.sh pass;
+ - lksctp-tools func_tests pass, v4 and v6;
+ - no KASAN, lockdep or kmemleak reports.
+Patches 1 and 3 were also reproduced with the bridge itself between two
+ARM64 boards, on a 6.12 vendor kernel, and fixed there by backports of
+the same patches.  Earlier versions of the patches, on 6.12 and 6.18,
+have also run in stress tests (large messages, PR-SCTP lifetimes, loss,
+reordering and duplication from netem) and soaks on two ARM64 boards.
+The series adds no warnings to net/sctp with W=1 under gcc, clang and
+i386 allmodconfig, or with sparse (its two warnings in sm_make_chunk.c
+are already there).
 
-[Severity: Medium]
-Does calling the purge here run sctp_stream_shrink_out() against the
-wrong prsctp_capable value?
+The fixes, selftests and commit messages were written by an LLM coding
+agent (Claude) working with me on the message bridge, and several were
+also checked by a second review agent.  I also ran four rounds of
+sashiko review on the series locally and fixed what it found, except for
+a few Low findings; the last round found nothing above Low.  I reviewed
+every line before posting.  1 was found by a unit test of the bridge,
+and 2 by running the bridge on an ARM64 board.  3 was reported by Tim
+Budding while he was fixing I-FORWARD-TSN; thanks, Tim:
+https://lore.kernel.org/all/20261026052706.187296-1-tim.budding@gmail.com/
+4-6 were found by a stress test program the agent wrote to exercise
+partial delivery, which the bridge doesn't reach as configured today.
+Each commit message says how its bug was found.
 
-sctp_outq_tail() only counts a chunk in asoc->sent_cnt_removable if
-the peer was PR-SCTP capable when the chunk was queued:
+Austin Schuh (9):
+  sctp: send a FORWARD TSN for the unsent rest of an abandoned message
+  sctp: restart RTT measurement when the timed chunk is abandoned
+  sctp: drop late fragments of skipped messages
+  sctp: deliver the lobby first when partial delivery ends
+  sctp: only abort the partial delivery a FORWARD TSN skips
+  sctp: only start partial delivery when the message can finish
+  selftests: net: sctp: test an expired message that was only partly
+    sent
+  selftests: net: sctp: test RTT measurement after the timed chunk is
+    abandoned
+  selftests: net: sctp: feed the receiver exact chunk sequences
 
-	if (chunk->asoc->peer.prsctp_capable &&
-	    SCTP_PR_PRIO_ENABLED(chunk->sinfo.sinfo_flags))
-		chunk->asoc->sent_cnt_removable++;
+ include/net/sctp/stream_interleave.h        |   1 +
+ include/net/sctp/structs.h                  |   5 +
+ include/net/sctp/ulpqueue.h                 |   7 +
+ net/sctp/chunk.c                            |   3 +-
+ net/sctp/outqueue.c                         |  50 ++
+ net/sctp/sm_statefuns.c                     |   6 +
+ net/sctp/stream.c                           |  17 +-
+ net/sctp/stream_interleave.c                |  75 +-
+ net/sctp/ulpqueue.c                         | 111 ++-
+ tools/testing/selftests/net/.gitignore      |   1 +
+ tools/testing/selftests/net/Makefile        |   2 +
+ tools/testing/selftests/net/config          |   1 +
+ tools/testing/selftests/net/sctp_ifwdtsn.c  | 357 ++++++++--
+ tools/testing/selftests/net/sctp_ifwdtsn.sh |  72 +-
+ tools/testing/selftests/net/sctp_inject.c   | 734 ++++++++++++++++++++
+ tools/testing/selftests/net/sctp_inject.sh  | 210 ++++++
+ 16 files changed, 1577 insertions(+), 75 deletions(-)
+ create mode 100644 tools/testing/selftests/net/sctp_inject.c
+ create mode 100755 tools/testing/selftests/net/sctp_inject.sh
 
-sctp_assoc_update() copies new->peer.prsctp_capable into the
-association at the top of the function, before it reaches the
-established branch. sctp_stream_reconf_purge() may then roll back a
-pending ADD_OUT_STREAMS request. In that case
-sctp_stream_outq_migrate() calls sctp_stream_shrink_out(), which
-drops the unsent chunks on the added streams. It uncounts them using
-the restarted peer's capability, not the old one:
 
-	if (asoc->peer.prsctp_capable &&
-	    SCTP_PR_PRIO_ENABLED(ch->sinfo.sinfo_flags))
-		asoc->sent_cnt_removable--;
-
-Chunks for the added streams can sit on out_chunk_list while the
-request is pending, because sctp_sendmsg_check_stream() only checks
-the sid against the already grown outcnt.
-
-Suppose the restarted peer advertises Forward-TSN support and the old
-one did not. Then each SCTP_PR_SCTP_PRIO chunk on those streams takes
-sent_cnt_removable below zero. In the other direction, chunks that
-were counted are dropped without being uncounted.
-
-Nothing on the restart path resets the counter. sctp_prsctp_prune()
-then either keeps scanning the queues under send buffer pressure, or
-stops pruning once later PRIO chunks bring a negative counter back to
-zero.
-
-Could the purge run before the peer parameters are copied? For
-example, at the start of sctp_assoc_update() when asoc->state >=
-SCTP_STATE_ESTABLISHED. Or is there a reason it has to follow the
-strreset_outseq assignment?
-
-[ ... ]
-
-> +void sctp_stream_reconf_purge(struct sctp_association *asoc)
-> +{
-> +	struct sctp_chunk *chunk = asoc->strreset_chunk;
-
-[ ... ]
-
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST) ||
-> +	    SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST))
-> +		for (i = 0; i < stream->outcnt; i++)
-> +			SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
-> +
-> +	t = chunk->transport;
-> +	if (t && timer_delete(&t->reconf_timer))
-> +		sctp_transport_put(t);
-> +
-> +	sctp_chunk_put(asoc->strreset_chunk);
-> +	asoc->strreset_chunk = NULL;
-> +	asoc->strreset_outstanding = 0;
-> +}
-
-[Severity: High]
-Can the RECONF chunk still reach the peer after this purge?
-
-This only drops the reference held through asoc->strreset_chunk. A request
-that was never transmitted is still on asoc->outqueue.control_chunk_list,
-and the outqueue holds its own reference to it. One way to get there is
-src_out_of_asoc_ok, which sctp_send_asconf_del_ip() sets when the last
-address is deleted, holding the chunk back:
-
-net/sctp/outqueue.c:sctp_outq_flush_ctrl() {
-    ...
-		if (ctx->asoc->src_out_of_asoc_ok &&
-		    chunk->chunk_hdr->type != SCTP_CID_ASCONF)
-			continue;
-    ...
-}
-
-On the peer restart path the leftover chunk gets freed anyway, because
-sctp_sf_do_dupcook_a() queues an outqueue teardown that runs after the
-update:
-
-	sctp_add_cmd_sf(commands, SCTP_CMD_PURGE_OUTQUEUE, SCTP_NULL());
-
-The commit message says sctp_sf_do_dupcook_b() also reaches this branch,
-but that path queues no outqueue purge:
-
-sctp_sf_do_dupcook_b()
-  sctp_sf_do_assoc_update()
-    sctp_assoc_update()
-      sctp_stream_reconf_purge()
-
-Later, sctp_process_asconf_ack() clears src_out_of_asoc_ok. Wouldn't the
-stale chunk then be sent with its old request_seq and the new peer vtag?
-By that point the user has already been told the request failed, and
-outcnt and the stream states have been rolled back.
-
-The chunk no longer matches asoc->strreset_chunk, so sctp_outq_flush_ctrl()
-arms no reconf timer for it:
-
-			if (chunk == ctx->asoc->strreset_chunk)
-				sctp_transport_reset_reconf_timer(ctx->transport);
-
-The peer's answer is also never matched to a request.
-
-The previous patch sets strreset_outseq from new->strreset_outseq, which is
-our retained initial TSN. If the stale request was the first one on the
-association, its request_seq is the one the peer expects. Could the peer
-then perform a stream reset, add-streams or TSN reset that we already
-reported as failed and rolled back?
-
-Our next request would reuse that sequence number. The peer would treat it
-as a retransmission and answer with the cached result, and we would accept
-that answer for the new request. The two endpoints would then disagree on
-stream and TSN state.
-
-Would it make sense to unlink and free the chunk if it is still queued,
-before dropping the association's reference? For example:
-
-	if (sctp_chunk_pending(chunk)) {
-		list_del_init(&chunk->list);
-		sctp_chunk_free(chunk);
-	}
-
-[ ... ]
-
-> @@ -522,6 +518,146 @@ static struct sctp_paramhdr *sctp_chunk_lookup_strreset_param(
->  	return NULL;
->  }
->  
-> +static struct sctp_paramhdr *
-> +sctp_chunk_lookup_strreset_param(struct sctp_association *asoc,
-> +				 __be32 resp_seq, __be16 type, bool match_seq)
-> +{
-> +	struct sctp_chunk *chunk = asoc->strreset_chunk;
-> +
-> +	if (!chunk || !chunk->transport)
-> +		return NULL;
-> +
-> +	return __sctp_chunk_lookup_strreset_param(chunk, resp_seq, type,
-> +						  match_seq);
-> +}
-> +
-> +static void sctp_stream_reconf_event(struct sctp_association *asoc,
-> +				     struct sctp_ulpevent *ev)
-> +{
-> +	if (ev)
-> +		asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
-> +}
-> +
-> +/* The peer's verification tag has changed, so the peer has no record of
-> + * a stream reconfiguration request still waiting for its answer. Drop
-> + * the request, undo what sending it did and report it to the user as
-> + * failed, as a failed answer would. The request may not have been
-> + * transmitted yet, so it is looked up without the transport check.
-> + */
-> +void sctp_stream_reconf_purge(struct sctp_association *asoc)
-> +{
-> +	struct sctp_chunk *chunk = asoc->strreset_chunk;
-> +	struct sctp_stream *stream = &asoc->stream;
-> +	struct sctp_strreset_addstrm *addstrm;
-> +	struct sctp_strreset_outreq *outreq;
-> +	struct sctp_strreset_inreq *inreq;
-> +	struct sctp_ulpevent *ev;
-> +	struct sctp_transport *t;
-> +	__u16 i, nums, flags;
-> +	__be16 *str_p;
-> +	__be16 type;
-> +
-> +	if (!chunk)
-> +		return;
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST)) {
-> +		type = SCTP_PARAM_RESET_OUT_REQUEST;
-> +		outreq = (struct sctp_strreset_outreq *)
-> +			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
-> +							   false);
-> +		if (outreq) {
-> +			flags = SCTP_STREAM_RESET_OUTGOING_SSN |
-> +				SCTP_STREAM_RESET_FAILED;
-> +			str_p = outreq->list_of_streams;
-> +			nums = (ntohs(outreq->param_hdr.length) -
-> +				sizeof(*outreq)) / sizeof(__u16);
-> +			ev = sctp_ulpevent_make_stream_reset_event(asoc, flags,
-> +								   nums, str_p,
-> +								   GFP_ATOMIC);
-> +			sctp_stream_reconf_event(asoc, ev);
-> +		}
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_IN_REQUEST)) {
-> +		type = SCTP_PARAM_RESET_IN_REQUEST;
-> +		inreq = (struct sctp_strreset_inreq *)
-> +			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
-> +							   false);
-> +		if (inreq) {
-> +			flags = SCTP_STREAM_RESET_INCOMING_SSN |
-> +				SCTP_STREAM_RESET_FAILED;
-> +			str_p = inreq->list_of_streams;
-> +			nums = (ntohs(inreq->param_hdr.length) -
-> +				sizeof(*inreq)) / sizeof(__u16);
-> +			ev = sctp_ulpevent_make_stream_reset_event(asoc, flags,
-> +								   nums, str_p,
-> +								   GFP_ATOMIC);
-> +			sctp_stream_reconf_event(asoc, ev);
-> +		}
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST)) {
-> +		flags = SCTP_ASSOC_RESET_FAILED;
-> +		ev = sctp_ulpevent_make_assoc_reset_event(asoc, flags, 0, 0,
-> +							  GFP_ATOMIC);
-> +		sctp_stream_reconf_event(asoc, ev);
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_ADD_OUT_STREAMS)) {
-> +		type = SCTP_PARAM_RESET_ADD_OUT_STREAMS;
-> +		addstrm = (struct sctp_strreset_addstrm *)
-> +			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
-> +							   false);
-> +		if (addstrm) {
-> +			const struct sctp_sched_ops *sched;
-> +			__u16 number;
-> +
-> +			nums = ntohs(addstrm->number_of_streams);
-> +			number = stream->outcnt - nums;
-> +
-> +			sched = sctp_sched_ops_from_stream(stream);
-> +			sched->unsched_all(stream);
-> +			sctp_stream_outq_migrate(stream, NULL, number);
-> +			sched->sched_all(stream);
-> +			stream->outcnt = number;
-> +
-> +			flags = SCTP_STREAM_CHANGE_FAILED;
-> +			ev = sctp_ulpevent_make_stream_change_event(asoc, flags,
-> +								    0, nums,
-> +								    GFP_ATOMIC);
-> +			sctp_stream_reconf_event(asoc, ev);
-> +		}
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_ADD_IN_STREAMS)) {
-> +		type = SCTP_PARAM_RESET_ADD_IN_STREAMS;
-> +		addstrm = (struct sctp_strreset_addstrm *)
-> +			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
-> +							   false);
-> +		if (addstrm) {
-> +			flags = SCTP_STREAM_CHANGE_FAILED;
-> +			nums = ntohs(addstrm->number_of_streams);
-> +			ev = sctp_ulpevent_make_stream_change_event(asoc, flags,
-> +								    nums, 0,
-> +								    GFP_ATOMIC);
-> +			sctp_stream_reconf_event(asoc, ev);
-> +		}
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST) ||
-> +	    SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST))
-> +		for (i = 0; i < stream->outcnt; i++)
-> +			SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
-> +
-> +	t = chunk->transport;
-> +	if (t && timer_delete(&t->reconf_timer))
-> +		sctp_transport_put(t);
-> +
-> +	sctp_chunk_put(asoc->strreset_chunk);
-> +	asoc->strreset_chunk = NULL;
-> +	asoc->strreset_outstanding = 0;
-> +}
-> +
->  static void sctp_update_strreset_result(struct sctp_association *asoc,
->  					__u32 result)
->  {
-
-[Severity: Critical]
-Can this rollback leave asoc->stream.out_curr pointing at a stream
-whose ext has just been freed?
-
-sctp_sched_dequeue_done() sets stream->out_curr when the chunk it
-dequeued is not the last fragment of its message. A partially sent
-message on one of the added streams therefore leaves out_curr pointing
-at that stream's SCTP_SO() entry.
-
-Normally the added streams stay SCTP_STREAM_CLOSED until the peer
-answers. However, sctp_stream_alloc_out() does not reinitialise slots
-it re-exposes. If sctp_process_init() shrank outcnt during the
-handshake, a later add-streams request grows it over the old genradix
-entries, which are still marked SCTP_STREAM_OPEN.
-sctp_outq_flush_data() will then send fragments on them before the
-request completes.
-
-The request can be ours via SCTP_ADD_STREAMS. It can also be the one
-sctp_process_strreset_addstrm_in() sends when the peer asks for more
-streams.
-
-sctp_stream_outq_migrate() then frees the remaining fragments in
-sctp_stream_shrink_out() without calling dequeue_done, since its
-comment assumes they are not scheduled. sctp_stream_free_ext() frees
-the ext of each dropped stream and sets it to NULL. Neither clears
-out_curr.
-
-On the peer restart path sctp_sf_do_dupcook_a() has already queued
-SCTP_CMD_PURGE_OUTQUEUE, which runs right after the update:
-
-sctp_outq_teardown()
-  __sctp_outq_teardown()
-    sctp_outq_dequeue_data()
-      sctp_sched_fcfs_dequeue()
-
-The other schedulers' dequeue callbacks do the same as FCFS:
-
-	if (stream->out_curr) {
-		ch = list_entry(stream->out_curr->ext->outq.next,
-				struct sctp_chunk, stream_list);
-
-Wouldn't that be a NULL pointer dereference in softirq context as
-soon as any chunk for the remaining streams is queued? If
-out_chunk_list happens to be empty, out_curr survives the teardown and
-the next sendmsg() hits the same dereference.
-
-The failure path of sctp_process_strreset_resp() shrinks outcnt the
-same way, so the underlying problem predates this patch. The purge
-now makes it reachable from a peer restart, though.
-
-Should sctp_stream_outq_migrate() clear stream->out_curr when it
-points at a slot at or above the new outcnt? Should
-sctp_stream_alloc_out() also reset re-exposed slots to
-SCTP_STREAM_CLOSED with mid and mid_uo zeroed? Or would you rather
-handle out_curr only in the purge?
-
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209191707.3301-1-wbriggs%40cellusys.com
+2.47.3
+
