@@ -1,97 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352558;
-	b=EMCkJoXKZpTZJFo/3GtoZQQbRiFadnQXjweKj6o52Jw/AsawUlnmi8wNltEW8mWV3Rbj
-	 8/wlQYAx1OubZHnX1TFeXwe7VO1Bmn8wR1vEV1S0cq/DpcsXe/oBLNF6iXDw/sDZG46dC
-	 CmuYfbrZ67l3k3nss1BiSttQPLxHa8eCMt1iE1TrnuH9c35JvuGAlvbIZWQmNe73YoPah
-	 pL0ir3X3dZda5VQJV1iQg5KdaCP1Lzu9vJGZFDy8QASIAuEbQ7eYvS+tHD72GzFtyRuNd
-	 ZjZJfOnhJtxwa0Id+sz87LqTiJr2iFjLpYXVfYRRtUI7Pntd43IR2YswxfExip0/meA==
+	t=1797355774;
+	b=gKAwES8GuOG/tCKwXhurMUHHXv1oXxbhoGzpmFvWMhVoPBbzGkRnrHgwBuJCzs7O7lLp
+	 YPrLWRueB98jl7Sw5OrBP/WA+Oy7JgyXatT4nqBEhb8Pl9V/4kC6KNL4l/61oiEyT4MC5
+	 u9LoztTOCI+wl6ui0GINnElIVBB+BrxHQJ9OagwB2FpAnPJ981qKe5gNzQLCrPopkk4S2
+	 JLceAf+Gutj+Y/iYJrjrib+h9mgG2fX8JCXllb1I5cZVtggiJnJRCoenAPZMznF95yBNw
+	 M2zcitIGc/+umipx38M0HXM42HVZ+IOvK4WjU1evR26ffViXoJZM9vvxLAYAwT/dq0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352558;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Q+VMgQhFLyzHAObGIyC/QUuoCD6SLvhQ6MGpaiehvwM=;
-	b=qA9Gpo/dv6fCZIFKSi9GLaxVj7m2clFNFK9Ev59pT7W8NlrS5J8iIL5mPJDVhYQZMfPh
-	 XyM/4lkq5hERhH15z43AKOaNkyd2MD4nVN5KnIdbUZeYPb6GOf9KLYcbMIPo/sq9X3xyw
-	 Mu8wUtf+ZxaIHzQfekomHqE0DJSnWeKOaPXxkdcz8x9WBSao5D+kRiWVooYr3+hgkY+W0
-	 JNExaoTA4iUx1HAY5tyL95GNErjPTjUKZX97SMujEK+Ly3rnCqvd+CCPCaF69dWBPPGu8
-	 Z/PXu1DN5urjpnay9KGF8YMNeoy4kQn+/a6IrnSnzCDtmxrBUqtpE3/9BeNZSxct/Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355774;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
+	b=T/PdPh2SyLNC3Lo1qnlAX+tRJ+B2fcCY78+7YksTZf4+8pZlNSsDX8n1o+Km8RAtfbtk
+	 7xE//EwfjXX4K0yXRjnVmTWnDyKD43bNpEPpBK2JfdLyyMD91CcvF3fgu0gK2o6yHXChR
+	 XxADSnJHZb21VvGZp3vnXMRAYeE+e5SspekaGhGEWvpqnBdU6wtAcvX0kLwpZwDt8eiTn
+	 d3w0TCL8Sdnhi1TGOf9Jealp1yEKefuyKCTRBaALBCaSn1LBoEBodR2quGFGzjs1tqTv+
+	 3gMZJPp1EYjgYTY5IX3eJ/3M4T09zZMGTCnYKRhVQ13qF1IKil92N2R4J6Jkf50iBAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ikotaslabs.com;
-	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=RqSvC7Ha;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599D2606A31D
-	for <linux-sctp@vger.kernel.org>; Tue, 15 Dec 2026 16:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 599D2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A92A606A31D;
+	Tue, 15 Dec 2026 17:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=RqSvC7Ha
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38699cf08dfso1419408eec.1
-        for <linux-sctp@vger.kernel.org>; Tue, 15 Dec 2026 08:35:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1797352555; x=1797957355; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q+VMgQhFLyzHAObGIyC/QUuoCD6SLvhQ6MGpaiehvwM=;
-        b=RqSvC7HaFGLJb/VaD6KEsOTHx0htFaM3mdL5vp0/fiKrQo0EgIwUGOPNy5Yv/9GjLc
-         nNm/DpBCndleHJ5l/Zt2z6shmcMkLqE+IRKFxaNHVwqBJ6I1SgTktKu6WWwVZOjn8hGw
-         mQsT2BM1Szg+wvsIJGb+6yUdzdDAzW8M1MoP5Pb1SOthkC3ouo1dQVZYdyv7/ENccJDf
-         ATs7Ccx7w+hCs8uvWr+ZjoMe/pr/1Pm5e3tM5nfVgXspne6qND+5UuoFcY9/zyD1ec7P
-         pxn6CPiEAyuGFtOiyBIpHcgsFYVqYivIxGlPq5dDkzkTburtE92821pVIiJFA2OaJbfI
-         nDug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797352555; x=1797957355;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q+VMgQhFLyzHAObGIyC/QUuoCD6SLvhQ6MGpaiehvwM=;
-        b=sFSo8vlOVM0Qdk2LBXYimCEB7XeF9GxiwhyVZ+5B9p8bUH6u9Qfhy2+8pMTHFv3uPF
-         8V2jlSi+gf/23C1L+sGxuj6ABD3AHkmh+vjdJlrT0AZ4WjksYrZCKhMKpCmBjnr09fzC
-         AY121JOkEeBOo09nGwKrNz+tSG6y7TKhjEpG6G1mCBDJkLpBjWMMGtKZmZ1xC1T8BFS+
-         hZhcGGtDXlMT8YP8QaYNsDLY8//rzSxQipJVK7Qi/Fejjy/6dgKGp3HdaVi3SQSdH/2V
-         SfuLQiiqL0qO23puvBMznHU8cR2dWuczPTd7G95PI9M8ZTgjzXlcn0VRXXP5s+HEpLBm
-         L78g==
-X-Gm-Message-State: AB4q+uG7mMOBAlllLaPwLq+C2C+YF2HxnQbGwT7tEVSv0lH4J90V0cMQ
-	+WNOI4SX6II2NEX/yXz7CZJS43WWcFB7MIWooQFQH8sh9HA6oyiuLUu5l3TVybdkmKGB
-X-Gm-Gg: AZFdTZfXTZslSja95mY3dPFVIdS6lbhIMmgkNLblHxnxreeRjepNrUlT/TRRyqbdhu7
-	NFGzgIkHDfXb/cKoH8SQv/21jjbw3BqRvJfvS/xReZr8JaexPqftOawc45RUCxwkhirZc35oDpA
-	Jywgd3A0eCBV3Xkeeqganc365DNEWBZTBGG60J9OhMaizdQSq1faiUpQLfQQe5t7q0bqU5EEr7t
-	VmY/jn2FSh+PCJa7BMuESUziE7wogUM22s3Yf5b4YgNNTQz+1YumonZ8NxCw806J267JjuCCflY
-	xsoxRBk9vVHEOlki3rPYcR+h2URUt0scD12q1iTB6hAVquy4VtRycczFIiJX4piM29yCwMZFP71
-	6e5Kv7Xr35anT4VajKGPa4dVro/EJAA46TmfkDBZ6v6wSOuWZ2fqKT7xuWNTfRB4OUxgFlzLasu
-	aKgFljMHSto9Vdo1qAbEO3j6Pv8UCyNQYGvGvw1jN9BF8ZPpKsEXA86ZKTPIa1DKt4Q4axoBn/M
-	9O4TPuMcz4OiOiCUATtKcEeC7KfeGJWmiJCr14VPSip4Tq3mLLo38EAeWYj1WsnbAKpXIzONIcw
-	3twFA0sLe998/TrXhligPLBQ94JTzmQna5NsmeVEMgfXy2acYRQ9a7fFnRAdxciTcFq70uCPTjg
-	DZ/EA2P8WuuPsdxwBjgUnsnU1/oasD2BAQsuol4Svsyz8tR06zyHZ5cPXtRLSs55pbXduKDaFUR
-	NfJYhLULFUsUI9yqbU6m7ekrd1g5Wi7tyhnd7UzIg=
-X-Received: by 2002:a05:7300:a986:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-389fc804f60mr11074703eec.3.1797352555112;
-        Tue, 15 Dec 2026 08:35:55 -0800 (PST)
-Received: from gx81.tail3ecf1.ts.net ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm5441096eec.7.2026.12.15.08.35.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:35:54 -0800 (PST)
-From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-To: marcelo.leitner@gmail.com,
-	lucien.xin@gmail.com
-Cc: linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Subject: [PATCH net v2] sctp: preserve active associations on send errors
-Date: Wed, 16 Dec 2026 01:35:47 +0900
-Message-ID: <20261215163547.1009512-1-ryosuke@ikotaslabs.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE001F00936;
+	Tue, 15 Dec 2026 17:29:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797355773;
+	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=j9HerZWSas9Ueekjl8B+1VpY/RqOU8ixGFEKos7OrPbAwjhNRMGyv4jmsSzbCsyS1
+	 F3GTL7/gcJoDfE4TqMaSrYHzm3l4I0R0zSrxbwW2C8mHUJMsx9jsiErYrN0IFealbk
+	 q+r4Jh3Z3o55KtU0D8RTN0BMxrcCd6lsx4OV9SyIJrU1a3JorxkuaIAP/WeXgs+qqF
+	 77Ohuo246bdsvYJM3yXNNX+QjZrNLAU8wy0O899EK9bBEWtNQmIHrutV2uNmCUwNxH
+	 E+ERBL+U1TULLVKOSJZGGb+SjOjv9vV3u1YOC8pDh+5RneoXGfSgN11kDhfNmM0oZ3
+	 TtG3UPrPn4AYg==
+Subject: Re: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl
+ handlers
+From: netdev-bot+sashiko@kernel.org
+To: irogers@google.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, daniel@iogearbox.net, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
+Date: Tue, 15 Dec 2026 17:29:32 +0000
+Message-ID: <179735577218.3136.8749780307737485830@kernel.org>
+In-Reply-To: <20261211171106.2775243-1-irogers@google.com>
+References: <20261211171106.2775243-1-irogers@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -101,62 +65,127 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-An addressed send can create an implicit association. While
-sctp_wait_for_sndbuf() sleeps with the socket lock dropped, another
-sender on the socket can find it via the peer transport, send data
-and establish it. If the creating send times out, it still frees
-that association. Holding a reference does not prevent this.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The return value alone cannot tell whether the association has
-left CLOSED. Replace the -ESRCH exception in sctp_sendmsg() with
-explicit checks. Only free the new association if it still belongs
-to this socket, is alive and remains in CLOSED.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Once ASSOCIATE has started the handshake, even a lone send that
-fails with -EFAULT can now leave the association alive.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Codex helped identify the race and test the fix. An unprivileged
-loopback test filled the send buffer on a one-to-many socket, then
-allowed just enough space for a second, smaller send to succeed.
-No kernel modifications or fault injection were needed to reproduce
-the race. The established association survived the first send's
-timeout in all six runs with the fix and none of six without it.
-The IPv4 and IPv6 SCTP VRF selftests passed on x86-64 with KASAN
-and lockdep enabled.
+- [Medium] In net/sctp/sysctl.c, proc_sctp_do_auth() still parses
+  net.sctp.auth_enable with plain proc_dointvec() and no bounds, so it…
 
-Fixes: 4f0087812648 ("sctp: apply rhashtable api to send/recv path")
-Suggested-by: Xin Long <lucien.xin@gmail.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
----
-v2:
-  - Limit the change to sctp_sendmsg() as suggested by Xin Long.
-    Drop the extra association tracking and leave the error paths
-    in sctp_sendmsg_to_asoc() and sctp_wait_for_sndbuf() unchanged.
-  - Two sends waiting for buffer space while the association is
-    still CLOSED remain outside the scope of this fix.
+--
 
-v1: https://lore.kernel.org/netdev/20261207195516.1108605-1-ryosuke@ikotaslabs.com/
+sctp: Fix uninitialized new_value in custom sysctl handlers
 
-Codex applied Xin's proposed condition and ran the tests. Codex,
-Claude and Gemini assisted with the commit message.
+This patch fixes five SCTP sysctl handlers that pointed tbl.data at an
+uninitialized stack variable before calling proc_dointvec() on writes.
+rto_min and rto_max now use proc_dointvec_minmax(). The auth_enable,
+udp_port and probe_interval handlers now set new_value from the current
+setting and return early on reads, and the auth_enable and udp_port
+writes are serialized with sctp_sysctl_mutex.
 
- net/sctp/socket.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
+> index 2b94c211427de..1d89cb786be90 100644
+> --- a/net/sctp/sysctl.c
+> +++ b/net/sctp/sysctl.c
 
-diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index e97eb78e2..57e66edad 100644
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -2093,7 +2093,8 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
- 	/* Send msg to the asoc */
- 	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
- 	if (new) {
--		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
-+		if (err < 0 && asoc->base.sk == sk && !asoc->base.dead &&
-+		    sctp_state(asoc, CLOSED))
- 			sctp_association_free(asoc);
- 		sctp_association_put(asoc);
- 	}
+[ ... ]
+
+> @@ -492,30 +434,30 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
+>  	struct ctl_table tbl;
+>  	int new_value, ret;
+>  
+> +	if (!write)
+> +		return proc_dointvec(ctl, write, buffer, lenp, ppos);
+> +
+>  	memset(&tbl, 0, sizeof(struct ctl_table));
+>  	tbl.maxlen = sizeof(unsigned int);
+> +	tbl.data = &new_value;
+>  
+> -	if (write)
+> -		tbl.data = &new_value;
+> -	else
+> -		tbl.data = &net->sctp.auth_enable;
+> -
+> +	mutex_lock(&sctp_sysctl_mutex);
+> +	new_value = net->sctp.auth_enable;
+>  	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
+> -	if (write && ret == 0) {
+> +	if (ret == 0 && new_value != net->sctp.auth_enable) {
+>  		struct sock *sk = net->sctp.ctl_sock;
+>  
+> -		net->sctp.auth_enable = new_value;
+> +		WRITE_ONCE(net->sctp.auth_enable, new_value);
+>  		/* Update the value in the control socket */
+>  		lock_sock(sk);
+>  		sctp_sk(sk)->ep->auth_enable = new_value;
+>  		release_sock(sk);
+>  	}
+
+[Severity: Medium]
+Since proc_sctp_do_auth() is being rewritten anyway, should the parsed
+value be limited to 0 or 1 here?
+
+proc_dointvec() accepts any int. The auth_enable entry in sctp_net_table
+has no extra1/extra2, so values such as 2, -1 or INT_MAX are stored
+unchanged in net->sctp.auth_enable. Documentation/networking/ip-sysctl.rst
+describes auth_enable as a BOOLEAN that only takes 0 or 1.
+
+The endpoint field is a 1-bit bitfield:
+
+include/net/sctp/structs.h:struct sctp_endpoint {
+    ...
+	__u8  ecn_enable:1,
+	      auth_enable:1,
+    ...
+}
+
+So after "echo 2 > /proc/sys/net/sctp/auth_enable", the sysctl reads back
+as 2, but the control socket gets ep->auth_enable = 0.
+
+sctp_endpoint_init() copies the value into every new endpoint the same
+way, so sctp_auth_init() is skipped:
+
+net/sctp/endpointola.c:sctp_endpoint_init() {
+    ...
+	ep->auth_enable = net->sctp.auth_enable;
+	if (ep->auth_enable) {
+		if (sctp_auth_init(ep, gfp))
+    ...
+}
+
+sctp_auth_chunk_verify() still checks the untruncated value:
+
+	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
+
+As a result, the netns-level and endpoint-level views of AUTH disagree.
+For comparison, sctp_setsockopt_auth_supported() normalises its input
+with !!params->assoc_value.
+
+The unbounded parse predates this patch. However, the commit message
+says the sysctls:
+
+    reject out-of-range and negative inputs
+
+Is that accurate for auth_enable? A write of -1 appears to succeed and
+read back as -1.
+
+Would parsing with proc_dointvec_minmax() and SYSCTL_ZERO/SYSCTL_ONE
+bounds on the temporary tbl, or storing !!new_value, fix this?
+
+>  	mutex_unlock(&sctp_sysctl_mutex);
+>  
+>  	return ret;
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211171106.2775243-1-irogers%40google.com
