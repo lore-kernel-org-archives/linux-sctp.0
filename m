@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355774;
-	b=gKAwES8GuOG/tCKwXhurMUHHXv1oXxbhoGzpmFvWMhVoPBbzGkRnrHgwBuJCzs7O7lLp
-	 YPrLWRueB98jl7Sw5OrBP/WA+Oy7JgyXatT4nqBEhb8Pl9V/4kC6KNL4l/61oiEyT4MC5
-	 u9LoztTOCI+wl6ui0GINnElIVBB+BrxHQJ9OagwB2FpAnPJ981qKe5gNzQLCrPopkk4S2
-	 JLceAf+Gutj+Y/iYJrjrib+h9mgG2fX8JCXllb1I5cZVtggiJnJRCoenAPZMznF95yBNw
-	 M2zcitIGc/+umipx38M0HXM42HVZ+IOvK4WjU1evR26ffViXoJZM9vvxLAYAwT/dq0g==
+	t=1797360573;
+	b=WMdfY/XHbfsqISpMVTUpZ4T27CyMfQLxJ8eFmSONkOi5UJHaKL+sBVHgr4HDpm3wUyIg
+	 6LkQlZRrcjGI6rkYuQ3pTnrTh9uqiVTf0zi+tIPKzmZMlLtnu1rQHBXAroTCkWqmopIwY
+	 z+ZCxuCyGod7jVnCln/rgGrm8UCidjO/DpnsiqvXmyHD0e1j1vGKyIxI+kUEeOtdrWoNJ
+	 8pueUE12cOvMmDL0T9VIljLVP2+fEpDqgUENSnBRmCvYBnV54/KUVLg+6RnI4tCEaZ96N
+	 arm35ItwmrYAHxFxNJXUUCb8aH4gKAbs2vbtXDsfzEK7/afJIzrhX/aiQol5bbpOXzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355774;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
-	b=T/PdPh2SyLNC3Lo1qnlAX+tRJ+B2fcCY78+7YksTZf4+8pZlNSsDX8n1o+Km8RAtfbtk
-	 7xE//EwfjXX4K0yXRjnVmTWnDyKD43bNpEPpBK2JfdLyyMD91CcvF3fgu0gK2o6yHXChR
-	 XxADSnJHZb21VvGZp3vnXMRAYeE+e5SspekaGhGEWvpqnBdU6wtAcvX0kLwpZwDt8eiTn
-	 d3w0TCL8Sdnhi1TGOf9Jealp1yEKefuyKCTRBaALBCaSn1LBoEBodR2quGFGzjs1tqTv+
-	 3gMZJPp1EYjgYTY5IX3eJ/3M4T09zZMGTCnYKRhVQ13qF1IKil92N2R4J6Jkf50iBAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360573;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
+	b=SRqyjHLexs3UzcE7uzgjun7jJCsP3l7DxhTLoC4uFT105j3F3Y1MY1cG16zepzxUPomU
+	 lLMhIj/6K6LmQTMVOlwDESo0E4zK7foOcGTyA+OHvvO7febYWs6ev2U1mOgnJCXAm8s2Z
+	 ARy5azDy/ktTgKueEz4Y+5LIL8UarMkYtFBhf6Jtk+M3rcO6DPQotW06jJWBU05oT43Ft
+	 gog0meabXbBz0hxZccSomRsW5Vu60W9/bOPxWzWUqa8Sb/EsGXPgX6gcqBQMFNkIXy5YE
+	 RGSjbmySTizONFs+q/MRRrTXQNXkrSS51tLpkLsBDRl8G0/wwY3ZDFKTmN08TynIAzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn;
+	arc=none smtp.remote-ip=91.218.175.140
+Received: from mta0.migadu.com (out-140.mta0.migadu.com [91.218.175.140])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A92A606A31D;
-	Tue, 15 Dec 2026 17:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EBB606A68A
+	for <linux-sctp@vger.kernel.org>; Tue, 15 Dec 2026 18:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61EBB606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE001F00936;
-	Tue, 15 Dec 2026 17:29:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355773;
-	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j9HerZWSas9Ueekjl8B+1VpY/RqOU8ixGFEKos7OrPbAwjhNRMGyv4jmsSzbCsyS1
-	 F3GTL7/gcJoDfE4TqMaSrYHzm3l4I0R0zSrxbwW2C8mHUJMsx9jsiErYrN0IFealbk
-	 q+r4Jh3Z3o55KtU0D8RTN0BMxrcCd6lsx4OV9SyIJrU1a3JorxkuaIAP/WeXgs+qqF
-	 77Ohuo246bdsvYJM3yXNNX+QjZrNLAU8wy0O899EK9bBEWtNQmIHrutV2uNmCUwNxH
-	 E+ERBL+U1TULLVKOSJZGGb+SjOjv9vV3u1YOC8pDh+5RneoXGfSgN11kDhfNmM0oZ3
-	 TtG3UPrPn4AYg==
-Subject: Re: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl
- handlers
-From: netdev-bot+sashiko@kernel.org
-To: irogers@google.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, daniel@iogearbox.net, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- elkin@google.com
-Date: Tue, 15 Dec 2026 17:29:32 +0000
-Message-ID: <179735577218.3136.8749780307737485830@kernel.org>
-In-Reply-To: <20261211171106.2775243-1-irogers@google.com>
-References: <20261211171106.2775243-1-irogers@google.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn
+X-Envelope-To: linux-sctp@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797360570; v=1; x=1797965370;
+ b=kTMpvXTnOKEnM4wPhPG/2ruqfK4iMxwYIYMtdLhGBxRZfd+YHIRO2asUop3C/e99YDQC6Tiq
+ EDpYQGPdbqb1kHUWHL9LFV5q+YgkF/DaZ+ujZeKUTJbaU+CuPMOqAB1oKXiLIQ6vrCfLIufPo2s
+ 9e6PYQHKk7mKkMUlZhNZHku8=
+X-Envelope-To: linux-sctp@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
+	Tue, 15 Dec 2026 18:49:26 +0000
+X-Mizu-Trace-ID: 62ff0bc1d206a7b8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
+Date: Tue, 15 Dec 2026 10:49:08 -0800
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -65,127 +58,196 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+ linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+ linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
+ linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+ rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+ linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+> ---
+>   drivers/infiniband/Kconfig                    |  2 +-
+>   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+>   drivers/net/Kconfig                           | 23 ++++++++++---------
+>   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+>   drivers/net/ethernet/intel/Kconfig            |  2 ++
+>   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+>   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+>   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+>   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+>   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+>   drivers/net/ethernet/rocker/Kconfig           |  1 +
+>   drivers/net/ethernet/sfc/Kconfig              |  1 +
+>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+>   drivers/net/ethernet/sun/Kconfig              |  2 +-
+>   drivers/net/ethernet/via/Kconfig              |  1 +
+>   drivers/net/ppp/Kconfig                       |  1 +
+>   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+>   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+>   drivers/nvme/host/Kconfig                     |  2 +-
+>   drivers/nvme/target/Kconfig                   |  2 +-
+>   drivers/s390/net/Kconfig                      |  1 +
+>   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+>   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+>   drivers/target/iscsi/Kconfig                  |  2 +-
+>   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+>   fs/Kconfig                                    |  1 +
+>   fs/afs/Kconfig                                |  2 +-
+>   fs/nfs/Kconfig                                |  2 +-
+>   fs/nfsd/Kconfig                               |  2 +-
+>   net/Kconfig                                   | 12 ++++++----
+>   net/batman-adv/Kconfig                        |  6 ++---
+>   net/bridge/Kconfig                            |  2 +-
+>   net/bridge/netfilter/Kconfig                  |  3 ++-
+>   net/ipv4/Kconfig                              | 21 ++++++++++++++---
+>   net/ipv4/Makefile                             | 21 ++++++++---------
+>   net/ipv4/netfilter/Kconfig                    |  2 +-
+>   net/ipv6/Kconfig                              | 17 ++++++++++----
+>   net/ipv6/netfilter/Kconfig                    |  2 +-
+>   net/l2tp/Kconfig                              |  2 +-
+>   net/mptcp/Kconfig                             |  2 +-
+>   net/netfilter/Kconfig                         |  2 +-
+>   net/netfilter/ipset/Kconfig                   |  2 +-
+>   net/netfilter/ipvs/Kconfig                    |  2 +-
+>   net/rds/Kconfig                               |  1 +
+>   net/rxrpc/Kconfig                             |  2 +-
+>   net/sched/Kconfig                             |  2 +-
+>   net/sctp/Kconfig                              |  2 +-
+>   net/smc/Kconfig                               |  2 +-
+>   net/sunrpc/Kconfig                            |  2 +-
+>   net/tipc/Kconfig                              |  1 +
+>   net/xfrm/Kconfig                              | 10 ++++++--
+>   security/smack/Kconfig                        |  1 +
+>   52 files changed, 120 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+> index 086195758a8a..e9302002b6ea 100644
+> --- a/drivers/infiniband/Kconfig
+> +++ b/drivers/infiniband/Kconfig
+> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
+>   	tristate "InfiniBand support"
+>   	depends on HAS_IOMEM && HAS_DMA
+>   	depends on NET
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on !ALPHA
+>   	select DMA_SHARED_BUFFER
+>   	select IRQ_POLL
+> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+> index 1ed5b63f8afc..e4272f863944 100644
+> --- a/drivers/infiniband/sw/rxe/Kconfig
+> +++ b/drivers/infiniband/sw/rxe/Kconfig
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   config RDMA_RXE
+>   	tristate "Software RDMA over Ethernet (RoCE) driver"
+> -	depends on INET && PCI && INFINIBAND && 64BIT
+> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+>   	depends on INFINIBAND_VIRT_DMA
+>   	select NET_UDP_TUNNEL
+>   	select CRC32
+For RDMA_RXE
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In net/sctp/sysctl.c, proc_sctp_do_auth() still parses
-  net.sctp.auth_enable with plain proc_dointvec() and no bounds, so it…
-
---
-
-sctp: Fix uninitialized new_value in custom sysctl handlers
-
-This patch fixes five SCTP sysctl handlers that pointed tbl.data at an
-uninitialized stack variable before calling proc_dointvec() on writes.
-rto_min and rto_max now use proc_dointvec_minmax(). The auth_enable,
-udp_port and probe_interval handlers now set new_value from the current
-setting and return early on reads, and the auth_enable and udp_port
-writes are serialized with sctp_sysctl_mutex.
-
-> diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
-> index 2b94c211427de..1d89cb786be90 100644
-> --- a/net/sctp/sysctl.c
-> +++ b/net/sctp/sysctl.c
-
-[ ... ]
-
-> @@ -492,30 +434,30 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
->  	struct ctl_table tbl;
->  	int new_value, ret;
->  
-> +	if (!write)
-> +		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-> +
->  	memset(&tbl, 0, sizeof(struct ctl_table));
->  	tbl.maxlen = sizeof(unsigned int);
-> +	tbl.data = &new_value;
->  
-> -	if (write)
-> -		tbl.data = &new_value;
-> -	else
-> -		tbl.data = &net->sctp.auth_enable;
-> -
-> +	mutex_lock(&sctp_sysctl_mutex);
-> +	new_value = net->sctp.auth_enable;
->  	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
-> -	if (write && ret == 0) {
-> +	if (ret == 0 && new_value != net->sctp.auth_enable) {
->  		struct sock *sk = net->sctp.ctl_sock;
->  
-> -		net->sctp.auth_enable = new_value;
-> +		WRITE_ONCE(net->sctp.auth_enable, new_value);
->  		/* Update the value in the control socket */
->  		lock_sock(sk);
->  		sctp_sk(sk)->ep->auth_enable = new_value;
->  		release_sock(sk);
->  	}
-
-[Severity: Medium]
-Since proc_sctp_do_auth() is being rewritten anyway, should the parsed
-value be limited to 0 or 1 here?
-
-proc_dointvec() accepts any int. The auth_enable entry in sctp_net_table
-has no extra1/extra2, so values such as 2, -1 or INT_MAX are stored
-unchanged in net->sctp.auth_enable. Documentation/networking/ip-sysctl.rst
-describes auth_enable as a BOOLEAN that only takes 0 or 1.
-
-The endpoint field is a 1-bit bitfield:
-
-include/net/sctp/structs.h:struct sctp_endpoint {
-    ...
-	__u8  ecn_enable:1,
-	      auth_enable:1,
-    ...
-}
-
-So after "echo 2 > /proc/sys/net/sctp/auth_enable", the sysctl reads back
-as 2, but the control socket gets ep->auth_enable = 0.
-
-sctp_endpoint_init() copies the value into every new endpoint the same
-way, so sctp_auth_init() is skipped:
-
-net/sctp/endpointola.c:sctp_endpoint_init() {
-    ...
-	ep->auth_enable = net->sctp.auth_enable;
-	if (ep->auth_enable) {
-		if (sctp_auth_init(ep, gfp))
-    ...
-}
-
-sctp_auth_chunk_verify() still checks the untruncated value:
-
-	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
-
-As a result, the netns-level and endpoint-level views of AUTH disagree.
-For comparison, sctp_setsockopt_auth_supported() normalises its input
-with !!params->assoc_value.
-
-The unbounded parse predates this patch. However, the commit message
-says the sysctls:
-
-    reject out-of-range and negative inputs
-
-Is that accurate for auth_enable? A write of -1 appears to succeed and
-read back as -1.
-
-Would parsing with proc_dointvec_minmax() and SYSCTL_ZERO/SYSCTL_ONE
-bounds on the temporary tbl, or storing !!new_value, fix this?
-
->  	mutex_unlock(&sctp_sysctl_mutex);
->  
->  	return ret;
->  }
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211171106.2775243-1-irogers%40google.com
+ZhuYanjun
+> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+> index cb4d4bb87afc..cfee984cbc64 100644
+> --- a/drivers/net/Kconfig
+> +++ b/drivers/net/Kconfig
+> @@ -40,7 +40,7 @@ if NET_CORE
+>   
+>   config BONDING
+>   	tristate "Bonding driver support"
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on TLS || TLS_DEVICE=n
+>   	help
+>   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+> @@ -73,7 +73,7 @@ config DUMMY
+>   
