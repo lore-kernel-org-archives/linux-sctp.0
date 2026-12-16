@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360573;
-	b=WMdfY/XHbfsqISpMVTUpZ4T27CyMfQLxJ8eFmSONkOi5UJHaKL+sBVHgr4HDpm3wUyIg
-	 6LkQlZRrcjGI6rkYuQ3pTnrTh9uqiVTf0zi+tIPKzmZMlLtnu1rQHBXAroTCkWqmopIwY
-	 z+ZCxuCyGod7jVnCln/rgGrm8UCidjO/DpnsiqvXmyHD0e1j1vGKyIxI+kUEeOtdrWoNJ
-	 8pueUE12cOvMmDL0T9VIljLVP2+fEpDqgUENSnBRmCvYBnV54/KUVLg+6RnI4tCEaZ96N
-	 arm35ItwmrYAHxFxNJXUUCb8aH4gKAbs2vbtXDsfzEK7/afJIzrhX/aiQol5bbpOXzg==
+	t=1797380443;
+	b=zAy1dGsEo3yh2Nn/jhWdW5ifxi1sjj3QJBVAlnEFtKlb0YIk8AtkL3p+fCfX/ctolUbk
+	 YaGQHaABg+Y9RkecXbNEgedj26Ljwg159XXyKvJA/MMx5GEZW2vBCxcX/moQ2tzqs7Now
+	 tZfg5rlvchTWNivpX95n1T5vfrvxZKGoDEz0P5e5C7dXjLIGniYx1jLQQ4gfcEBM9yEDu
+	 SJzUFAr77gZ0ijsOdXtxbhj3muUhaWZvTmZellMMpv0Y1Otf+wKvCMmoGjP8Q4lzgAeEJ
+	 30TldZX8gT2nC0GgHFr7epapUs8A3S1yYTHaWRlyBc0uZd2B/sYItPg538tGh/iJzzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360573;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
-	b=SRqyjHLexs3UzcE7uzgjun7jJCsP3l7DxhTLoC4uFT105j3F3Y1MY1cG16zepzxUPomU
-	 lLMhIj/6K6LmQTMVOlwDESo0E4zK7foOcGTyA+OHvvO7febYWs6ev2U1mOgnJCXAm8s2Z
-	 ARy5azDy/ktTgKueEz4Y+5LIL8UarMkYtFBhf6Jtk+M3rcO6DPQotW06jJWBU05oT43Ft
-	 gog0meabXbBz0hxZccSomRsW5Vu60W9/bOPxWzWUqa8Sb/EsGXPgX6gcqBQMFNkIXy5YE
-	 RGSjbmySTizONFs+q/MRRrTXQNXkrSS51tLpkLsBDRl8G0/wwY3ZDFKTmN08TynIAzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380443;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=D50+Rmuz2AyVd9DO0PaUxoFqV/2AGQn2fwQDLTiFO0s=;
+	b=C07WibOiTY8SDbIAyzV1VKWP52GGw0gUu1wV3ZAAVkdknthfF1etdCCJZNcujlQ0ObRO
+	 iwDCz2QXYnxhoFRtwwVl7UBJt30gFs2c7YNvUJkZmu4fLvr1iqH7IHErWNzCMqL/KGfb2
+	 rv9NeT6MIEcMq//C9IxOynl9QAhwCAl1Avvet8N5WLB9Ftonk8cLeEwxWh7HoOKmOQKN4
+	 w41sUmYLK2pKQrMyog0pODOFPXWkl6riboOMRTYTHqAQXDeDVxg5uQhIKtJcZWWnLC0wz
+	 UI9cDxhqLLMWBQEQJ5+b3SEexrW0i9F0d05JR34+HkUp8fGd+g+d15bGldHUUMyIqag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn;
-	arc=none smtp.remote-ip=91.218.175.140
-Received: from mta0.migadu.com (out-140.mta0.migadu.com [91.218.175.140])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NllqqYE4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EBB606A68A
-	for <linux-sctp@vger.kernel.org>; Tue, 15 Dec 2026 18:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61EBB606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D16D606A31D;
+	Wed, 16 Dec 2026 00:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn
-X-Envelope-To: linux-sctp@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797360570; v=1; x=1797965370;
- b=kTMpvXTnOKEnM4wPhPG/2ruqfK4iMxwYIYMtdLhGBxRZfd+YHIRO2asUop3C/e99YDQC6Tiq
- EDpYQGPdbqb1kHUWHL9LFV5q+YgkF/DaZ+ujZeKUTJbaU+CuPMOqAB1oKXiLIQ6vrCfLIufPo2s
- 9e6PYQHKk7mKkMUlZhNZHku8=
-X-Envelope-To: linux-sctp@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
-	Tue, 15 Dec 2026 18:49:26 +0000
-X-Mizu-Trace-ID: 62ff0bc1d206a7b8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
-Date: Tue, 15 Dec 2026 10:49:08 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NllqqYE4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216B21F00936;
+	Wed, 16 Dec 2026 00:20:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797380442;
+	bh=D50+Rmuz2AyVd9DO0PaUxoFqV/2AGQn2fwQDLTiFO0s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NllqqYE47Iynhu7ExmeWC0uYaR+yfMdlMZMqsF9+3Y1bcYWdNXOjwEj979LScLUVw
+	 QLdXzPcyTxFfxQ4NKOYD6VRSx70I7XegrG2m4N3cbEveWgd5XUymW77kgscxbFilBf
+	 /v4deqNiRXvm+zJ3WsSqsQh2/BIljIFk+aVkoZbg+iNvB4Y389cr8HxBTb4bo4oeI5
+	 R0+g9edaxV5uTViyOF3zK73qqnebnm2j+v5cwyZfVGenu9CiHPSyJyq1UxR+33psrk
+	 +KWgxlj9t8cB+UPmYiRqJKbdehPywJ7GUe7gYW/XdF0zpTuvUBU8TqT7PhqoOtTISJ
+	 SKid5TG9acXzg==
+Subject: Re: [PATCH net] sctp: auth: discard packet after delayed AUTH failure
+From: netdev-bot+sashiko@kernel.org
+To: Jeremy.Jean@oss.cyber.gouv.fr
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 00:20:41 +0000
+Message-ID: <179738044167.3136.17815725644617485927@kernel.org>
+In-Reply-To: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
+References: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -58,196 +63,192 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
- Allison Henderson <achender@kernel.org>, Andy Moreton
- <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
- Petr Machata <petrm@nvidia.com>,
- Steen Hegelund <Steen.Hegelund@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
- <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Sven Eckelmann <sven@narfation.org>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
- linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
- linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
- linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
- bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
- linux-security-module@vger.kernel.org
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-> 
-> Acked-by: Chuck Lever <cel@kernel.org>
-> Acked-by: Allison Henderson <achender@kernel.org> # rds
-> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
-> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
-> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
-> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
-> ---
->   drivers/infiniband/Kconfig                    |  2 +-
->   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
->   drivers/net/Kconfig                           | 23 ++++++++++---------
->   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
->   drivers/net/ethernet/intel/Kconfig            |  2 ++
->   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
->   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
->   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
->   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
->   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
->   drivers/net/ethernet/rocker/Kconfig           |  1 +
->   drivers/net/ethernet/sfc/Kconfig              |  1 +
->   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
->   drivers/net/ethernet/sun/Kconfig              |  2 +-
->   drivers/net/ethernet/via/Kconfig              |  1 +
->   drivers/net/ppp/Kconfig                       |  1 +
->   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
->   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
->   drivers/nvme/host/Kconfig                     |  2 +-
->   drivers/nvme/target/Kconfig                   |  2 +-
->   drivers/s390/net/Kconfig                      |  1 +
->   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
->   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
->   drivers/target/iscsi/Kconfig                  |  2 +-
->   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
->   fs/Kconfig                                    |  1 +
->   fs/afs/Kconfig                                |  2 +-
->   fs/nfs/Kconfig                                |  2 +-
->   fs/nfsd/Kconfig                               |  2 +-
->   net/Kconfig                                   | 12 ++++++----
->   net/batman-adv/Kconfig                        |  6 ++---
->   net/bridge/Kconfig                            |  2 +-
->   net/bridge/netfilter/Kconfig                  |  3 ++-
->   net/ipv4/Kconfig                              | 21 ++++++++++++++---
->   net/ipv4/Makefile                             | 21 ++++++++---------
->   net/ipv4/netfilter/Kconfig                    |  2 +-
->   net/ipv6/Kconfig                              | 17 ++++++++++----
->   net/ipv6/netfilter/Kconfig                    |  2 +-
->   net/l2tp/Kconfig                              |  2 +-
->   net/mptcp/Kconfig                             |  2 +-
->   net/netfilter/Kconfig                         |  2 +-
->   net/netfilter/ipset/Kconfig                   |  2 +-
->   net/netfilter/ipvs/Kconfig                    |  2 +-
->   net/rds/Kconfig                               |  1 +
->   net/rxrpc/Kconfig                             |  2 +-
->   net/sched/Kconfig                             |  2 +-
->   net/sctp/Kconfig                              |  2 +-
->   net/smc/Kconfig                               |  2 +-
->   net/sunrpc/Kconfig                            |  2 +-
->   net/tipc/Kconfig                              |  1 +
->   net/xfrm/Kconfig                              | 10 ++++++--
->   security/smack/Kconfig                        |  1 +
->   52 files changed, 120 insertions(+), 66 deletions(-)
-> 
-> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
-> index 086195758a8a..e9302002b6ea 100644
-> --- a/drivers/infiniband/Kconfig
-> +++ b/drivers/infiniband/Kconfig
-> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
->   	tristate "InfiniBand support"
->   	depends on HAS_IOMEM && HAS_DMA
->   	depends on NET
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on !ALPHA
->   	select DMA_SHARED_BUFFER
->   	select IRQ_POLL
-> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
-> index 1ed5b63f8afc..e4272f863944 100644
-> --- a/drivers/infiniband/sw/rxe/Kconfig
-> +++ b/drivers/infiniband/sw/rxe/Kconfig
-> @@ -1,7 +1,7 @@
->   # SPDX-License-Identifier: GPL-2.0-only
->   config RDMA_RXE
->   	tristate "Software RDMA over Ethernet (RoCE) driver"
-> -	depends on INET && PCI && INFINIBAND && 64BIT
-> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
->   	depends on INFINIBAND_VIRT_DMA
->   	select NET_UDP_TUNNEL
->   	select CRC32
-For RDMA_RXE
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
-ZhuYanjun
-> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-> index cb4d4bb87afc..cfee984cbc64 100644
-> --- a/drivers/net/Kconfig
-> +++ b/drivers/net/Kconfig
-> @@ -40,7 +40,7 @@ if NET_CORE
->   
->   config BONDING
->   	tristate "Bonding driver support"
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on TLS || TLS_DEVICE=n
->   	help
->   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
-> @@ -73,7 +73,7 @@ config DUMMY
->   
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The fix leaves collision case 'C' unprotected.
+- [Medium] sctp: sctp_auth_chunk_verify() checks ep->auth_enable instead
+  of auth_capable
+- [Low] The first hunk switches the AUTH-capability test in
+  sctp_auth_chunk_verify() from net->sctp.auth_enable to…
+- [Low] After this patch, sctp_auth_chunk_verify()
+  (net/sctp/sm_statefuns.c:640) no longer reads its `struct net *net`…
+
+--
+
+sctp: auth: discard packet after delayed AUTH failure
+
+With this patch, the duplicate COOKIE ECHO handlers for actions A, B and
+D call sctp_sf_pdiscard() when the delayed AUTH check fails, so the rest
+of the packet is dropped. sctp_auth_chunk_verify() now checks
+asoc->ep->auth_enable instead of net->sctp.auth_enable.
+
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index 6a4205de0aa69..1d992be397550 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -653,7 +653,7 @@ static bool sctp_auth_chunk_verify(struct net *net, struct sctp_chunk *chunk,
+>  	 */
+>  
+>  	/* Make sure that we and the peer are AUTH capable */
+> -	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
+> +	if (!asoc->ep->auth_enable || !asoc->peer.auth_capable)
+>  		return false;
+
+[Severity: Medium]
+Can asoc->ep->auth_enable disagree with what was negotiated for an
+association that already exists?
+
+asoc->peer.auth_capable is only set in sctp_process_ext_param() when
+asoc->ep->auth_enable was set while the INIT or INIT ACK was processed.
+sctp_process_init() clears it again if the peer did not send RANDOM and
+HMAC-ALGO. So the endpoint test does not seem to add anything over the
+auth_capable test. There are, however, at least two ways for the
+endpoint bit to change after the association is up.
+
+On accept() and peeloff, sctp_clone_sock() gets a fresh endpoint from
+sctp_endpoint_new(), and sctp_endpoint_init() takes auth_enable from
+net->sctp.auth_enable. As far as I can see, neither sctp_clone_sock()
+nor sctp_sock_migrate() copies oldsp->ep->auth_enable. Then
+sctp_assoc_migrate() points asoc->ep at the new endpoint. A socket that
+enabled AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0 ends up
+with peer.auth_capable set but asoc->ep->auth_enable clear.
+
+On a one-to-many socket, setsockopt(SCTP_AUTH_SUPPORTED) with
+SCTP_FUTURE_ASSOC and a value of 0 clears ep->auth_enable in
+sctp_setsockopt_auth_supported(). Associations that already negotiated
+AUTH keep using it.
+
+In both cases, a correctly authenticated duplicate COOKIE ECHO handled
+by sctp_sf_do_dupcook_d() fails sctp_auth_chunk_verify(), because that
+path checks the existing asoc. With the new sctp_sf_pdiscard() call,
+any DATA or control chunks bundled after it are dropped as well. The
+second case worked before this patch, because net->sctp.auth_enable
+stayed at 1.
+
+sctp_sf_eat_auth() only checks asoc->peer.auth_capable for ordinary
+AUTH chunks. Would it be enough to do the same here and drop the
+auth_enable test, rather than switching it to the endpoint bit?
+
+[Severity: Low]
+The commit message says "Use the endpoint AUTH setting for the delayed
+check". However, sctp_auth_chunk_verify() is also called from the
+first-time COOKIE ECHO path:
+
+net/sctp/sm_statefuns.c:sctp_sf_do_5_1D_ce() {
+    ...
+	if (!sctp_auth_chunk_verify(net, chunk, new_asoc)) {
+		sctp_association_free(new_asoc);
+		return sctp_sf_pdiscard(net, ep, asoc, type, arg, commands);
+	}
+    ...
+}
+
+Before this patch, this check always failed for a socket that turned on
+AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0, or whose sysctl
+was cleared later. The packet was then dropped. Now the HMAC is actually
+verified, both in the initial handshake and for duplicate cookies.
+
+The change itself looks correct. Could the commit message explain why it
+is needed? Is the reason that, without it, the new whole-packet discard
+would drop legitimate restart or collision packets in that setup?
+
+Since this is going to stable, could the message also say that
+sctp_sf_do_5_1D_ce() behaves differently now?
+
+[Severity: Low]
+This isn't a bug, but after this change sctp_auth_chunk_verify() no
+longer uses its net argument. Its four callers still pass it:
+sctp_sf_do_5_1D_ce(), sctp_sf_do_dupcook_a(), sctp_sf_do_dupcook_b() and
+sctp_sf_do_dupcook_d().
+
+Could the parameter be dropped, maybe in a follow-up cleanup so that the
+stable fix stays small?
+
+[ ... ]
+
+> @@ -2130,7 +2134,9 @@ static enum sctp_disposition sctp_sf_do_dupcook_d(
+>  	 */
+>  
+>  	if (!sctp_auth_chunk_verify(net, chunk, asoc))
+> -		return SCTP_DISPOSITION_DISCARD;
+> +		return sctp_sf_pdiscard(net, ep, asoc,
+> +					SCTP_ST_CHUNK(SCTP_CID_COOKIE_ECHO),
+> +					chunk, commands);
+
+[Severity: Medium]
+With A, B and D fixed, does collision case C still leave the packet
+marked as authenticated?
+
+When AUTH is followed by COOKIE ECHO, sctp_assoc_bh_rcv() sets
+chunk->auth before the HMAC is checked:
+
+net/sctp/associola.c:sctp_assoc_bh_rcv() {
+    ...
+			if (next_hdr->type == SCTP_CID_COOKIE_ECHO) {
+				chunk->auth_chunk = skb_clone(chunk->skb,
+							      GFP_ATOMIC);
+				...
+				chunk->auth = 1;
+				continue;
+			}
+    ...
+}
+
+sctp_inq_pop() clears chunk->auth only when a new packet starts. The flag
+therefore stays set for the rest of the packet unless pdiscard is set.
+
+sctp_sf_do_dupcook_c() never calls sctp_auth_chunk_verify() and never
+queues SCTP_CMD_DISCARD_PACKET:
+
+net/sctp/sm_statefuns.c:sctp_sf_do_dupcook_c() {
+	/* The cookie should be silently discarded.
+	 * The endpoint SHOULD NOT change states and should leave
+	 * any timers running.
+	 */
+	return SCTP_DISPOSITION_DISCARD;
+}
+
+Deleting the temporary new_asoc at the end of sctp_sf_do_5_2_4_dupcook()
+doesn't set pdiscard either. At that point the interpreter's asoc is
+new_asoc, not chunk->asoc:
+
+net/sctp/sm_sideeffect.c:sctp_cmd_interpreter() {
+    ...
+		case SCTP_CMD_DELETE_TCB:
+			...
+			if (event_type == SCTP_EVENT_T_CHUNK &&
+			    chunk->asoc == asoc)
+				chunk->pdiscard = 1;
+    ...
+}
+
+So chunks bundled after a case C COOKIE ECHO would get past this check
+in sctp_assoc_bh_rcv() without a verified HMAC:
+
+		if (sctp_auth_recv_cid(subtype.chunk, asoc) && !chunk->auth)
+			continue;
+
+sctp_unpack_cookie() requires the packet vtag to match the cookie's
+my_vtag, and case C requires that value to differ from asoc->c.my_vtag.
+Because of this, the per-chunk sctp_vtag_verify() checks in the handlers
+for protected chunks seem to drop these chunks today.
+
+That vtag check would be the only protection left, though, and the
+commit message says this kind of hole is closed.
+
+Could the delayed check be done once in sctp_sf_do_5_2_4_dupcook()
+before the switch on action? Alternatively, sctp_sf_do_dupcook_c() could
+call sctp_sf_pdiscard() when chunk->auth_chunk is set.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213141916.3880967-2-Jeremy.Jean%40oss.cyber.gouv.fr
