@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797385329;
-	b=mxl69rGc91qZJ/MozbJ2k0Lu0IrXcsKw66FIVRcCS7YuQDym0gQmXGtqcFtHai1SjRex
-	 DdsCDk1BvFyDDTvXdH0Gs9rOJ1WHkNh+hgKq2ETLvfC2+auJry1CWzx9jj5PIlo4Sva3E
-	 rL8YMMbWnvcagskBrGcKF9k/BSX6lRVkUd2nTZKhimB63Uk4+guZMmhwcEzpXcsYABzqe
-	 xF6rhXCB/U/0qYNf6Huq2+4BXyb3qBFW41+Re7zXxlLZin33SkNTycC2WFTJxj6h5tbgG
-	 N7XOzNUl873XR5hG1tQ+TibwMRNxPS+DD7I4By9mnCEul7mMXCxdPnZ5UKm5ivdew2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385329;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YLcHq9sYkHZ2Q1IRv45rRtKRazgrMI48y9HPLMcpnbA=;
-	b=InZB5qL9v1M2O+enzabAEEwute8+Z2MxyPuCYehbeM0dg0XPQxOeK7aUsAaNJoil/XWa
-	 a8/sXtADFOI8nq5yxI/m62k9D1sQ3xqz/BFbsOPg2FGX+AKn1bHyhAiIIQIzrFQK8ZOrd
-	 81nQGh4Kvzy7KyUg+VTJsiVebGUXSbWdVbuXDksGHRH5uEH881uS866f4exVxaTaMLoA3
-	 dzASuM8hjjCTe66Ok4u5EBVJYE7KZplg7osw20VbBL215whrWGZNRtOHHHtim1E7eifCK
-	 WGzj1l/ozecVE5ee+PiTIuqa4IUQsY4NOs3BgyLhyO1sm9n1NpCxNyP3KJEyKXl0BSg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SnaWBPE4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797440916;
+	b=hWDT7qTIB4mUAX/bM9RF0S8JB9L75k2ipy8naAo4UdizQYCs9LD3oxTWPqSzWxcfC875
+	 k9Cv0b/vz+RQQNW/OOvveMRijroU70KuKTSred1RsgJi2Uso94+j7GqpKI7CnCtwjPZlR
+	 iidzBZjC4XwN3E2N4ZViOQifXrLWv088Frfz+IW0H9OrhydQ5ISqL6GhY3zLusQ9nvaZu
+	 6sHmAw2oKrqQd9Jf1jSr27hpPClU9336SpTatfxAZWEcGsycKgIdZRgzslOjK3VKWATdv
+	 8W533g/EoWkKksD1s5Jmh1ENxRG5K6ysRODRyigZfnzN0d5glezQJzBcLt4I03hoPiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440916;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=3DEeqB9WfWKvuRfLZjkMvO+N2uKWVRD02cP3jXCM1As=;
+	b=iqmkUVApSv1fWSWUMtwHr/sIBQ/eXFZQUCKSAJJePkgjqZCw+3Oabz2Kw0OAxSreaJdT
+	 hJaNCaNT5pQscqXlKnPJmLhFhWt0Tao/8cS/79ghRVFsI/MMuXLgjAhaIAScnMWNrdsP3
+	 eVtPQqE/dHEmu61afHQCB9wEgspR7/o2Do6dNyy5BivjLE94jbxMKS8d1LZkYU7TpBFeQ
+	 VlRgy+EFV9HmxfH75GMFAl63UpfaBig2ZRONP3GSLfdXNqlmX4EMkCRbx9gGgAlLJLj4J
+	 h08YLf13KO93RsLs0MvuVX0xK7EGO7yeVh5Wwiu/KK5Nn5/Q96b5PbOgayPzxnL6Lng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bf/Lvdr4";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C97606A69A
-	for <linux-sctp@vger.kernel.org>; Wed, 16 Dec 2026 01:42:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C97606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95461606A32D;
+	Wed, 16 Dec 2026 17:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SnaWBPE4
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1564620c88.0
-        for <linux-sctp@vger.kernel.org>; Tue, 15 Dec 2026 17:42:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797385328; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xp0OpA49zgKUNgFXP0ZdemQKBMfzI2Aa49nw8qviVILxGoi6JzNcnM1sifz9Yo8Wbt
-         kQtWYen/Tsl3ViBASjc4NJR8blwvwHa2Dqksm+Dw1B+va+fDeL6PBC3ulQqlmf+NinU+
-         AAzxe0prcANq9uLnC3+ugs6LWggWRGRXRup9U23fJdqiyrfOhukxl4/8Sd855HGuvyoc
-         bCAuoH+Xrxn27VGveprdB5MySKULv50f+KcmmBJxnXomq7rFqTaiNLftW1ML8QGpgoyj
-         Bn2XEsNdzxu/a7WsR3T9bj2+OuJjL9U+s9B74LjJSJuxindcmErpP6d0qoS7JD8Im5eK
-         bsEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YLcHq9sYkHZ2Q1IRv45rRtKRazgrMI48y9HPLMcpnbA=;
-        fh=MHiL4DdaPMdWDaV2wfpcSJ2icktssQNhCCHOGslQPjE=;
-        b=gCzUpjGMzuzYFeFrMzTp1EqmrRT2c5f/tDoKnYweRu84QDFqtprYcZqSGdY+LAdNuJ
-         yK01Es9exWRdEtaAwrpr/tDBvDAAMq8Aj5Zmd0dzYFtglIjqeRqROTPVdIOgA9GGgmr0
-         feq28oQSHbKqnN277wULhf8Hgk8Yup4DHDv3KHmITdQQcrnIHmJpcZeLm9lpwcBsOBta
-         B+sBjYSe/CAvGfdEGq8tW0OKE++biTXX44irQw3bNzJg+xTQ9uCfRHaYFLQYEOKmYjKL
-         sHPFuiJwMrI8gQw6fo+Vl6AxhIsjotJsifoXxG2SxTHvqHim7L67lt3fDsJzA8qFp2jJ
-         lX/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797385328; x=1797990128; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YLcHq9sYkHZ2Q1IRv45rRtKRazgrMI48y9HPLMcpnbA=;
-        b=SnaWBPE4etOZVU94R3BE5owS6529nQC3GOMesZ3zuLXvZQiYfBtksRfmR5xFup0Le4
-         iMRkjz5riQc6af2k2EYqOMSPCiwGGHJFNvJHNvSJYyzoBx3eIQJ5UFJ6d+3JneYuWM53
-         5ritT667wbJ43yVW0aKLklZW0WKPZUVeF9dqg1+loS5dZ9Q0kTT3JKLNZvb1ubGS6tRG
-         b4rKk6GkEfSDoUnE/2bQzmGcGjO50R/jM9prbsENeIy+LQ9RfniL6cCOxraiddlizUKZ
-         0tzTDKaSYbOS78DR8hLhz+1N7S0Q+QFcf5TTm2JT2v063YT8FFWLsT8Fhz4ydH+tDPCP
-         +rUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797385328; x=1797990128;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YLcHq9sYkHZ2Q1IRv45rRtKRazgrMI48y9HPLMcpnbA=;
-        b=XdD4YnqqbaOGjoKaQrVWp2nxLFMUKc/EM+KbW3U4P7rGqfMqXxMGth2LTy+xhzQ9cI
-         5Q4tnzYbh3jwu+lvT42YUDg42IuTbZmRju5f1WNdxpVubwVvjSCA5WJLfK0nh2P24a+g
-         QSSK+VS3SJDGm5Bc9Lt7GsEeH6/eu/DrkGx6xX76r0G5W6uMshntnvMKTgxRas0DxIo+
-         c5G5YlXyQwE7sxxzG7Y+rLclKiiP8ZdiAGffkWt+MqPbjMfUNiqmhbKhtlA9pT00lEdi
-         H6GOmW2ihZUkUrVhYi7pxwHcijUBXEmfx79wTiTJNaJ0bTvuyFxgOSjR6XxOSsBnU8II
-         VN4A==
-X-Forwarded-Encrypted: i=1; AL+hErHgd3D4qmvUTC52QmG/h54LvBguZLDEi3/+xV+T6g+ViT+YeNKiYJ5ns8xHAN/aDL+O5XwMlbT6yj1P@vger.kernel.org
-X-Gm-Message-State: AB4q+uGleA7jAsxZvm+qcfzprpZoGOO7gdmz1kq6S9CdxA6RvbI54lRp
-	6wKwOPOMdrQJUDQh4KnVxtLsKNsmrrrKqnjfq/jm3URYr7tsca78RQmRLZ9Mv8hWBT8zSZg0klE
-	iMTRqjv+X1e5QTFXgko/3KYL8IGadgkfPDgJ3TwHF
-X-Gm-Gg: AZFdTZeF7/eOQaRUSNyg4ymb8qi47I8xQ45SUq6f7bzKs1u24C7Qv2D5uvqdvyNycxF
-	EyuFaCvtw8N6FwYCLR1oLTHtxtMUkEjyzycqOJslt6SBqAA/nmVaAMYB52/HMCb/dlpyRlHsQNL
-	nb6sNjStPWKegvZ3D9sXifr+7vcwo2NIlOq7i2ZGnq/bpNkk4NWH0eh9xsAplE12G+SbL5jAdW0
-	B/NZu6vhErIcSJeI+q/D7HP0l/GYaFfuTS4Iktg2XguBozMb3hIUa+UthSEt0O5DYnqU5Jrs3sJ
-	Ed3kKCOXpECwmljTrhX/HEq6rw8fB2Yci65LQ1MaOGil9znBrzirksbJ5czrRdoo1x2tlonYaWn
-	qvcFwwnTEoDBKqpVErSoFwbYEPeGX4lrtkQ3W7DhBnbOPbyUTslao1RRgQIxbb9eRE2VxCnEG45
-	KTPbhXsd8Q35bCe3ZgPdl5dyZpGt98yAIUeHTv52jSxl7TYimNkN52Ju5zuek52Vxxl6/XQGCA4
-	WIjsiwoVtlkOvOeCcD8KDrfxYc7a8o=
-X-Received: by 2002:a05:701a:cb8d:10b0:1b6:1ee8:4460 with SMTP id
- a92af1059eb24-1b8eaf7073dmr617477c88.9.1797385327151; Tue, 15 Dec 2026
- 17:42:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf/Lvdr4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D091F01562;
+	Wed, 16 Dec 2026 17:08:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440916;
+	bh=3DEeqB9WfWKvuRfLZjkMvO+N2uKWVRD02cP3jXCM1As=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Bf/Lvdr4nuVvsZyTkxkHczmA6dqZdtq3oTobnP9CS0IrTqryfAXXQKhpwn6snffkz
+	 67+H/NuygJjMmv/3fm4YhIjPEkNJIERY2tnaGmZlPBflCY/Su9FJruscqsnpaaecXj
+	 BkQVEJz3Y/nrdGPbBDBNJWAvvswthlQ6hgV+5h4eVK2/JsMsO8RrwEtDuxBDzPO1hy
+	 ksy/LlqKbGqQ87g3EtiEHvdIFsMIWmkFVdLfve92tqmaH+TVcQVQApn//18gj12DpF
+	 Rcebq3ehfFIn/x5IIPicV0oOgBH+rpV31d24zrGxPyGSsBV8xVekz4KhMsAaLEqmOh
+	 eXK0hgwzUV+NA==
+Subject: Re: [PATCH net v2] sctp: preserve active associations on send errors
+From: netdev-bot+sashiko@kernel.org
+To: ryosuke@ikotaslabs.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Date: Wed, 16 Dec 2026 17:08:35 +0000
+Message-ID: <179744091517.3136.928088335280394872@kernel.org>
+In-Reply-To: <20261215163547.1009512-1-ryosuke@ikotaslabs.com>
+References: <20261215163547.1009512-1-ryosuke@ikotaslabs.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -106,96 +63,225 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207171102.3101477-1-bestswngs@gmail.com> <179683635216.3148.3502435503695202801@kernel.org>
- <willemb.2173878dbfddf@google.com> <CANgPUi19__NT_bkjWhDvHEcoxyNSf3529uoMjAGEdp9iW7bOCQ@mail.gmail.com>
-In-Reply-To: <CANgPUi19__NT_bkjWhDvHEcoxyNSf3529uoMjAGEdp9iW7bOCQ@mail.gmail.com>
-From: Kuniyuki Iwashima <kuniyu@google.com>
-Date: Tue, 15 Dec 2026 17:41:55 -0800
-X-Gm-Features: Aa3M54qQ-srwkFBuypkbOQ0ktK3lHbXT7DawZpwg2XpklE34VbQ4U2cRbO4n2F0
-Message-ID: <CAAVpQUC_7Rcv+B5Z46aa-T+DB0ZhXcXM=fyv3U-aRTJmX8ws2Q@mail.gmail.com>
-Subject: Re: [PATCH net v3] net: move security_sk_clone() out of sock_copy()
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	ncardwell@google.com, matttbe@kernel.org, martineau@kernel.org, 
-	geliang@kernel.org, marcelo.leitner@gmail.com, lucien.xin@gmail.com, 
-	netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-sctp@vger.kernel.org, 
-	bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, xmei5@asu.edu
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 8:35=E2=80=AFPM Weiming Shi <bestswngs@gmail.com> w=
-rote:
->
-> On Tue, Dec 15, 2026 at 10:02=E2=80=AFAM Willem de Bruijn <willemb@google=
-.com> wrote:
-> >
-> > netdev-bot+sashiko@ wrote:
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue(s) to consider.
-> > >
-> > > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
-> > >
-> > > If you believe none of the issues are legitimate, please reply to eac=
-h
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let patc=
-hwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your =
-reply
-> > > (one such reply per series is enough).
-> > >
-> > > - [High] The patch moves only the lsm/sk_clone_security call site.
-> > >
-> > > --
-> > >
-> > > net: move security_sk_clone() out of sock_copy()
-> > >
-> > > This patch takes the security_sk_clone() call out of sock_copy(). The
-> > > call now happens once the new socket is initialized, in
-> > > inet_csk_clone_lock(), mptcp_sk_clone_init() and sctp_clone_sock(). T=
-he
-> > > goal is to stop a BPF LSM program from creating sk storage on a
-> > > half-initialized clone, because sk_clone() later orphans that storage=
-.
-> > >
-> > > > diff --git a/net/core/sock.c b/net/core/sock.c
-> > > > index 5ed63d2d8976f..71096e2700317 100644
-> > > > --- a/net/core/sock.c
-> > > > +++ b/net/core/sock.c
-> > > > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const=
- struct sock *osk)
-> > > >
-> > > >  #ifdef CONFIG_SECURITY_NETWORK
-> > > >     nsk->sk_security =3D sptr;
-> > > > -   security_sk_clone(osk, nsk);
-> > > >  #endif
-> > > >  }
-> > >
-> > > [Severity: High]
-> > > This moves the sk_clone_security hook. Can the same use-after-free st=
-ill
-> > > be reached through lsm/sk_alloc_security on the clone path?
-> >
-> > Please respond to or address the sashiko finding.
->
-> Sorry for the late reply.
->
-> In v2, Kuniyuki suggested dropping the sk_prot_alloc() changes and
-> blocking bpf_sk_storage_get() from those hooks in the verifier instead:
-> https://lore.kernel.org/netdev/CAAVpQUDdvhwZDaji2e8HgeBzC9Gwp0Gjs0g0nPjhp=
-UkFV0=3D1QQ@mail.gmail.com/
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Sorry, but I meant to forbid both _clone() and _alloc() hook"s" ;)
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
-Since sk_storage_get() has never worked on the hooks, no reason
-to support it unless there arises a real use case.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
->
-> sk_alloc_security and sk_free_security are already in
-> untrusted_lsm_hooks in kernel/bpf/bpf_lsm.c, so we can reject
-> bpf_sk_storage_get/delete for untrusted LSM hooks in
-> bpf_lsm_func_proto().  I can send a separate patch to bpf if needed.
->
-> Thanks,
-> Weiming Shi
+- [High] Regression: sctp_sendmsg() now leaks a newly created association
+  when sctp_primitive_ASSOCIATE() fails with -ENOMEM.
+- [Medium] The fix is incomplete, and the commit that lands does not say
+  so.
+- [Medium] sctp: sctp_sendmsg() frees registered asoc and underflows
+  sk_ack_backlog
+- [Low] The comment above sctp_association_hold() in sctp_sendmsg() says:
+  'Hold it, and free it on error only if sk still owns it.' After this…
+
+--
+
+sctp: preserve active associations on send errors
+
+This patch changes the error path in sctp_sendmsg() for a newly created
+implicit association. It no longer frees the association unless it is
+still owned by the socket, is not dead, and is still in CLOSED. The
+previous -ESRCH exception is removed.
+
+> diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+> index e97eb78e202f0..57e66edadd69a 100644
+> --- a/net/sctp/socket.c
+> +++ b/net/sctp/socket.c
+> @@ -2093,7 +2093,8 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
+>  	/* Send msg to the asoc */
+>  	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
+>  	if (new) {
+> -		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
+> +		if (err < 0 && asoc->base.sk == sk && !asoc->base.dead &&
+> +		    sctp_state(asoc, CLOSED))
+>  			sctp_association_free(asoc);
+>  		sctp_association_put(asoc);
+
+[Severity: Medium]
+Can this free an association that is already linked on ep->asocs, and
+underflow sk->sk_ack_backlog?
+
+Take a TCP-style socket with ep->intl_enable set. For an implicit
+association, sctp_primitive_ASSOCIATE() runs SCTP_CMD_NEW_ASOC, which
+calls sctp_endpoint_add_asoc(). The socket is still in SCTP_SS_CLOSED
+at that point. The association is linked on ep->asocs, but
+sk_acceptq_added() is not called. sctp_sendmsg_to_asoc() then sleeps in
+sctp_wait_for_connect() with the socket lock dropped.
+
+sender                             other thread
+sctp_sendmsg_new_asoc()
+sctp_primitive_ASSOCIATE()
+  sctp_endpoint_add_asoc()
+    sk_ack_backlog stays 0
+sctp_wait_for_connect()
+  release_sock(sk)
+                                   listen(fd, n)
+                                     sctp_listen_start()
+                                     sk_state = SCTP_SS_LISTENING
+peer ABORT or T1_INIT expiry
+  sctp_cmd_init_failed()
+    state = CLOSED
+  sctp_cmd_delete_tcb()
+    TCP style and LISTENING,
+    returns without freeing
+sk_err set, returns -ESRCH
+
+sctp_inet_listen() only checks sock->state and that sk is CLOSED or
+LISTENING. It does not refuse listen() while ep->asocs is non-empty.
+
+The old err != -ESRCH check skipped the free here. With this patch,
+base.sk == sk, !base.dead and sctp_state(asoc, CLOSED) all hold, so
+sctp_association_free() is called. It finds the association on
+ep->asocs. Because the socket is now TCP style and LISTENING, it does:
+
+	if (sctp_style(sk, TCP) && sctp_sstate(sk, LISTENING))
+		sk_acceptq_removed(sk);
+
+sk_ack_backlog was never incremented for this association, so it wraps
+from 0 to U32_MAX. After that, sk_acceptq_is_full() is always true, and
+sctp_sf_do_5_1D_ce() aborts every later incoming association on this
+listener.
+
+The commit message treats "remains in CLOSED" as meaning the handshake
+never started. That does not hold here, because the association left
+CLOSED and was moved back by sctp_cmd_init_failed().
+
+This needs intl_enable and a listen() racing the connect, so it is
+narrow. It is still new behaviour that comes from dropping the -ESRCH
+exception. Would it make sense to also require
+list_empty(&asoc->asocs)? Then an association that has already gone
+through SCTP_CMD_NEW_ASOC would be left to the normal accept() and
+close() teardown paths.
+
+[Severity: High]
+Can this leak the new association when sctp_primitive_ASSOCIATE() fails
+with -ENOMEM?
+
+sctp_sf_do_prm_asoc() queues the state change before it builds the INIT:
+
+net/sctp/sm_statefuns.c:sctp_sf_do_prm_asoc() {
+    ...
+	sctp_add_cmd_sf(commands, SCTP_CMD_NEW_STATE,
+			SCTP_STATE(SCTP_STATE_COOKIE_WAIT));
+    ...
+	repl = sctp_make_init(asoc, &asoc->base.bind_addr, GFP_ATOMIC, 0);
+	if (!repl)
+		goto nomem;
+    ...
+}
+
+On the nomem path, SCTP_CMD_NEW_ASOC, SCTP_CMD_TIMER_START(T1_INIT) and
+SCTP_CMD_REPLY are never queued.
+
+sctp_side_effects() runs sctp_cmd_interpreter() before it turns
+SCTP_DISPOSITION_NOMEM into -ENOMEM. So asoc->state becomes COOKIE_WAIT,
+but sctp_endpoint_add_asoc() is never called.
+
+sctp_sendmsg_to_asoc() then returns -ENOMEM:
+
+	if (sctp_state(asoc, CLOSED)) {
+		err = sctp_primitive_ASSOCIATE(net, asoc, NULL);
+		if (err)
+			goto err;
+
+Back in sctp_sendmsg(), err < 0, base.sk == sk and !base.dead all hold.
+However, sctp_state(asoc, CLOSED) is now false. So
+sctp_association_free() is skipped and sctp_association_put() only drops
+the extra hold. The old err != -ESRCH check freed the association on
+this path.
+
+That would leave an association with these properties:
+
+  - It is not on ep->asocs, so sctp_close() never finds or frees it.
+  - Its transport is still hashed in the global transport rhashtable.
+  - It still holds the socket and endpoint references taken when it was
+    created. Those keep the socket, the endpoint, the netns reference and
+    the bound port alive.
+
+Later sends to the same daddr would find it through
+sctp_endpoint_lookup_assoc(). Because the state is COOKIE_WAIT,
+sctp_sendmsg_to_asoc() skips ASSOCIATE and sctp_primitive_SEND() queues
+the data. No INIT is in flight and no T1 timer is running, so the
+association never progresses or times out. The queued data stays charged
+to the socket's send buffer.
+
+sctp_make_init() returns NULL when the GFP_ATOMIC allocation fails. It
+also returns NULL when the INIT would exceed SCTP_MAX_CHUNK_LEN, for
+example with a very large bind address list.
+
+The commit message says:
+
+  "Once ASSOCIATE has started the handshake, even a lone send that
+  fails with -EFAULT can now leave the association alive."
+
+This failure path leaves CLOSED without starting the handshake. Should
+the free condition also handle this case?
+
+[Severity: Medium]
+Does this still free a CLOSED association that another sender on the
+same socket is waiting on?
+
+sender A                           sender B
+sctp_sendmsg_new_asoc()
+sctp_wait_for_sndbuf()
+  release_sock(sk)
+                                   sctp_endpoint_lookup_assoc()
+                                     finds asoc via transport hash
+                                   sctp_wait_for_sndbuf()
+                                     release_sock(sk)
+-EAGAIN / -EINTR
+state is still CLOSED
+sctp_association_free()
+                                   if (asoc->base.dead)
+                                       goto do_dead;
+                                   returns -ESRCH
+
+Waiting in sctp_wait_for_sndbuf() does not change the state, so the new
+check passes for A, and B's message is dropped.
+
+Nothing in sctp_association_free() wakes asoc->wait. The association is
+not on ep->asocs either, so sctp_write_space() cannot reach it. B could
+sleep until its own timeout or a signal before it returns -ESRCH. B holds
+its own reference, so this is not a memory safety issue. The old code
+also freed the association in this case.
+
+The commit message describes this race:
+
+  "If the creating send times out, it still frees that association.
+  Holding a reference does not prevent this."
+
+The patch carries Fixes: and Cc: stable tags. The limitation is only
+stated in the v2 notes below the --- line:
+
+  "Two sends waiting for buffer space while the association is
+  still CLOSED remain outside the scope of this fix."
+
+git am drops those notes. Could this limitation be stated in the commit
+message itself?
+
+[Severity: Low]
+This isn't a bug, but the comment above sctp_association_hold() earlier
+in sctp_sendmsg() still says:
+
+			/* sctp_sendmsg_to_asoc() may release the socket lock,
+			 * and the new asoc can be peeled off meanwhile.  Hold
+			 * it, and free it on error only if sk still owns it.
+			 */
+
+With this change, the free also requires !asoc->base.dead and
+sctp_state(asoc, CLOSED). Should the comment be updated to match?
+
+>  	}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215163547.1009512-1-ryosuke%40ikotaslabs.com
