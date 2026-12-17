@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476646;
-	b=NLafLw6qdy0x9LRxUV+H8bpXMwWkdrCx9xFPkSWI4Klu0idhVBflRNQE0Ey2CODPvcjK
-	 e887YBgzr5ZCyIzm6dBMQp1TKig7jNrG0284pPNfHtclmFW5EtV73DFxdw4PutGxfi64H
-	 ok2o/kRYF6MGhAForfM+BD/hT2qFJ5HjwxocFo77RaA+962IgKFHkCewQB5Ol6w9757aU
-	 CnhjyryLYgddTKvqo9YQWuBksUj90HaOiOaf6P179BBzfwfhzj5V4ig8yHkJ8MMhhPb+F
-	 40YCTceO4W6Rzf4bEALLher7SX2duzi251IFUSAcTkA5uUCjBOuk6gug1DK+zW8RbYg==
+	t=1797477122;
+	b=eVxfmu1ZgfWPKksN8yt4/CQI2qrou3TdSY1hdlj4HJMI5XCAHMy5c5y+x2/i2Rts1Uq8
+	 0POZ2I9FrT0k6gxnW1tA/P3LQzs/d5VqrvPBHZozs7nwSNlkTYGs5UaNPZwvBeJZXruxe
+	 tEjp3prtEoC1q83GzklY4+CJdWsH4x2kvcixi3iGSIxKMZt55z7YkVvT6OoM2rKtYjGni
+	 WLc8RJy4kxW1assYpyKcoN8GbzhixxODSqRYh9FC1nu1TWSwJ4YtKQKkZvtta6wgvqrR8
+	 MCMfQd4+VrAqgAmJT4fIOGOXNjZ+Uxn9a7T2vHLZJFtHOE/AOOzK0e0S1aHZ0QlYvyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476646;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mMAY+61kmJ8+DAFIIdIJX5tGtnEEFakXu8Szm/TYjFw=;
-	b=j7TDZ+/ZxfTP+YZPbKMXMfx6HUM2wfgNjAFHF9WdHFtbfoVhU6Qz29SAGHBQltxHb7/q
-	 /l7uMDYR+DWe5uafzzBJ6hHFvWCHarjwGR5KWI5/to6d02skgYIQ8nf04kz7NfcW3E19D
-	 Uqn2zEe50a4SmBWEwi4YYbayqFn+GRPsX8dfjOX92or7hbQZiRwFDpZbQcU+PATFGSOBH
-	 CH+K97ekAZ+Iyfl1ySXiM6wgc+LBtE50bZgY1+nplRhUETd8Sgh+zXBEk3gfdzIhhlmt7
-	 k06nIc2uySoU9C4WHtgaUEKShZThOrOmFWIUcEQlVn/+IbLufOFU89ij7/a9uXovHww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477122;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dBKwznMbzu3B57lI8ry7aBhF8Q9kJddUyo1HUc3lapk=;
+	b=m7EMrKYyWxy1nkPyiO7rWEJbquUJwOpT0eA38kzSW76CmWSUZQJ3bLswlh+zSDtx3cDl
+	 mvFGS/F15ha3m9ko5hj9N4xVwGq/8khPOneYqRND0QdVuXIF/c8SE+xCwLXSn4t51tHN7
+	 tloj6XUUm13g6ClK/3Rp2dLUrFtpjx08K57zUBvd8cpeYJiYxqYoo2v4Mcuvxlp2cyEeT
+	 +MebKsfm2F/BlZD8/BOkoan58woMZife8SOHAaAgNtcBkUo1O4hKVJI3eyrKEvFdO/msF
+	 L/sl25MjAehWzA6dkELliOUVQoWbFs9N9uDVQrI5V9AY7Hig0QHW5qmCVno3eT6E+Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ma3c2hle;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoI3aHNi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F40B606A322
-	for <linux-sctp@vger.kernel.org>; Thu, 17 Dec 2026 03:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F40B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78288606A31D;
+	Thu, 17 Dec 2026 03:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ma3c2hle
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso131109a91.2
-        for <linux-sctp@vger.kernel.org>; Wed, 16 Dec 2026 19:04:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797476644; x=1798081444; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mMAY+61kmJ8+DAFIIdIJX5tGtnEEFakXu8Szm/TYjFw=;
-        b=ma3c2hlemyUhLvg/IrHyIFijPEFr/sSRet+x6JOTP0goq3FlAACiB0J3EkUJIFt9jz
-         IUevRjuoS+3OqVJpr7tFgT4ycPIah+v+aSbTNWJjs+PYwGSX1ss2GXJoff/bhqOFDdQR
-         BQtInT3i2NdbOYe8FcPFOjCx4LZFvYmxP4Sy6QXKUrnhgHzYb2ttJGMSky0TmEAa6Ld4
-         ZPhSzfHluUdgjHdKI2DC/9kKcfkLXlyvUwbAgnjiCRARSW1SKQaUxx2zBrBJjgCqo0iN
-         renGKjNpqlVllJf6QhvJFMTjwrg5k40hRT/5ejKsmJidSvQeihFXb0myvjHNy6UZmX26
-         kb1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797476644; x=1798081444;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mMAY+61kmJ8+DAFIIdIJX5tGtnEEFakXu8Szm/TYjFw=;
-        b=qKX5/PIT+890Eyd3IbBkGKQMsddXihcmNMeV7WSTeSE+N8ZicOeSLLKECBw/EXiQcW
-         J+ZF4joyhVVS9oQXaCpEQUFvcY4ZuvfXlLtXVgOp6PpHM2bmJ3zdU70MFuw9RWrOp1rE
-         1KuNoECRRugqpWYjjH+8jjUTTk2JAdSggMM4313DMKiq4MvI9Pd1LyeJeFMerKSE1CSP
-         yuIojrekNHpHCZ1asgJ3VCETOVGSznlLY/I50/Ohce5kNPhXt8voLWjqYS4TYmrQUhOv
-         34uNUWZTTtCOgwnbDxcohVd8tsLnfCVQFVd5cRMAb06M3BaCLWiqFe3akoqBqfVBKEWb
-         CGrg==
-X-Forwarded-Encrypted: i=1; AL+hErEoUMlKf0ZfiUOQK0Zbvm7h9QwbzJn5Foqm+y0JVkTr2er3GgFr1gm/eZaoifUzist3oGfHX+wuTkhc@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqB4e+DwNYV1TuGG0mBdAslz8UyV/NzQ7os5X5ILuBXS0n/Va9
-	oM29Zw0FKBiT0vG897zN63k9/g5BamtGHvMb12VVbhAO007aVaVsra+6
-X-Gm-Gg: AZFdTZcJGKstY4x11Pr8/oTozpmyekEORvLWmk4gxYCin1aTFmuBQHRyCs0zH2XwECw
-	vkflRgdxrnho6yD7XSTGkBVEFUPFvcc4GiwAX8s1V9Gb38OKBonCpVynZsw4ZGpkQANnEFDfkUm
-	IFA9guVakfAA7dm0IE/kz839SHwAmjeVrilkuSLVH8mKhaLZlnxxmGFWcsi81D+FEwMA9U5KbZX
-	Ft47oj/7moNEDmDVKRmOwE5MPIjjXIqwg7TSr4O1Mmn7jljVNcxwHk1VeIFpsIjIB1nyjMg+jKE
-	nAowkEQm/jOTz4f4zwhEG2AOkCDhcg9jMRgEmuk0C2bprZLA6HDKM+M5yet0dRHtSB0zMRFaIM1
-	X2pTVHI6mmoESH7tU6C2RHCGrWE/Ixi7mtmYRIOEKwPR5X9YJ3ZNB5PqA7J3EXv1p8VsK8ELYs4
-	hVvHH+7dn+9nhVKu0tUopc/i1c3nzTEYjKo01MrM10yzVHxluEx9RKBemz6A+ngur5YsHxUauVE
-	kqJtr6AKnsYAwwU9FmEKHCycHyOasUgF2YnottkXh58tVDMi7xaFU1ZdgxH6smrHSEM/3jqmqNL
-	+CkF/hJxVsBHeErMtYF7mk+TYHpPtQPaMXh/wJsFHWw7fJAYSOx6glqvh00X278=
-X-Received: by 2002:a17:90b:5307:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b970014f73mr289068a91.57.1797476644431;
-        Wed, 16 Dec 2026 19:04:04 -0800 (PST)
-Received: from localhost.localdomain ([183.62.176.219])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8b2f9sm4409101a12.23.2026.12.16.19.03.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:04:03 -0800 (PST)
-From: Yong Liu <pkfxxxing@gmail.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net RESEND v4] sctp: fix use-after-free after association migration
-Date: Thu, 17 Dec 2026 11:03:17 +0800
-Message-ID: <20261217030320.1656545-1-pkfxxxing@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoI3aHNi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CA71F00936;
+	Thu, 17 Dec 2026 03:12:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797477122;
+	bh=dBKwznMbzu3B57lI8ry7aBhF8Q9kJddUyo1HUc3lapk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IoI3aHNiwcf7wpWZ69oxlEivw02l9XoVvZcI6VAtJZVYyExJWL4B6kLUHMpKLnlUf
+	 PoKV9NtaLuSgocMzr9y/AV4gIPNx0qLAyADecM4gDeZ5933RkyzUQgyfx64O2Of6Hs
+	 K7MFDZC8j10n4pP3UkKdL7EuFpeL+XFBjZfUd378soFJZ4IQx7dyBrSZWApU9o+sTy
+	 NJDIinRTqCSp57MgXSOj5yFnHvp5Lw4MOn0g3ewma4m/hSxlLM+HegqW58FGx/ZN2c
+	 9jRwz4n84wl0/kRMJisBGK0cYYHFmb4SCikXGiqJ7b+ez9axL5JWuWWf976N2y4l+J
+	 TNhT9Z1lv6xsA==
+Subject: Re: [PATCH net 1/9] sctp: send a FORWARD TSN for the unsent rest of
+ an abandoned message
+From: netdev-bot+sashiko@kernel.org
+To: austin.linux@gmail.com
+Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 03:12:00 +0000
+Message-ID: <179747712078.3147.15012062240315640166@kernel.org>
+In-Reply-To: <20261213211121.1036527-2-austin.linux@gmail.com>
+References: <20261213211121.1036527-2-austin.linux@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -99,454 +65,218 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-SCTP timers and ICMP error handling can cache asoc->base.sk before
-locking it. If accept or peeloff migrates the association in between,
-processing under the old socket lock can race with an abort on the new
-socket that frees the association's queues. Transport and association
-references do not keep those queues alive. With mdelay() instrumentation
-widening the race, KASAN reported a slab-use-after-free in
-sctp_chunk_abandoned() from the T3 retransmit path.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Recheck the association's socket after taking its BH lock and defer
-mismatched timer callbacks through the existing retry path. Pass the
-locked socket to the IPv4 and IPv6 ICMP handlers instead of rereading it,
-and treat a mismatch like a busy socket before processing ICMP errors.
-Skip socket error reporting after migration and check PMTU only under
-the owning socket's lock.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Use READ_ONCE() for socket pointer reads in these paths and receive/backlog
-processing, including transport lookup, paired with WRITE_ONCE() in
-sctp_assoc_migrate(). Take the new socket reference before publishing it.
-The cached socket is protected by BH context and the endpoint's
-RCU-deferred sock_put().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This issue was discovered by an LLM.
+- [High] The fix only covers one of the four places that abandon a sent
+  fragment, so the hang it claims to fix can still happen.
+- [Medium] sctp: assigning TSNs to all unsent fragments jumps next_tsn
+  past TSN map
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Signed-off-by: Yong Liu <pkfxxxing@gmail.com>
----
-Resending at Xin Long's suggestion with his Acked-by. No code changes.
+--
 
-v4: https://lore.kernel.org/all/20261120035521.2098757-1-pkfxxxing@gmail.com/
+sctp: send a FORWARD TSN for the unsent rest of an abandoned message
 
-Changes in v4 (addressing Xin Long's review and the Sashiko report):
-- Move the PMTU checks to sctp_transport_update_pmtu(), under the owning
-  socket's lock, after validating the cached socket.
-- Cache asoc->base.sk with READ_ONCE() in sctp_addrs_lookup_transport()
-  and use that socket for both lookup checks.
-- Skip IPv4/IPv6 soft error reporting if the association has migrated.
-- Remove the unnecessary NULL transport checks in the ICMP helpers.
-- State that this issue was discovered by an LLM, as requested by Jakub
-  Kicinski.
+When a SACK abandons the sent fragments of a partly sent message,
+sctp_check_transmitted() now also assigns TSNs to the unsent fragments
+and puts them on the abandoned list, so the FORWARD TSN that follows
+skips the whole message. The FORWARD TSN and I-FORWARD-TSN generators
+are limited to the peer's TSN map size. SCTP_SEND_FAILED now reports
+sent or unsent from sent_count instead of has_tsn.
 
-v3: https://lore.kernel.org/all/20261116033855.1792036-1-pkfxxxing@gmail.com/
-Review: https://lore.kernel.org/all/CADvbK_dO0B156LN_05QRqyo-7wCmCT64BYxbThzXYzJdL6kLBQ@mail.gmail.com/
-Sashiko: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261116033855.1792036-1-pkfxxxing%40gmail.com
+> diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
+> index 3dafa6e6cab3b..8523b6663e0af 100644
+> --- a/net/sctp/outqueue.c
+> +++ b/net/sctp/outqueue.c
 
-Changes in v3:
-- Update the commit message and subject as requested by Jakub Kicinski.
+[ ... ]
 
-v2: https://lore.kernel.org/all/20261113032805.1447885-1-pkfxxxing@gmail.com/
-Review: https://lore.kernel.org/all/20261115100933.75ae0534@kernel.org/
+> @@ -1466,6 +1499,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
+>  		if (sctp_chunk_abandoned(tchunk)) {
+>  			/* Move the chunk to abandoned list. */
+>  			sctp_insert_list(&q->abandoned, lchunk);
+> +			sctp_outq_abandon_unsent(q, tchunk->msg);
 
-Changes in v2:
-- Use Yong Liu for the author and Signed-off-by, as requested by Jakub
-  Kicinski.
-- Address Xin Long's review and the Sashiko ICMP finding: pass the locked
-  socket to the IPv4/IPv6 error handlers and their UDP encapsulation
-  callers, and revalidate it before immediate ICMP processing.
-- Use READ_ONCE() for socket pointer reads in sctp_err_lookup(), sctp_rcv()
-  and sctp_backlog_rcv().
-- Broaden the subject and commit message to cover the ICMP paths.
+[Severity: High]
+Is sctp_check_transmitted() the only place that needs this call? The
+commit message says:
 
-v1: https://lore.kernel.org/all/20261110120212.1110283-2-pkfxxxing@gmail.com/
+  The other places that abandon sent chunks only see ones above the
+  cumulative TSN, so a FORWARD TSN is sent for those already.
 
-Based on b3dfbde62cf1981c4638939c159dfd087b7a72e9 (Linux 7.4.0-rc2).
+Three other sites move sent fragments onto q->abandoned without calling
+sctp_outq_abandon_unsent():
 
-Compile-tested net/sctp/ with W=1 using x86_64_defconfig plus SCTP,
-IPv6, KASAN_GENERIC, KASAN_INLINE and WERROR. The original build
-configuration is no longer available. No runtime validation of v4.
+  sctp_prsctp_prune_sent()
+  sctp_retransmit_mark()
+  __sctp_outq_flush_rtx()
 
- net/sctp/associola.c     |  4 ++--
- net/sctp/input.c         | 49 ++++++++++++++++++++--------------------
- net/sctp/ipv6.c          | 13 ++++++-----
- net/sctp/sm_sideeffect.c | 41 ++++++++++++++++-----------------
- net/sctp/transport.c     |  4 ++++
- 5 files changed, 57 insertions(+), 54 deletions(-)
+Those fragments are usually still in flight when they are abandoned, so
+the next SACK can cum-ack them. generate_ftsn() is only called from
+sctp_outq_sack() and from the T3 case in sctp_retransmit():
 
-diff --git a/net/sctp/associola.c b/net/sctp/associola.c
-index 4521be3bd8..c5d520c8d7 100644
---- a/net/sctp/associola.c
-+++ b/net/sctp/associola.c
-@@ -1088,8 +1088,8 @@ void sctp_assoc_migrate(struct sctp_association *assoc, struct sock *newsk)
- 	sctp_endpoint_hold(assoc->ep);
- 
- 	/* Get a reference to the new sock.  */
--	assoc->base.sk = newsk;
--	sock_hold(assoc->base.sk);
-+	sock_hold(newsk);
-+	WRITE_ONCE(assoc->base.sk, newsk);
- 
- 	/* Add the association to the new endpoint's list of associations.  */
- 	sctp_endpoint_add_asoc(newsp->ep, assoc);
-diff --git a/net/sctp/input.c b/net/sctp/input.c
-index 9494cfa511..555695718a 100644
---- a/net/sctp/input.c
-+++ b/net/sctp/input.c
-@@ -169,7 +169,7 @@ int sctp_rcv(struct sk_buff *skb)
- 
- 	/* Retrieve the common input handling substructure. */
- 	rcvr = asoc ? &asoc->base : &ep->base;
--	sk = rcvr->sk;
-+	sk = READ_ONCE(rcvr->sk);
- 
- 	/*
- 	 * RFC 2960, 8.4 - Handle "Out of the blue" Packets.
-@@ -217,7 +217,7 @@ int sctp_rcv(struct sk_buff *skb)
- 	 */
- 	bh_lock_sock(sk);
- 
--	if (sk != rcvr->sk) {
-+	if (sk != READ_ONCE(rcvr->sk)) {
- 		/* Our cached sk is different from the rcvr->sk.  This is
- 		 * because migrate()/accept() may have moved the association
- 		 * to a new socket and released all the sockets.  So now we
-@@ -226,7 +226,7 @@ int sctp_rcv(struct sk_buff *skb)
- 		 * of the current sk.
- 		 */
- 		bh_unlock_sock(sk);
--		sk = rcvr->sk;
-+		sk = READ_ONCE(rcvr->sk);
- 		bh_lock_sock(sk);
- 	}
- 
-@@ -292,7 +292,7 @@ int sctp_backlog_rcv(struct sock *sk, struct sk_buff *skb)
- 		goto done;
- 	}
- 
--	if (unlikely(rcvr->sk != sk)) {
-+	if (unlikely(READ_ONCE(rcvr->sk) != sk)) {
- 		/* In this case, the association moved from one socket to
- 		 * another.  We are currently sitting on the backlog of the
- 		 * old socket, so we need to move.
-@@ -304,7 +304,7 @@ int sctp_backlog_rcv(struct sock *sk, struct sk_buff *skb)
- 		 * Otherwise, we can safely push the chunk on the inqueue.
- 		 */
- 
--		sk = rcvr->sk;
-+		sk = READ_ONCE(rcvr->sk);
- 		local_bh_disable();
- 		bh_lock_sock(sk);
- 
-@@ -372,12 +372,7 @@ static int sctp_add_backlog(struct sock *sk, struct sk_buff *skb)
- void sctp_icmp_frag_needed(struct sock *sk, struct sctp_association *asoc,
- 			   struct sctp_transport *t, __u32 pmtu)
- {
--	if (!t ||
--	    (t->pathmtu <= pmtu &&
--	     t->pl.probe_size + sctp_transport_pl_hlen(t) <= pmtu))
--		return;
--
--	if (sock_owned_by_user(sk)) {
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
- 		atomic_set(&t->mtu_info, pmtu);
- 		asoc->pmtu_pending = 1;
- 		t->pmtu_pending = 1;
-@@ -410,7 +405,8 @@ void sctp_icmp_redirect(struct sock *sk, struct sctp_transport *t,
- {
- 	struct dst_entry *dst;
- 
--	if (sock_owned_by_user(sk) || !t)
-+	if (sock_owned_by_user(sk) ||
-+	    sk != READ_ONCE(t->asoc->base.sk))
- 		return;
- 	dst = sctp_transport_dst_check(t);
- 	if (dst)
-@@ -432,7 +428,7 @@ void sctp_icmp_proto_unreachable(struct sock *sk,
- 			   struct sctp_association *asoc,
- 			   struct sctp_transport *t)
- {
--	if (sock_owned_by_user(sk)) {
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
- 		if (timer_pending(&t->proto_unreach_timer))
- 			return;
- 		else {
-@@ -492,7 +488,7 @@ struct sock *sctp_err_lookup(struct net *net, int family, struct sk_buff *skb,
- 	if (!asoc)
- 		return NULL;
- 
--	sk = asoc->base.sk;
-+	sk = READ_ONCE(asoc->base.sk);
- 
- 	/* RFC 4960, Appendix C. ICMP Handling
- 	 *
-@@ -526,7 +522,7 @@ struct sock *sctp_err_lookup(struct net *net, int family, struct sk_buff *skb,
- 	/* If too many ICMPs get dropped on busy
- 	 * servers this needs to be solved differently.
- 	 */
--	if (sock_owned_by_user(sk))
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk))
- 		__NET_INC_STATS(net, LINUX_MIB_LOCKDROPPEDICMPS);
- 
- 	*app = asoc;
-@@ -546,11 +542,11 @@ void sctp_err_finish(struct sock *sk, struct sctp_transport *t)
- 	sctp_transport_put(t);
- }
- 
--static void sctp_v4_err_handle(struct sctp_transport *t, struct sk_buff *skb,
-+static void sctp_v4_err_handle(struct sock *sk, struct sctp_transport *t,
-+			       struct sk_buff *skb,
- 			       __u8 type, __u8 code, __u32 info)
- {
- 	struct sctp_association *asoc = t->asoc;
--	struct sock *sk = asoc->base.sk;
- 	int err = 0;
- 
- 	switch (type) {
-@@ -582,10 +578,12 @@ static void sctp_v4_err_handle(struct sctp_transport *t, struct sk_buff *skb,
- 	default:
- 		return;
- 	}
--	if (!sock_owned_by_user(sk) && inet_test_bit(RECVERR, sk)) {
-+	if (!sock_owned_by_user(sk) && sk == READ_ONCE(asoc->base.sk) &&
-+	    inet_test_bit(RECVERR, sk)) {
- 		sk->sk_err = err;
- 		sk_error_report(sk);
--	} else {  /* Only an error on timeout */
-+	} else if (sk == READ_ONCE(asoc->base.sk)) {
-+		/* Only an error on timeout */
- 		WRITE_ONCE(sk->sk_err_soft, err);
- 	}
- }
-@@ -630,7 +628,7 @@ int sctp_v4_err(struct sk_buff *skb, __u32 info)
- 		return -ENOENT;
- 	}
- 
--	sctp_v4_err_handle(transport, skb, type, code, info);
-+	sctp_v4_err_handle(sk, transport, skb, type, code, info);
- 	sctp_err_finish(sk, transport);
- 
- 	return 0;
-@@ -660,7 +658,7 @@ int sctp_udp_v4_err(struct sock *sk, struct sk_buff *skb)
- 	}
- 	if (hdr->type == ICMP_DEST_UNREACH && hdr->code == ICMP_FRAG_NEEDED)
- 		info = ntohs(hdr->un.frag.mtu);
--	sctp_v4_err_handle(t, skb, hdr->type, hdr->code, info);
-+	sctp_v4_err_handle(sk, t, skb, hdr->type, hdr->code, info);
- 
- 	sctp_err_finish(sk, t);
- 	return 1;
-@@ -1001,7 +999,7 @@ struct sctp_transport *sctp_addrs_lookup_transport(
- {
- 	struct rhlist_head *tmp, *list;
- 	struct sctp_transport *t;
--	int bound_dev_if;
-+	struct sock *sk;
- 	struct sctp_hash_cmp_arg arg = {
- 		.paddr = paddr,
- 		.net   = net,
-@@ -1015,10 +1013,11 @@ struct sctp_transport *sctp_addrs_lookup_transport(
- 		if (!sctp_transport_hold(t))
- 			continue;
- 
--		bound_dev_if = READ_ONCE(t->asoc->base.sk->sk_bound_dev_if);
--		if (sctp_sk_bound_dev_eq(net, bound_dev_if, dif, sdif) &&
-+		sk = READ_ONCE(t->asoc->base.sk);
-+		if (sctp_sk_bound_dev_eq(net, READ_ONCE(sk->sk_bound_dev_if),
-+					 dif, sdif) &&
- 		    sctp_bind_addr_match(&t->asoc->base.bind_addr,
--					 laddr, sctp_sk(t->asoc->base.sk)))
-+					 laddr, sctp_sk(sk)))
- 			return t;
- 		sctp_transport_put(t);
- 	}
-diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
-index 97390569c4..4dbaa4f9d5 100644
---- a/net/sctp/ipv6.c
-+++ b/net/sctp/ipv6.c
-@@ -123,11 +123,11 @@ static struct notifier_block sctp_inet6addr_notifier = {
- 	.notifier_call = sctp_inet6addr_event,
- };
- 
--static void sctp_v6_err_handle(struct sctp_transport *t, struct sk_buff *skb,
-+static void sctp_v6_err_handle(struct sock *sk, struct sctp_transport *t,
-+			       struct sk_buff *skb,
- 			       __u8 type, __u8 code, __u32 info)
- {
- 	struct sctp_association *asoc = t->asoc;
--	struct sock *sk = asoc->base.sk;
- 	int err = 0;
- 
- 	switch (type) {
-@@ -149,10 +149,11 @@ static void sctp_v6_err_handle(struct sctp_transport *t, struct sk_buff *skb,
- 	}
- 
- 	icmpv6_err_convert(type, code, &err);
--	if (!sock_owned_by_user(sk) && inet6_test_bit(RECVERR6, sk)) {
-+	if (!sock_owned_by_user(sk) && sk == READ_ONCE(asoc->base.sk) &&
-+	    inet6_test_bit(RECVERR6, sk)) {
- 		sk->sk_err = err;
- 		sk_error_report(sk);
--	} else {
-+	} else if (sk == READ_ONCE(asoc->base.sk)) {
- 		WRITE_ONCE(sk->sk_err_soft, err);
- 	}
- }
-@@ -181,7 +182,7 @@ static int sctp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
- 		return -ENOENT;
- 	}
- 
--	sctp_v6_err_handle(transport, skb, type, code, ntohl(info));
-+	sctp_v6_err_handle(sk, transport, skb, type, code, ntohl(info));
- 	sctp_err_finish(sk, transport);
- 
- 	return 0;
-@@ -211,7 +212,7 @@ int sctp_udp_v6_err(struct sock *sk, struct sk_buff *skb)
- 	}
- 	if (hdr->icmp6_type == ICMPV6_PKT_TOOBIG)
- 		info = ntohl(hdr->icmp6_mtu);
--	sctp_v6_err_handle(t, skb, hdr->icmp6_type, hdr->icmp6_code, info);
-+	sctp_v6_err_handle(sk, t, skb, hdr->icmp6_type, hdr->icmp6_code, info);
- 
- 	sctp_err_finish(sk, t);
- 	return 1;
-diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
-index 35f540fb15..bd6b23369f 100644
---- a/net/sctp/sm_sideeffect.c
-+++ b/net/sctp/sm_sideeffect.c
-@@ -233,15 +233,14 @@ void sctp_generate_t3_rtx_event(struct timer_list *t)
- 	struct sctp_transport *transport =
- 		timer_container_of(transport, t, T3_rtx_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	int error;
- 
--	/* Check whether a task is in the sock.  */
--
-+	/* Defer if the socket is busy or the association has migrated. */
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-@@ -271,13 +270,13 @@ void sctp_generate_t3_rtx_event(struct timer_list *t)
- static void sctp_generate_timeout_event(struct sctp_association *asoc,
- 					enum sctp_event_timeout timeout_type)
- {
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	int error = 0;
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy: timer %d\n", __func__,
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved: timer %d\n", __func__,
- 			 timeout_type);
- 
- 		/* Try again later.  */
-@@ -362,7 +361,7 @@ static void sctp_generate_autoclose_event(struct timer_list *t)
- 	sctp_generate_timeout_event(asoc, SCTP_EVENT_TIMEOUT_AUTOCLOSE);
- }
- 
--/* Generate a heart beat event.  If the sock is busy, reschedule.   Make
-+/* Generate a heart beat event.  If the sock is busy or moved, reschedule.   Make
-  * sure that the transport is still valid.
-  */
- void sctp_generate_heartbeat_event(struct timer_list *t)
-@@ -370,14 +369,14 @@ void sctp_generate_heartbeat_event(struct timer_list *t)
- 	struct sctp_transport *transport = timer_container_of(transport, t,
- 							      hb_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	u32 elapsed, timeout;
- 	int error = 0;
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-@@ -418,12 +417,12 @@ void sctp_generate_proto_unreach_event(struct timer_list *t)
- 	struct sctp_transport *transport =
- 		timer_container_of(transport, t, proto_unreach_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-@@ -454,13 +453,13 @@ void sctp_generate_reconf_event(struct timer_list *t)
- 	struct sctp_transport *transport =
- 		timer_container_of(transport, t, reconf_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	int error = 0;
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-@@ -492,13 +491,13 @@ void sctp_generate_probe_event(struct timer_list *t)
- 	struct sctp_transport *transport = timer_container_of(transport, t,
- 							      probe_timer);
- 	struct sctp_association *asoc = transport->asoc;
--	struct sock *sk = asoc->base.sk;
-+	struct sock *sk = READ_ONCE(asoc->base.sk);
- 	struct net *net = sock_net(sk);
- 	int error = 0;
- 
- 	bh_lock_sock(sk);
--	if (sock_owned_by_user(sk)) {
--		pr_debug("%s: sock is busy\n", __func__);
-+	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-+		pr_debug("%s: sock is busy or moved\n", __func__);
- 
- 		/* Try again later.  */
- 		sctp_transport_hold(transport);
-diff --git a/net/sctp/transport.c b/net/sctp/transport.c
-index 6ea55b9fbd..2124e73f7e 100644
---- a/net/sctp/transport.c
-+++ b/net/sctp/transport.c
-@@ -404,6 +404,10 @@ bool sctp_transport_update_pmtu(struct sctp_transport *t, u32 pmtu)
- 	}
- 	pmtu = SCTP_TRUNC4(pmtu);
- 
-+	if (t->pathmtu <= pmtu &&
-+	    t->pl.probe_size + sctp_transport_pl_hlen(t) <= pmtu)
-+		return false;
-+
- 	if (sctp_transport_pl_enabled(t))
- 		return sctp_transport_pl_toobig(t, pmtu - sctp_transport_pl_hlen(t));
- 
+    if (reason == SCTP_RTXR_T3_RTX)
+        q->asoc->stream.si->generate_ftsn(q, q->asoc->ctsn_ack_point);
+
+Take SCTP_PR_SCTP_PRIO with a full send buffer as an example:
+
+sctp_sendmsg_to_asoc()
+  sctp_prsctp_prune()
+    sctp_prsctp_prune_sent()    <- sent fragments moved to q->abandoned
+    sctp_prsctp_prune_unsent()  <- unsent rest freed without TSNs
+
+Then the next SACK does this:
+
+sctp_outq_sack()
+  sctp_check_transmitted()  <- never sees chunks already on q->abandoned
+  sctp_generate_fwdtsn()
+      if (TSN_lte(tsn, ctsn)) {
+          list_del_init(lchunk);
+          sctp_chunk_free(chunk);
+      }
+
+adv_peer_ack_point stays equal to ctsn, so no FORWARD TSN is built. The
+peer is left holding the first fragments of the message.
+
+The PMTUD, T1 and FAST_RTX reasons in sctp_retransmit_mark() look the
+same. They skip generate_ftsn(), and the flush that follows frees the
+unsent rest in sctp_outq_flush_data():
+
+    if (sctp_chunk_abandoned(chunk)) {
+        sctp_sched_dequeue_done(ctx->q, chunk);
+        sctp_chunk_fail(chunk, 0);
+        sctp_chunk_free(chunk);
+        continue;
+    }
+
+__sctp_outq_flush_rtx() has the same problem. It can move expired
+chunks from q->retransmit to q->abandoned before any SACK arrives.
+
+Once another path has freed the tail, sctp_outq_abandon_unsent() returns
+early here, so it can't recover the message later:
+
+    if (chunk->has_tsn || list_empty(&chunk->list))
+        return;
+
+The T3 path has a weaker form of the problem. Suppose a spurious T3
+sends its single FORWARD TSN, that packet is lost, and the fragments were
+in fact received. The next SACK then cum-acks and frees them, and nothing
+sends the FORWARD TSN again. If the unsent rest had TSNs above ctsn,
+every later SACK would generate it again.
+
+Can the stream stall this patch fixes still happen through these paths?
+The later patches in the series seem to add only sctp_chunk_stop_rtt()
+at these sites, plus receiver-side changes. Neither helps when no
+FORWARD TSN is sent.
+
+Would it make sense to call sctp_outq_abandon_unsent() from every site
+that abandons sent chunks? Could the commit message also be corrected,
+so stable backporters know which cases are covered?
+
+>  
+>  			/* If this chunk has not been acked, stop
+>  			 * considering it as 'outstanding'.
+
+[ ... ]
+
+> @@ -342,6 +342,39 @@ static void sctp_insert_list(struct list_head *head, struct list_head *new)
+>  		list_add_tail(new, head);
+>  }
+>  
+> +/* RFC 3758 A3: abandon the unsent rest of a message along with what was
+> + * sent, giving it TSNs so that a FORWARD TSN can skip the whole message.
+> + */
+> +static void sctp_outq_abandon_unsent(struct sctp_outq *q,
+> +				     struct sctp_datamsg *msg)
+> +{
+> +	struct sctp_stream *stream = &q->asoc->stream;
+> +	struct sctp_chunk *chunk;
+> +
+> +	/* Fragments are sent in order: nothing to do if the last one has a
+> +	 * TSN, or was already freed unsent by another path.
+> +	 */
+> +	chunk = list_last_entry(&msg->chunks, struct sctp_chunk, frag_list);
+> +	if (chunk->has_tsn || list_empty(&chunk->list))
+> +		return;
+> +
+> +	if (stream->out_curr == SCTP_SO(stream, sctp_chunk_stream_no(chunk)))
+> +		stream->out_curr = NULL;
+> +
+> +	q->sched->unsched_all(stream);
+> +	list_for_each_entry(chunk, &msg->chunks, frag_list) {
+> +		if (chunk->has_tsn || list_empty(&chunk->list))
+> +			continue;
+> +
+> +		sctp_sched_dequeue_common(q, chunk);
+> +		sctp_chunk_fail(chunk, 0);
+> +		sctp_chunk_assign_tsn(chunk);
+> +		/* Newest TSN, so it goes last. */
+> +		list_add_tail(&chunk->transmitted_list, &q->abandoned);
+> +	}
+> +	q->sched->sched_all(stream);
+> +}
+> +
+>  static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
+>  				  struct sctp_sndrcvinfo *sinfo,
+>  				  struct list_head *queue, int msg_len)
+
+[Severity: Medium]
+Does giving every unsent fragment its own TSN here move next_tsn
+further than the FORWARD TSN is allowed to follow?
+
+For a message with K unsent fragments, this loop advances
+asoc->next_tsn by K in one step. The new limit in
+sctp_generate_fwdtsn() and sctp_generate_iftsn() only lets each
+FORWARD TSN or I-FORWARD-TSN reach ctsn + SCTP_TSN_MAP_SIZE - 1.
+
+Right after sctp_outq_sack() returns, sctp_outq_flush() queues the
+capped FORWARD TSN. sctp_outq_flush_data() then dequeues the next
+message on the queue. That message gets TSN ctsn + K + 1 from the
+advanced next_tsn and goes out immediately. On a Linux peer,
+sctp_eat_data() checks it with sctp_tsnmap_check():
+
+    if (!TSN_lt(tsn, map->base_tsn + SCTP_TSN_MAP_SIZE))
+        return -1;
+
+Once the FORWARD TSN has been processed, base_tsn is ctsn + 4096. Any
+DATA or I-DATA chunk at ctsn + 8192 or above is then silently dropped.
+If that FORWARD TSN is lost, reordered behind the DATA, or sent on
+another path, the threshold falls to ctsn + 4097. The unsent_tail_long
+cases in this series already use an unsent rest longer than the TSN
+map, so K this large is not hypothetical.
+
+The peer never gap-acks a chunk it dropped this way, so the sender
+has to wait for T3-rtx, and cwnd collapses on a link with no loss.
+If the following message has a short PR-SCTP lifetime, or uses
+SCTP_PR_SCTP_RTX with no retransmissions allowed, it is abandoned
+instead of resent. That message is then lost too, which is the kind
+of stall this patch is trying to fix.
+
+While this drains, each SACK only lets the FORWARD TSN advance by
+another 4096. All K skbs therefore stay on q->abandoned for several
+round trips. sctp_sack_update_unack_data() also derives a __u16 from
+next_tsn - ctsn_ack_point, which a large K can wrap.
+
+SCTP_TSN_MAP_SIZE is also only the Linux receiver's map size. The
+sender cannot know it for an arbitrary peer, so a peer with a smaller
+map could still drop the FORWARD TSN or the data that follows.
+
+The SSN or MID was already assigned to every fragment when the first
+one was sent. Would it be enough to give a TSN to only one of the
+unsent fragments and free the rest here with sctp_chunk_free()? The
+FORWARD TSN skip entry or the I-FORWARD-TSN MID would still cover the
+whole message, and next_tsn would advance by only one. This case
+would then no longer need the TSN map limit at all. Or is there a
+reason the peer has to see a TSN skipped for each unsent fragment?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211121.1036527-1-austin.linux%40gmail.com
