@@ -1,58 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491931;
-	b=FVTxuk37VNXNf0lOfY5p3cJqJMUPmUAzRmqOUe1X4n0PVYRKvXw5AG/P/0hL7Rb5NTuw
-	 fEzKGuJs6my3UmE/bt8Kg/r7ESXRVDWfxbkbRtPECXAgKLcCCG21wuEwJur5zPxRiF/jW
-	 m3ItGaxfnwV9Dl2j1w26jQYzxajmJ39EgysvckPnybGBi2jhDZx0sex/ta4dd1h6jKnpc
-	 sr+kUIuHz8H2NxFiYOALqTmtSaiIVf0KoqPOpnb4oxUvH/PFgnNZ3B+4RmgLtBcA8Y3lA
-	 mK58+C/BET7tXFgNCFFlLFGTP/rSdp6fTHEZP+lijxlpg4vJomas0vsci+1hrH9G1yQ==
+	t=1797494939;
+	b=Vjuigjk861dioIgDDrHUQwfaEUS0naeSbXGloj+5B10TNnLuHDYLzn2qxT0A57hdUuVt
+	 gJTironoiTXITQI5iZFIn88T1+wRLrxeKJZFlci2qTsu16F+S99DCFNgC+ym6F106G2zv
+	 IVIo0FNJ7NV2SngBBcOTga0dVZuLiL3Q5gTHU3Lcdeu5q22bSxieN1FaTctm52JCax4uk
+	 /7xMO1c+7Noinn8ZP7+CX6NgRK/Xt3eVy9vSbvazy0Q8pQ9vHho+HqF+wPnwDymwb2VQu
+	 4CMI75aAr+NzADBa1GrpK2aVGyU4cuRXsN3GgIYC1u8BSmabgkRafvCdRh/PoyWsXuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491931;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hDaMlAiCMZoV3BiWRbCY7WoAC+q2dUoRjJEPFrE8gn8=;
-	b=vUHAmxGqNC8+tBT/LR9T9V8xL4+SjrkYYVUGrIxDUYEVrmF7NopoFrrRbPk+88qe5l16
-	 Yf2/j+KsooJS/RIdZ7f+ZkSYXpJGIgkrwLhncTUpm6kgnsu9nsgd4W6c70hoG5lHXV+y+
-	 JgBOj37pHQaZL8LeQjimh5tKCpjlVvwseysrvN1+rgNrDoLyU2D1spRyzndX2F1YWBCdD
-	 87erfs1Fi0JXxWG+gZ23jvktzd4UGW6RR5oMIZfr2CQi/3td2go7xD5zZxb1a0xktCxLM
-	 M5QWgbA9mNBi7LUO6aySOli0OA324aXItdzZtPq4lYkjspN+enoumuxbPctALRDSSKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494939;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=krhkx6wY7zQ7pcXuHtj+Az1PP+rKbt0sLzyFT+gYxnI=;
+	b=bLUY3QbcYITtg2RyEtep4N+duPS9fNKkC/c+4AInTjsGxXXQXVHS1sC1G+5P5PQXJfB6
+	 UGwUabxH/dbyCyhvGhBCunLWpdRYK7PgCOVcPyOm27SjX1Or3QJpMMNiOFUQQlKI8xfr8
+	 Zoc30rpRy/+WPwpUNXQOLEb1kX0QmAHmGWUduv3GEUHHyLbF+OLVviSXi+FgftlcP++NT
+	 4WStC4MKrPdPrkjK420YvEKITznzWjlcH6JlKsTzQGMwxpLaGviL51jM5xd3Emp7E2v2K
+	 QWTDfTPHga4ngWxbfNcuuRDn5WmMXSqJQZAMe/VgaiRS0pu3LVXh9JEyeljFHjFuSCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOdEnj5q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3y4fjdM;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01953606A31D;
-	Thu, 17 Dec 2026 07:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA88606A31D;
+	Thu, 17 Dec 2026 08:08:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA88606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOdEnj5q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111521F00936;
-	Thu, 17 Dec 2026 07:18:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491930;
-	bh=hDaMlAiCMZoV3BiWRbCY7WoAC+q2dUoRjJEPFrE8gn8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bOdEnj5qmuWzvU3bQj2tnGCWxLkt0ADd0aMg/+uiFY++uq3j9GYvBJVb6QIkOogNR
-	 MnehbAXF1PEhT/ILGvqxnNzv7ETwGhDr8xKzAQZAFOFg2nD/D1lL1Jtb8u4zaYPMfY
-	 Q3ib/FAdRlYjiyy2n5D5VcpI6UDCrPS/ukqrBiCiWzWYitoAGFxubCqSHw4PCvd7L9
-	 BMLe4zDuI/48XprODSW+Jex3kJXewSxzaEV9cwcApi0ISZU4Njp3GxNPPxabiRdrha
-	 J6WcKvKK3Lru9iPiINUrPIvIxtLwjWqc3jw8KAabHwOO+Ru7Ye4j1AisObE5dRPX+1
-	 HoBq3Oyzd51Pw==
-Subject: Re: [PATCH RESEND] sctp: validate flow labels on transmit
-From: netdev-bot+sashiko@kernel.org
-To: foresthhys@163.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org
-Date: Thu, 17 Dec 2026 07:18:49 +0000
-Message-ID: <179749192960.3147.5892826658976727253@kernel.org>
-In-Reply-To: <20261214161645.951042-1-foresthhys@163.com>
-References: <20261214161645.951042-1-foresthhys@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3y4fjdM
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH80R3X2065965;
+	Thu, 17 Dec 2026 08:08:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=krhkx6
+	wY7zQ7pcXuHtj+Az1PP+rKbt0sLzyFT+gYxnI=; b=Y3y4fjdMTCloawZ1zoPvbP
+	o6xKoQaJHU8QrAhUT+y/h2AELKn/6ksFKhmj/ffQVlDsfhP/Uj1m0GdeysxxfrOu
+	H9jmUQdW9XOvfBKED5azujFxENUVZMyHQc4fi+HSd2pSIMk+CTOb009d+jlrhdS6
+	bR0Gy/XBScbtpje4L/BnIUxuF3aYZQu/tQJ2FrGLXKPPFoo6mlqdBuCIWz9Fknm8
+	ENFTRqwcle5KAL9QOqOQB25zJxMKkYMwra0++0m3PN5rN5YKnn5R/t7jJDk7FooE
+	/oy0WVqESvi/cgq4LLeM5hS94p+omae84J3DNBrad2QUhcSTHA3/maM/B+awIctQ
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpxmjs-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:08:20 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7nKsS2617463;
+	Thu, 17 Dec 2026 08:08:19 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k3949j-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:08:19 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BH88HWK30933376
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 17 Dec 2026 08:08:18 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5317158062;
+	Thu, 17 Dec 2026 08:08:17 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C27858056;
+	Thu, 17 Dec 2026 08:07:42 +0000 (GMT)
+Received: from [9.123.13.84] (unknown [9.123.13.84])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 17 Dec 2026 08:07:41 +0000 (GMT)
+Message-ID: <93ed780c-814b-448c-afec-b776c4bff95e@linux.ibm.com>
+Date: Thu, 17 Dec 2026 13:37:40 +0530
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -62,198 +85,282 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+        pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+        Allison Henderson <achender@kernel.org>,
+        Andy Moreton
+ <andy.moreton@amd.com>,
+        "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+        Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+        Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        Tony Nguyen
+ <anthony.l.nguyen@intel.com>,
+        Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>,
+        Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
+        Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+        Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+        Steen Hegelund <Steen.Hegelund@microchip.com>,
+        Daniel Machon <daniel.machon@microchip.com>,
+        UNGLinuxDriver@microchip.com, Jiri Pirko <jiri@resnulli.us>,
+        Alex Austin <alex.austin@amd.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Arend van Spriel <arend.vanspriel@broadcom.com>,
+        Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+        Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Chaitanya Kulkarni <kch@nvidia.com>,
+        Alexandra Winter
+ <wintera@linux.ibm.com>,
+        Aswin Karuvally <aswin@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Alexander Viro <viro@zeniv.linux.org.uk>,
+        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+        David Howells <dhowells@redhat.com>,
+        Marc Dionne <marc.dionne@auristor.com>,
+        Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+        Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+        Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+        Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+        Marek Lindner <marek.lindner@mailbox.org>,
+        Simon Wunderlich <sw@simonwunderlich.de>,
+        Antonio Quartulli <antonio@mandelbit.com>,
+        Sven Eckelmann <sven@narfation.org>,
+        Nikolay Aleksandrov <razor@blackwall.org>,
+        Pablo Neira Ayuso <pablo@netfilter.org>,
+        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+        Mat Martineau <martineau@kernel.org>,
+        Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
+        Jamal Hadi Salim <jhs@mojatatu.com>,
+        Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+        Xin Long <lucien.xin@gmail.com>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Mahanta Jambigi
+ <mjambigi@linux.ibm.com>,
+        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+        Jon Maloy <jmaloy@redhat.com>,
+        Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+        Steffen Klassert <steffen.klassert@secunet.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        Casey Schaufler <casey@schaufler-ca.com>,
+        Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge E. Hallyn" <serge@hallyn.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        Julian Braha
+ <julianbraha@gmail.com>,
+        Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
+        Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
+        Martin KaFai Lau <martin.lau@kernel.org>,
+        Kuniyuki Iwashima <kuniyu@google.com>,
+        Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+        linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+        linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+        brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
+        linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
+        target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+        linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
+        b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
+        netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+        mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+        rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+        tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+        linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+Content-Language: en-US
+From: Sidraya Jayagond <sidraya@linux.ibm.com>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: 4bU_DOekFyXfVAek7nX8AUOzyfGi-Mvw
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b239874 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=6F7geGFvSPRQP7xLMPEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfX4OASHhVTdkaU
+ 8YoC8WAwetDyNaX47Hs8CmcSmT0d9rJHaoa+KPWxgMKtBK8yaPyf464qyJQuk+NNIk4QTm9FiaL
+ l3353kI7BDwsvvbQvqJSSl95dX/3BCE=
+X-Proofpoint-ORIG-GUID: 4bU_DOekFyXfVAek7nX8AUOzyfGi-Mvw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfX2mS0L1f0vD7v
+ RffnqFdMmA4tcALoYyOSWYXMWoIAl16aPfYCmukzg1uETwu0DZ38xeFrVdR0H0uGizCIshBbjmc
+ dYq8Xnz63NdFyhP08pVOJbR50mTOoM4qGuFVkTXapNSuGE7fJCU3FgK0lzvCs8836CSWoxWnw4w
+ rfOg6YAYykP0A6k/TxmPWnEYmuazx6nSOKSiE9Tj+5rKuOwPpLlNQh5J9SzfMHN676eFNg74D7U
+ KtSiCocEFehyWtgSOupabnDnqpzksGqcQlS5dUIKAVRjEYaUNK9VRX9f+ZW5AdwVb71qzJ7+zbJ
+ +yg3vjygd4AnVCSwUzBRxq87CtPxh3gJRpbc0bsdGblDZ4O80wNvFuN97Ucehr7IdvdDnvDPyeA
+ m6bP28aNnzRRExrGq1AoHIRWpAhdkPRFGDIZDOtYt3Sf7vt7RCRoH50qK63VZTFL53Q9i6sjX6C
+ 4EcT14MWDDtDDwK2XiA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170031
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 13/12/26 7:54 pm, Fernando Fernandez Mancera wrote:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
 
-- [High] The new check in sctp_v6_xmit() (net/sctp/ipv6.c:238-248) is too
-  broad, and an unprivileged local user can use it to black-hole other…
-- [Medium] Associations moved to a new socket by accept() or peeloff can
-  no longer transmit when they use a label that was legitimately leased…
-- [Medium] The commit message says the patch makes SCTP "fail with
-  -EINVAL when the lease lookup fails".
-- [Low] net/sctp/ipv6.c now holds two lease checks on the same label that
-  disagree.
+[..]
 
---
+> diff --git a/net/smc/Kconfig b/net/smc/Kconfig
+> index 277ef504bc26..faac6586b848 100644
+> --- a/net/smc/Kconfig
+> +++ b/net/smc/Kconfig
+> @@ -1,7 +1,7 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  config SMC
+>  	tristate "SMC socket protocol family"
+> -	depends on INET && INFINIBAND && DIBS
+> +	depends on INET && IPV4 && INFINIBAND && DIBS
+>  	help
+>  	  SMC-R provides a "sockets over RDMA" solution making use of
+>  	  RDMA over Converged Ethernet (RoCE) technology to upgrade
 
-sctp: validate flow labels on transmit
+For the SMC part:
+Acked-by: Sidraya Jayagond <sidraya@linux.ibm.com>
 
-This commit adds a flow label lease check to sctp_v6_xmit(). The check
-runs whatever IPV6_FLOWINFO_SEND is set to. If fl6_sock_lookup() fails
-for the cached transport flow label, the dst and skb are released and
--EINVAL is returned. The existing check in sctp_v6_get_dst() is still
-gated on SNDFLOW.
-
-> diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
-> index ad5c951efdf06..679cfaafc1d0c 100644
-> --- a/net/sctp/ipv6.c
-> +++ b/net/sctp/ipv6.c
-> @@ -235,6 +235,18 @@ static int sctp_v6_xmit(struct sk_buff *skb, struct sctp_transport *t)
->  	if (t->dscp & SCTP_DSCP_SET_MASK)
->  		tclass = t->dscp & SCTP_DSCP_VAL_MASK;
+> diff --git a/net/sunrpc/Kconfig b/net/sunrpc/Kconfig
+> index e7808e5714dc..58e6f6db3100 100644
+> --- a/net/sunrpc/Kconfig
+> +++ b/net/sunrpc/Kconfig
+> @@ -1,7 +1,7 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  config SUNRPC
+>  	tristate
+> -	depends on MULTIUSER
+> +	depends on MULTIUSER && IPV4
 >  
-> +	if (fl6->flowlabel & IPV6_FLOWLABEL_MASK) {
+>  config SUNRPC_GSS
+>  	tristate
+> diff --git a/net/tipc/Kconfig b/net/tipc/Kconfig
+> index 18f62135e47b..2db479597c79 100644
+> --- a/net/tipc/Kconfig
+> +++ b/net/tipc/Kconfig
+> @@ -30,6 +30,7 @@ config TIPC_MEDIA_IB
+>  config TIPC_MEDIA_UDP
+>  	bool "IP/UDP media type support"
+>  	depends on TIPC
+> +	depends on IPV4
+>  	select NET_UDP_TUNNEL
+>  	default y
+>  	help
+> diff --git a/net/xfrm/Kconfig b/net/xfrm/Kconfig
+> index 4a62817a88f8..203188b05be4 100644
+> --- a/net/xfrm/Kconfig
+> +++ b/net/xfrm/Kconfig
+> @@ -4,7 +4,7 @@
+>  #
+>  config XFRM
+>  	bool
+> -	depends on INET
+> +	depends on INET && IPV4
+>  	select GRO_CELLS
+>  	select SKB_EXTENSIONS
+>  
+> @@ -13,6 +13,7 @@ config XFRM_OFFLOAD
+>  
+>  config XFRM_ALGO
+>  	tristate
+> +	depends on IPV4
+>  	select XFRM
+>  	select CRYPTO
+>  	select CRYPTO_AEAD
+> @@ -23,6 +24,7 @@ if INET
+>  config XFRM_USER
+>  	tristate "Transformation user configuration interface"
+>  	select XFRM_ALGO
+> +	depends on IPV4
+>  	help
+>  	  Support for Transformation(XFRM) user configuration interface
+>  	  like IPsec used by native Linux tools.
+> @@ -42,7 +44,7 @@ config XFRM_USER_COMPAT
+>  
+>  config XFRM_INTERFACE
+>  	tristate "Transformation virtual interface"
+> -	depends on XFRM && IPV6
+> +	depends on XFRM && IPV4 && IPV6
+>  	help
+>  	  This provides a virtual interface to route IPsec traffic.
+>  
+> @@ -83,6 +85,7 @@ config XFRM_STATISTICS
+>  # RFC 8221 lists as MUST be implemented.
+>  config XFRM_AH
+>  	tristate
+> +	depends on IPV4
+>  	select XFRM_ALGO
+>  	select CRYPTO
+>  	select CRYPTO_HMAC
+> @@ -92,6 +95,7 @@ config XFRM_AH
+>  # algorithms that RFC 8221 lists as MUST be implemented.
+>  config XFRM_ESP
+>  	tristate
+> +	depends on IPV4
+>  	select XFRM_ALGO
+>  	select CRYPTO
+>  	select CRYPTO_AES
+> @@ -105,12 +109,14 @@ config XFRM_ESP
+>  
+>  config XFRM_IPCOMP
+>  	tristate
+> +	depends on IPV4
+>  	select XFRM_ALGO
+>  	select CRYPTO
+>  	select CRYPTO_DEFLATE
+>  
+>  config NET_KEY
+>  	tristate "PF_KEY sockets (deprecated)"
+> +	depends on IPV4
+>  	select XFRM_ALGO
+>  	help
+>  	  PF_KEYv2 socket family, compatible to KAME ones.
+> diff --git a/security/smack/Kconfig b/security/smack/Kconfig
+> index 5a8dfad469c3..b4e6d0168bd1 100644
+> --- a/security/smack/Kconfig
+> +++ b/security/smack/Kconfig
+> @@ -3,6 +3,7 @@ config SECURITY_SMACK
+>  	bool "Simplified Mandatory Access Control Kernel Support"
+>  	depends on NET
+>  	depends on INET
+> +	depends on IPV4
+>  	depends on SECURITY
+>  	select NETLABEL
+>  	select SECURITY_NETWORK
 
-[Severity: Low]
-This isn't a bug, but net/sctp/ipv6.c now has two lease checks on the
-same label, and they are gated differently. sctp_v6_get_dst() still has:
-
-	if (inet6_test_bit(SNDFLOW, sk) &&
-	    (fl6->flowlabel & IPV6_FLOWLABEL_MASK)) {
-		...
-		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
-		if (IS_ERR(flowlabel))
-			goto out;
-
-With SNDFLOW set, the label is checked twice, and each check fails in a
-different way. The get_dst check leaves t->dst unset, which
-sctp_packet_transmit() counts as OUTNOROUTES. The new check calls
-kfree_skb() on each packet. With SNDFLOW clear, only the new check runs.
-
-Should the two checks be unified so the file applies one policy?
-
-> +		struct ip6_flowlabel *flowlabel;
-> +
-> +		flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
-
-[Severity: High]
-Can an unprivileged local user use this check to black-hole other users'
-SCTP/IPv6 associations?
-
-fl6_sock_lookup() only searches the calling socket's own ipv6_fl_list:
-
-include/net/ipv6.h:fl6_sock_lookup() {
-	if (static_branch_unlikely(&ipv6_flowlabel_exclusive.key) &&
-	    READ_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl))
-		return __fl6_sock_lookup(sk, label) ? : ERR_PTR(-ENOENT);
-	...
-}
-
-It doesn't check whether another socket actually holds the label
-exclusively.
-
-fl_create() sets the netns flag for any EXCL, PROCESS or USER share
-label, or any label with options. There is no capability check, and
-nothing clears the flag:
-
-net/ipv6/ip6_flowlabel.c:fl_create() {
-	...
-	if (fl_shared_exclusive(fl) || fl->opt) {
-		WRITE_ONCE(sock_net(sk)->ipv6.flowlabel_has_excl, 1);
-		static_branch_deferred_inc(&ipv6_flowlabel_exclusive);
-	}
-	...
-}
-
-So the sequence would be:
-
-1. A victim socket sets a label with SNDFLOW off and no lease. The label
-   comes either from SPP_IPV6_FLOWLABEL in sctp_apply_peer_addr_params()
-   or from sin6_flowinfo in sctp_assoc_add_peer().
-2. Any process in the same netns calls setsockopt(IPV6_FLOWLABEL_MGR,
-   IPV6_FL_A_GET | IPV6_FL_F_CREATE) on any label, with
-   flr_share = IPV6_FL_S_EXCL.
-3. Every INIT, DATA, SACK, HEARTBEAT and ABORT the victim sends is now
-   freed here. This includes associations that are already established.
-
-Before this patch, these associations worked with SNDFLOW off.
-
-This also rejects labels nobody has leased, including labels in the
-RFC 6437 stateless range. ipv6_flowlabel_get() refuses to lease those
-when flowlabel_state_ranges is set:
-
-	if (READ_ONCE(net->ipv6.sysctl.flowlabel_state_ranges) &&
-	    (freq->flr_label & IPV6_FLOWLABEL_STATELESS_FLAG))
-		return -ERANGE;
-
-An SCTP socket using such a label can therefore never pass this check.
-
-Would it be more precise to reject only labels that another socket
-actually holds exclusively?
-
-[Severity: Medium]
-Does this break associations moved to a new socket by accept() or
-peeloff, when the parent socket legitimately leased the label?
-
-sctp_clone_sock() starts the new socket with no leases:
-
-	newinet->ipv6_fl_list = NULL;
-
-sctp_sock_migrate()->sctp_assoc_migrate() then moves the association. It
-keeps asoc->flowlabel, t->flowlabel and the cached
-t->fl.u.ip6.flowlabel, so skb->sk here is the new socket.
-
-The parent created an exclusive lease, so flowlabel_has_excl and the
-static key are both set. fl6_sock_lookup(newsk, label) then returns
-ERR_PTR(-ENOENT) on every packet.
-
-For an IPV6_FL_S_EXCL label, the new socket has no way to recover.
-Requesting the same label through IPV6_FLOWLABEL_MGR fails with -EPERM
-in ipv6_flowlabel_get():
-
-	if (fl1->share == IPV6_FL_S_EXCL ||
-
-So this seems to drop the lease holder's own traffic. Before this patch,
-with SNDFLOW off, this case worked.
-
-> +		if (IS_ERR(flowlabel)) {
-> +			dst_release(dst);
-> +			kfree_skb(skb);
-> +			return -EINVAL;
-
-[Severity: Medium]
-The commit message says:
-
-    Release the clone and skb and fail with -EINVAL when
-    the lease lookup fails; release a successful lookup before sending.
-
-Does the -EINVAL reach anyone? The only caller of ->sctp_xmit() is
-sctp_packet_transmit(). It uses the return value only for
-dst_pending_confirm, and it always returns 0:
-
-net/sctp/output.c:sctp_packet_transmit() {
-	...
-	if (tp->af_specific->sctp_xmit(head, tp) >= 0 &&
-	    tp->dst_pending_confirm)
-		tp->dst_pending_confirm = 0;
-	...
-	return 0;
-}
-
-setsockopt(SPP_IPV6_FLOWLABEL), connect(), and sendmsg() with
-sin6_flowinfo all still succeed. The skbs are then freed here with
-SKB_DROP_REASON_NOT_SPECIFIED. INIT or DATA is retransmitted until
-max_init_attempts or pathmaxrxt runs out, and then the association
-aborts.
-
-IPv6 UDP and raw sockets reject the same case synchronously at sendmsg
-time.
-
-Could the commit message describe this silent drop? It could also
-mention that established associations can start failing once an
-exclusive label exists in the netns. The testing notes only cover the
-case where no exclusive lease exists.
-
-The enforcement lasts only while some exclusive or option-carrying label
-exists on the system, because fl_free() drops the deferred static key.
-
-The existing SNDFLOW-gated check in sctp_v6_get_dst() also fails
-silently. This patch extends that silent failure to the default case
-where SNDFLOW is off.
-
-> +		}
-> +		fl6_sock_release(flowlabel);
-> +	}
-> +
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214161645.951042-1-foresthhys%40163.com
