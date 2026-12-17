@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445733;
-	b=2ESPhrxCB3VHfienLGXCWS+tiGasxuss0icKAqhsSWyhOU+JpB1j80qy8Nb22SzJGalq
-	 To0NZ0G4y6Ui5vo3ENcT6BH+brx/oOjKv00rkNaXKiR7kX9pDwJuJOIIJI8obqPbslVNH
-	 yGeDU3g3bZbJlCUUkcj6dZ1tzi0bhP/E1PSgyneTW75utZWj9ZNXqeCWQdJQsJM2Nq8y0
-	 2cQndx+0PWg4LY3ER1xQx8rSlFvu04FIS+9gAyPJsLlUqJQKNIbdxpEi2x5XafZqouxjq
-	 R9rMOnpKjqcaPBYVQfq+edM4XrH/mJXP3af/b7Kt10M6TrvMDe2K6NU3ofZBxA2UL4Q==
+	t=1797470024;
+	b=f4eBbrOsZYib71fqHJV1Sg6yMlYIvBhvS0EMD++cH5R+jCvSaG+UF1Svt3nuAtVi9fS2
+	 s6lOc/KbzdGuOzCLBORnbeD82j9mOVLBfE2FZfi20n2lGmfebP3jbODEAAvcoqBKfSJzq
+	 nR/FQinVDWOk0jIjtxjoD0E66WYr3cUFacUlodl78eLogoZ1oZ1uM7Zs4XDsJhD1FS4pK
+	 hpu1XDLjKxKGlOptVILq0TxgKepJinRv+pkdfDtUOXNAkH6NkZsy+9JSVkTE6MUiDMIMt
+	 LBz7k/aINc1Q7stsbs1sRllthBwnpRYTxwzNeLwcprss46u87fjVj16QNYZzr3v6IkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797470024;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=335KlV50zTkfRGdhZnej23GGKC1rp7+WoqXqsc3WzDc=;
-	b=SbwnF80tTBfAsUOOrNuFfhQEpoSyHYZF6syJvlcXGwGakEFWYYedrU6TA5DXBKXqx+dB
-	 /Bipv7sd7drxVC3Pz74H/DZsJYA+hfrltbgPE1pZwj9AQqh25Jy23RkaBpOHJuVcUpBR2
-	 lVPiUwbJdNaESAWELp3Q/OvRL8ctDNParsFnkk/6yI2Um64OFJF/2USOcDoJ2ylnWxfLR
-	 u8Cvqfc/UxKgGu28njVMJz6dCueoiGUqfoWo/3o+Q3N/yagIPxlQhQKCuNeb4xxMlnk0e
-	 lVxE1tfPPwjvTXORHlys7mBGMhdfzFWMaPH80AHpV3JZIhIihEPBMxQfCe2mV3jlsKQ==
+	bh=ufOKnyGRVCieYYiqqzZWpu0/MFo9OWohbAXs/TimXfw=;
+	b=Ap7vRbp21R65w9RXQpDgE6PP6r5pwHZKJYXKN8U80IpEmE/gLxVJamVjaQ3xrnVKZT/Z
+	 eI6BqqVX4BKvj4ZNfiWNiAMfMHYMN8q1nuOqZSUgFiUdSek/fLmlFSSDsSTslNWah+x/0
+	 foc2Dgu/4JQ6+jaIrzDrr3cBMUJi5dd640kcqrbgJMQzBHkS68/L4XWzuDOIQIwkNbzBd
+	 cH/g+mGx0egErQW2AqmtQw0F6lNfsRdqyBgz3QcB9yZCXo9XaDkUDulAOn+0xNonn7w4G
+	 73nvURggNyb2ccmMJbDXPB4Bw8QS495reC4cdK/Bv4rOCAkxzZFGDGX2OUg03s8UpqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ikotaslabs.com;
-	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=glxclHgU;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ67ppfB;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C979606A31D
-	for <linux-sctp@vger.kernel.org>; Wed, 16 Dec 2026 18:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C979606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81863606A31D
+	for <linux-sctp@vger.kernel.org>; Thu, 17 Dec 2026 01:13:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81863606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=glxclHgU
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso4144718eec.0
-        for <linux-sctp@vger.kernel.org>; Wed, 16 Dec 2026 10:28:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ67ppfB
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f402a8ae66so291895ad.2
+        for <linux-sctp@vger.kernel.org>; Wed, 16 Dec 2026 17:13:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1797445730; x=1798050530; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797470024; x=1798074824; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=335KlV50zTkfRGdhZnej23GGKC1rp7+WoqXqsc3WzDc=;
-        b=glxclHgULCrxyEyJz9t4Ar4oFVzofMJ5Po1nPCN2dUmfHNBjUzeD1esi9PyvSscbji
-         cPMn+4ZTJbQzsaro+pEdOGqIp15j98MEGoMvrDMZMPgM+6WVEBYXqRXtezf5neESTdCT
-         9wFVJtSSzJD0t74ACK7nXcZ+8/FdV2mTI/hgR0c7WdOWjSFs5uSFtqbmrVWQAPBs6BTR
-         T+PSPGnBDGdRa3iC175ckF0ebAnd6IQ3vUNPwjY+9pjaAZBZZJ1+iV2rxTmtf9zuCzKq
-         xRVFXptnCcgUSjdIgg3Sa05hgw8MuWkejb3PkFFnYNtAdTs5VTJaYGfjnaf1DoTZ40va
-         Pb/A==
+        bh=ufOKnyGRVCieYYiqqzZWpu0/MFo9OWohbAXs/TimXfw=;
+        b=FZ67ppfBBXsk9GOD+OzenV96m5qgeWDuufYMSsaVubM2oJKspnN2JasLegfGlqYVhw
+         MOgTzhR1CJD1xHhHllwkfTeelt1coCVEUB2PNh9mwHvWC1+u7gP7qhzEKr1gACs6ZOvv
+         2BWxI5YxE0f94ahW4pjaVjW1E/cd8xOv0ymhRl1dI+S/0z7UC6x+f7YASrsd7larOXfd
+         fsKtlgtLEckfVt3BRSZlpyItYFTNkWp82mQ2fWWls/Pek960xp0gjPHWFhssMUt8TfDc
+         PuhfoTP9+dYxDskjigATk7lEjmzRhNL/GhKdiW//4LMQsJcuCyWj58sopxt5PvuqyGRV
+         cOZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445730; x=1798050530;
+        d=1e100.net; s=20260707; t=1797470024; x=1798074824;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=335KlV50zTkfRGdhZnej23GGKC1rp7+WoqXqsc3WzDc=;
-        b=FCjCTBl487hhLDQLOuaUX31yK6pbtjcSUCTHJ2Jf2+53HQRFAwiPTY5JfJtOVXZcZf
-         sQIS2gWjs42j4Cn8p21YB6Uo7fz6p9cwyZqD0YQIq8YkGDZsIhL+eiC0xFWmLG3qGgL/
-         Gr+o6PVXg3MoYPC2Qlcp7oJ3ROxB+bxqfGI44JwJFs51QWkQxjytMDLP67jr9w/aMxQp
-         m38gPoIK0l/LAECTddd06lWsEixsOwXZ8IL3wrzL2LuwmvNdqkgrRLu7zxz2uHIPRjML
-         mNnN+55jmgO4ByB7JIjUEXuN1NQzGcZj1/6HKcwspv51mL73+gLobp50UEXmyF9oRTvq
-         dNiA==
-X-Gm-Message-State: AB4q+uG6FJg2dksSqAXVWfog7vtYrsjsixqkbqj7B+HPCds66pkkuZiL
-	2EVEqWcD8qTAMKKq6e/65FWAvNqlgAwBBUQJu13ZxUACRqtKB8Z4HdLz6W+ZBXfp8Iri
-X-Gm-Gg: AZFdTZetmj86IurCb6hu1U3R5uzfN/J2NHNLCbjaKj+m7tNkkvMVgo24r26BlfuNk6l
-	BDu0+/s+3BceEw4Ld5gg3Y3b7HIcTDBnTLoiOh0s9dh50tj3+Y14T/AskAiVaPIi+KM0JH+nwMZ
-	oO1Osks58OP1fUANw5whMDq4HMLQbK7SkFUbsgC1mc6OtSAoIpMpBIo1NNyvTDEd76fV9/tU4DQ
-	HEdFpLN3wqGHcne9GcB/CMDRSpz/V6KT6TfjQH5sI/vc5qVpjQJweWIDluVUrzQAHCLUsjv1X1C
-	N6q5Rot2V9we7Kv6Mdx7uYch+2jEONatYmwfJf7hAikgxw0VtSsqA4eoeyj1f3TcwF8lwEbIoK4
-	hvdYdzyx83By+qn3+tqY1dfAY9oJK37hnK1wt83HHOx3nXSL6P4aAcqHOWPIzK2azbE52+KrW5e
-	r9xCV1Ci2J18FJY+o9Xvy3fZXvU/YZgWJZXuGK+n7nHpEfVMaV1UUylK6A0PhBWIVaGpi/CuFb/
-	tMSc4fSNMR7X1SUzvbsEWoxADMZlW/HtHDJBJkCzBFnTA4hOdGhF4Nxwv1o/aCh6++gC+ptxDiJ
-	/9ou8cyo27ToPFAZcWgGlgg3RJelrizg9IC4rcVtoMRx+PA26trEoSXq0cshWBZE45HXuDm4PsA
-	grdRbd/NbHPwsBcHaq7avgcK5KZA4EIX2SwHEP6qbESMLAX5541xHfH1KZzLI3XG+iYgHegIELh
-	AIPoPUzh+54so913jBh+9AVZ4N9V+cJ4Dg486GkZc=
-X-Received: by 2002:a05:7300:238e:b0:387:4726:abb3 with SMTP id 5a478bee46e88-38a543485edmr3977688eec.29.1797445729524;
-        Wed, 16 Dec 2026 10:28:49 -0800 (PST)
-Received: from gx81.tail3ecf1.ts.net ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm3919883eec.2.2026.12.16.10.28.47
+        bh=ufOKnyGRVCieYYiqqzZWpu0/MFo9OWohbAXs/TimXfw=;
+        b=AxzsFJT/huvp5+8ui1PRvDpu9ZybGqR5E37zkxv3p6b6JaaiIloKV2r9y/V2hPsB8L
+         Rc2xpXANQuvUVgqmJIrxujrd9z0ll4PvP29iaYa5rS8Kq5hKccilQh0QHRmvvlaOVn/k
+         2iasOtDoti3AYDW2moQL6Ni32nkZrMBqhOg+y25XSFxk6oHC0WJR3B+fLnM8Xij2o0GB
+         hh/K7BHYXITO2J7DQUuuRIA6Z6wmr3na+M+VQrkoNGsrn/BIzHsu99r2VSQYuNMzIHcR
+         q0oHir3J4ozXe07Eq6ZUAUjm/cxbN4momeysCZHWjq69nKzhZUZQtS07qn2B5Q377g5r
+         E8Vw==
+X-Gm-Message-State: AB4q+uEOwN/Q7gbyvlq+PZyrsnVlbQJ0WhP5Fp+wfUmDc7Mfa8Z5W/c+
+	S+LefikWp58lAS9LeoKeqF0wFozFLBye898MKLq5glOPrIk4zf9XGew6
+X-Gm-Gg: AZFdTZd2UKTZeLEfB8N3cyCHYm7aJHyU35L4dF5a6Xq/8/eoujl4NNTBpPjRo/mHYwf
+	K3nFXNBHzxZtI+4MQg3QHxG32iF7cfc3kOnyf6xbF9e8r24mk6GCasTwYJK1xGwEoUBMWy+eZks
+	PtCyBvTWm/WeuU1A9AfzV8vGs6Ue9H1M53XkK53gTIrqSVFX6kQvIOkhxA6mzRS21KBo1Pic1wT
+	gwT1ElWvzJ+c+XkHDaSvxqUyx6YB2ybFqcMBdESE7wx1Ipnq1Fe66pkJKZf8+QwCaNTDqJSOZgj
+	658p8biSNKyYTOFR1JZmGlzGuM3McrGufLixb2uBVJMeVUKQU2vP7C6bLoc8mQtcX+GrjhwFVYF
+	sud52vKBDXbOw3h+rUaoTIvYK04x3k8ggKskZGXUWQLyY0a7RbwtCyc8nuHQRbqWSh5HDVxq1Ph
+	kTe9g5EB5dcVPxZVoESNT3Il46aowaoaCeMBAU+FnyUXc1RPDgNvxRlVVYsiD+ZjN//5uycSTmW
+	6zvSEPo4e4gcZp49fZv+4F7emc9TgkaQxVfX68pXRZsKUoZFnt7ajKlqedHwIfxcOl83/26sUzR
+	1C3qeZUTYfcDgmpmDtM3bNr5nIyVEdkkTsXsNrFWmrblC9Lf13IpR572UgiSSjspJEu9qoRlytr
+	Vrr/LgF2G6jUGiFWaHkDSIXDwDM15PcqX5TRxO0DNhLtPlja9KiQMr+i2
+X-Received: by 2002:a17:90b:52cf:b0:3b8:adae:e1d2 with SMTP id 98e67ed59e1d1-3b970165039mr87647a91.4.1797470023891;
+        Wed, 16 Dec 2026 17:13:43 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4c75sm15402698a91.9.2026.12.16.17.13.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:28:49 -0800 (PST)
-From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-To: marcelo.leitner@gmail.com,
-	lucien.xin@gmail.com
+        Wed, 16 Dec 2026 17:13:43 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
 Cc: linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Subject: [PATCH net v3] sctp: preserve linked associations on send errors
-Date: Thu, 17 Dec 2026 03:28:43 +0900
-Message-ID: <20261216182843.515742-1-ryosuke@ikotaslabs.com>
-X-Mailer: git-send-email 2.56.1
+	netdev@vger.kernel.org
+Subject: [PATCH net] sctp: ignore a late T1-cookie timer in COOKIE_WAIT
+Date: Thu, 17 Dec 2026 10:13:28 +0900
+Message-ID: <20261217011328.103012-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -103,85 +102,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An addressed send can create an implicit association and then drop
-the socket lock in sctp_wait_for_sndbuf(). Another sender can find
-the association through the transport hash and establish it. If the
-creating send times out, sctp_sendmsg() frees the association and
-the other sender loses its connection. Holding a reference keeps
-the object allocated but does not prevent this teardown.
+A Stale Cookie ERROR received in COOKIE_ECHOED makes
+sctp_sf_do_5_2_6_stale() stop the T1-cookie timer and move the
+association back to COOKIE_WAIT. The timer is stopped with
+timer_delete(), which does not wait for a callback that is already
+running. If the timer has expired on another CPU and
+sctp_generate_timeout_event() is waiting for the socket lock held by
+the receive path, it gets the lock after the state change and runs the
+state machine with SCTP_EVENT_TIMEOUT_T1_COOKIE in COOKIE_WAIT. The
+state table has sctp_sf_bug() for that pair, so sctp_do_sm() calls
+BUG() in timer softirq context:
 
-Check whether the association is linked to the endpoint instead of
-inferring this from the error code. On error, free a new association
-only if this socket still owns it, it is alive and its list node is
-empty.
+  sctp: bug in state 1, event_type 2, event_id 1
+  kernel BUG at net/sctp/sm_sideeffect.c:1260!
 
-The association state alone is insufficient. If building INIT fails,
-the association can reach COOKIE_WAIT without being linked. Conversely,
-a linked association can return to CLOSED when T1-init expires.
+Apart from the unused TIMEOUT_NONE row, this is the only sctp_sf_bug()
+entry left in the timeout table. A late T1-cookie timer is already
+ignored in CLOSED and in every state after COOKIE_ECHOED, and a late
+T1-init timer is ignored in COOKIE_ECHOED. Ignore a late T1-cookie
+timer in COOKIE_WAIT as well.
 
-A single send that fails with -EFAULT after registration can now
-leave the association alive. If both sends wait for buffer space
-before registration, the creating send can still free the association
-and the other send can still fail with -ESRCH.
+This was found with the help of an AI coding assistant. I reproduced
+the BUG() on unmodified x86_64 kernels in QEMU, with a reproducer that
+I can share privately. With this patch applied the reproducer no
+longer triggers it.
 
-On IPv4 loopback, the established association survived the creating
-send's timeout in six of six runs with the fix and none of six without
-it. The IPv4 and IPv6 SCTP VRF selftests passed on x86-64 with KASAN
-and lockdep enabled.
-
-Fixes: 4f0087812648 ("sctp: apply rhashtable api to send/recv path")
-Suggested-by: Xin Long <lucien.xin@gmail.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
 ---
-v3:
-  - Check endpoint list membership in sctp_sendmsg() in place of
-    the CLOSED test. Update the comment and put the two-waiter
-    limitation in the commit message.
-  - Sashiko flagged two regressions in v2. I reproduced both and
-    tested v3. After an oversized INIT failed with ENOMEM, rebinding
-    the port after close succeeded in 3/3 runs on v3 and 0/3 on v2.
-    With listen() during an interleaved handshake followed by T1-init
-    expiry, the next incoming connection succeeded in 3/3 runs on v3
-    and 0/3 on v2.
+ net/sctp/sm_statetable.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v2:
-  - Limit the change to sctp_sendmsg() as suggested by Xin Long.
+diff --git a/net/sctp/sm_statetable.c b/net/sctp/sm_statetable.c
+index 1816a4410..618b46274 100644
+--- a/net/sctp/sm_statetable.c
++++ b/net/sctp/sm_statetable.c
+@@ -781,7 +781,7 @@ other_event_table[SCTP_NUM_OTHER_TYPES][SCTP_STATE_NUM_STATES] = {
+ 	/* SCTP_STATE_CLOSED */ \
+ 	TYPE_SCTP_FUNC(sctp_sf_timer_ignore), \
+ 	/* SCTP_STATE_COOKIE_WAIT */ \
+-	TYPE_SCTP_FUNC(sctp_sf_bug), \
++	TYPE_SCTP_FUNC(sctp_sf_timer_ignore), \
+ 	/* SCTP_STATE_COOKIE_ECHOED */ \
+ 	TYPE_SCTP_FUNC(sctp_sf_t1_cookie_timer_expire), \
+ 	/* SCTP_STATE_ESTABLISHED */ \
+-- 
+2.47.3
 
-v2: https://lore.kernel.org/netdev/20261215163547.1009512-1-ryosuke@ikotaslabs.com/
-v1: https://lore.kernel.org/netdev/20261207195516.1108605-1-ryosuke@ikotaslabs.com/
-
-Codex helped identify the original race, implement the change and
-test it in local VMs. Codex, Claude and Gemini assisted with drafting
-based on the diff, review and test results.
-
- net/sctp/socket.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index e97eb78e2..c807c5b09 100644
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -2066,9 +2066,9 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
- 
- 			asoc = transport->asoc;
- 			new = true;
--			/* sctp_sendmsg_to_asoc() may release the socket lock,
--			 * and the new asoc can be peeled off meanwhile.  Hold
--			 * it, and free it on error only if sk still owns it.
-+			/* sctp_sendmsg_to_asoc() may drop the socket lock.
-+			 * Hold the asoc across the call. Another sender may
-+			 * have added it to the endpoint in the meantime.
- 			 */
- 			sctp_association_hold(asoc);
- 		}
-@@ -2093,7 +2093,8 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
- 	/* Send msg to the asoc */
- 	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
- 	if (new) {
--		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
-+		if (err < 0 && asoc->base.sk == sk && !asoc->base.dead &&
-+		    list_empty(&asoc->asocs))
- 			sctp_association_free(asoc);
- 		sctp_association_put(asoc);
- 	}
