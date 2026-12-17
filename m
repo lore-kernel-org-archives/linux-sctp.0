@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477130;
-	b=LY+7OJKEsFwanNP6xz511malgV1aLZjyX/qgmJSUZPESkCFwXWGzrj9QCYbZ7Zs+NK6n
-	 52g6t/tw8UIRe0HzmEI3iL4V3ZozJ2BIVKSEb/s0oqOigGAC2unZaVdm5IBoxG9TSRqJY
-	 msi2gPGd4e8Bnok2mvwciJLbANl9W6vfwCHrGPLh4FQ+tJk/GPkXvwilsrASkgHATY/qp
-	 y6HoNRZ3fFf/WdOp+OhICPYsKupnO1g8ESp9PCKcyiCTEPX4qJKRy2NTago8H5/34bE6s
-	 HmK5V5cOvPH6IJQkdAOjBcRK3L4FxqHP4Jyy96h80rb9+yTi1PsElF/lUGfdBgwu5jA==
+	t=1797477126;
+	b=f700HURMKz8OVG9Gs0xpM+7QDIYZDSSaBY5TDCvPaHSk3a1WuYVZ8DG6ALBNfZvu09p/
+	 UJecSlaQQdZbhwC1KHuHetUSKqUPSXYckwjSFvVSupL5LGQBuX+1NNXcw+ZtGn6BDdajy
+	 g8YzNZDyl5L4WacP5wzSh77buTn6htq7kKVD+Gb9eowxhX169B1JQ+xy5Zu9uWXztQmGE
+	 Da7pxzscT19D1WmI4xizeChdaFSPfZPdB4eJtQGe3MU2sCYgSYg64Vz+R86yKXGW8fss9
+	 7ib+0Dnu6CaxVcjvuT0x6iYkvhe/HV97lA7SABVctoYLqfZ5P8alpoKBEj5DR8s89/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477126;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UaUsYkxZfuvLErVtjhmuOW2rvdQ19rF26prOjEv+nWA=;
-	b=y6bUFjJViNX9Kpm2bc8/c4Cx5D6RNzYY0/6I/Dog00bhF4LIpb2Tl9RT1YKIeE/5LCv5
-	 dVILiMNV/DYOWLmts4BFwZbzLbW0vA9AL1Egytq+4yR3VH+UvhALVZGmxlghowBrAKOB9
-	 NIy5wervbBTOsu6vnub2rdJVP+0cLOn/X4C91lPYp368yIFIQCdKC16Drbdy8WTH7w3gL
-	 2gKCATchFxMJtyGhWtTETjCAfPfIlLmQ7nBaZOKCUhXevi2e1U0jvNtIRd5JMC3+uWq5G
-	 jspv84zfBVy7oqZ/tGDZXd5EHYy+P1nid3mrhVg0fsXjWSTGfjOxG6A6Nw5S6QhWZXg==
+	bh=2yfJvT6gUTjHwN7TaU6YUJIQgPCck1GoQOss1Z5nzV8=;
+	b=nTJJIytKghVvXO8XkMrCK4wWcp2IW4lb0lHqhcYrlWEe7JYBzus5h9EXT0unCuGUM/5L
+	 ZiGvd+MBC3OUbgioCx0Q3cMPPoObJ2Ua+BOvsafzrLN0cOCCjjCxT5NBAM4ofqo5sBwiq
+	 uORKp4aBKNfr9eaupIWIDz/GGwDhg0H3zKjO1mIBjq1oYZzyLjs/d9H2dZ+PRAq5fMpqV
+	 gLZd6RaRthxiihA0ak+j5ig3GVMHOLv1T2l0uWs85OnyCOMlZ+sAPz6qT45WyXqCmfz/n
+	 VocWQC1wmsUHC3kY87LyuT8+i6ASD41mFyikV78Rh2eMg+292ZQPf3Bbjaq2tt7MvQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRxyQmgH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9HctbX9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA60606A32A;
-	Thu, 17 Dec 2026 03:12:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C325606A68B;
+	Thu, 17 Dec 2026 03:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRxyQmgH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885561F01564;
-	Thu, 17 Dec 2026 03:12:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9HctbX9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751AB1F01566;
+	Thu, 17 Dec 2026 03:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477130;
-	bh=UaUsYkxZfuvLErVtjhmuOW2rvdQ19rF26prOjEv+nWA=;
+	s=k20260515; t=1797477126;
+	bh=2yfJvT6gUTjHwN7TaU6YUJIQgPCck1GoQOss1Z5nzV8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oRxyQmgHRAf4evhf0FzsXrcbF8+JjTbS2AbZxYbok/78nTSk5UbNeKgLnBPlQUmcU
-	 HOtrd8GcjgDbu0JVGq4rbCVe3ybLqGiR4teCXDeCn/7QAIxnhfQM3NJUfCP+7Ccy4Y
-	 0N/QiPoOTyOX/97rFmeUd25McCF09kE3zp4cx+oT1OX0ydiFNQC+zuzVTzok/OywQn
-	 qdjhjROgKSdzQvYahatqkBoJMNvDLMGXQpb5KtACYU8mY95hPuM4QOJb192K7NiPgC
-	 bZ9f1ghwBv/49r254fJIit2xGpyHPV7WkKMnrhnZ7mzLkV8p0HT3V+oF3u48n7yLae
-	 LLrM+2xPFKLmg==
-Subject: Re: [PATCH net 9/9] selftests: net: sctp: feed the receiver exact
- chunk sequences
+	b=K9HctbX94A0W2e07z3JVTAvl6jyErni+sPXlEM5hu5utDPU0S6aR3SlCQD0f2Qld/
+	 uDTY2XvP7QLcG7ijqSYroy0sgFHRU1GPmxHmnTFi/x+8PmCDn2BO+1GqqbSnlguq+o
+	 edeC16KqdaCt0VAKGbXlzMvvzzXk5fKZTr91xDSiFEEq+CqB3QWxF0E+XBiNP3as/0
+	 qhnBBYwV6wN5dCaW/HhRvMIvmh2rrFume60Uo18IFL8Uv/sXV2Ew8IlG81LWbWg5mc
+	 9DfRH33olrkRoWfgXN8Ic6/ZkFDXT8abty+lnyT8HDaFDtVZJlgdMJQWjF8eNdyQwS
+	 l6o1aY7jRlTeA==
+Subject:
+ Re: [PATCH net 5/9] sctp: only abort the partial delivery a FORWARD TSN skips
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,10 +49,10 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 03:12:09 +0000
-Message-ID: <179747712908.3147.9691396540671715078@kernel.org>
-In-Reply-To: <20261213211121.1036527-10-austin.linux@gmail.com>
-References: <20261213211121.1036527-10-austin.linux@gmail.com>
+Date: Thu, 17 Dec 2026 03:12:05 +0000
+Message-ID: <179747712505.3147.11634876844861292134@kernel.org>
+In-Reply-To: <20261213211121.1036527-6-austin.linux@gmail.com>
+References: <20261213211121.1036527-6-austin.linux@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,275 +77,183 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] sctp_inject never ends the SCTP association it sets up.
-- [Low] In tools/testing/selftests/net/sctp_inject.c, the
-  late_unordered_idata case feeds the receiver an input that a sender…
-- [Low] The comment above test_late_ordered_data in sctp_inject.sh (lines
-  85-87) says a late fragment of a skipped message "must be dropped:…
-- [Low] The comment on the unordered_skip_expires case in sctp_inject.c
-  says the unordered skip is forgotten once the stream is 2^30 messages…
-- [Low] drain() in sctp_inject.c (lines 481-482) prints "partial delivery
-  aborted on stream %u" with sn_pdapi_event.pdapi_stream.
+- [Medium] A FORWARD TSN can keep a live partial delivery (PD) running.
+- [Medium] sctp: sctp_report_fwdtsn() misses FORWARD TSN stopping before
+  pd_last_tsn
 
 --
 
-selftests: net: sctp: feed the receiver exact chunk sequences
+sctp: only abort the partial delivery a FORWARD TSN skips
 
-This adds sctp_inject, a scripted SCTP peer. It does the handshake over
-AF_PACKET on a veth, then sends exact DATA, I-DATA, FORWARD TSN and
-I-FORWARD-TSN chunk sequences at a kernel SCTP receiver. The cases cover
-late fragments of skipped messages, FORWARD TSNs beside or skipping a
-partial delivery, and when partial delivery of DATA starts and ends.
+With this patch, a FORWARD TSN no longer always aborts partial delivery.
+The patch records which message is in partial delivery and the TSN of
+the last fragment handed over. sctp_report_fwdtsn() now aborts only when
+the new cumulative TSN reaches that fragment, and sctp_ulpq_skip() aborts
+when the ordered PD message is skipped by stream and SSN.
 
-> diff --git a/tools/testing/selftests/net/sctp_inject.c b/tools/testing/selftests/net/sctp_inject.c
-> new file mode 100644
-> index 0000000000000..bfc5109d31296
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/sctp_inject.c
-> @@ -0,0 +1,734 @@
-
-[ ... ]
-
-> +	/* Late fragments of a skipped unordered message must be dropped,
-> +	 * not start a partial delivery that the next message joins.
+> diff --git a/net/sctp/stream_interleave.c b/net/sctp/stream_interleave.c
+> index 190615f766742..49d5805e245ed 100644
+> --- a/net/sctp/stream_interleave.c
+> +++ b/net/sctp/stream_interleave.c
+> @@ -1257,8 +1257,13 @@ static void sctp_report_fwdtsn(struct sctp_ulpq *ulpq, __u32 ftsn)
+>  	sctp_tsnmap_skip(&ulpq->asoc->peer.tsn_map, ftsn);
+>  	/* purge the fragmentation queue */
+>  	sctp_ulpq_reasm_flushtsn(ulpq, ftsn);
+> -	/* Abort any in progress partial delivery. */
+> -	sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
+> +	/* Only if this skips the message in partial delivery.  ftsn only
+> +	 * moves over abandoned TSNs, so reaching a fragment handed over is
+> +	 * enough: a sender may have freed the rest without TSNs.
+> +	 * sctp_ulpq_skip() catches the message being named past ftsn.
 > +	 */
-> +	{ .name = "late_unordered_idata", .intl = true,
-> +	  .steps = { S_IDATA(0, F_U | F_B, 1, 0, 0, FRAG),
-> +		     S_IFWD(0, 1, 1, 0),
-> +		     S_IDATA(2, F_U | F_B, 1, 0, 0, FRAG),
-> +		     S_IDATA(3, F_U, 1, 0, 1, FRAG),
-> +		     S_IDATA(1, F_U | F_B | F_E, 1, 1, 0, LAST) },
-> +	  .reads = { FRAG, -LAST }, .pd_aborts = 1 },
-
-[Severity: Low]
-Can a sender that follows the spec produce the third step here?
-
-S_IDATA(2, F_U | F_B, 1, 0, 0, FRAG) is a second first fragment for
-unordered MID 0 on stream 1. That message already started with its first
-fragment at TSN 0.
-
-A message has exactly one first fragment, and it carries the lowest TSN of
-the message. The sender assigns these in fragment order:
-
-net/sctp/stream_interleave.c:sctp_chunk_assign_mid() {
-    ...
-		if (lchunk->chunk_hdr->flags & SCTP_DATA_FIRST_FRAG)
-			hdr->ppid = lchunk->sinfo.sinfo_ppid;
-		else
-			hdr->fsn = htonl(cfsn++);
-    ...
-}
-
-An I-FORWARD-TSN only names messages that have an abandoned TSN at or below
-its new cumulative TSN. So a late first fragment of a skipped message can't
-show up above that cumulative TSN.
-
-The commit message describes the cases as orders "which a real sender and
-a lossy link only produce by chance". The fourth step (TSN 3, FSN 1) is a
-realistic late fragment.
-
-The third step is the one that backs "not start a partial delivery that the
-next message joins". It is a duplicate first fragment, not a reordering.
-
-Could this step either be described as a robustness check against a
-misbehaving peer, or be changed to a middle fragment (for example FSN 1 at
-TSN 2 and FSN 2 at TSN 3)?
-
-> +	/* A skipped unordered MID can be sent again 2^32 messages later,
-> +	 * so the skip is forgotten once the stream is 2^30 messages past
-> +	 * it, the shortest distance that does so.  MID 0 is then delivered,
-> +	 * not dropped as a late fragment.
-> +	 */
-> +	{ .name = "unordered_skip_expires", .intl = true,
-> +	  .steps = { S_IFWD(0, 1, 1, 0),
-> +		     S_IDATA(1, F_U | F_B | F_E, 1, 1U << 30, 0, LAST),
-> +		     S_IDATA(2, F_U | F_B | F_E, 1, 0, 0, LAST) },
-> +	  .reads = { -LAST, -LAST } },
-
-[Severity: Low]
-Does this case test the lower edge of the window that the comment
-describes?
-
-It shows that the skip is gone at a distance of exactly 2^30. Nothing
-checks that the skip is still remembered at any distance from 1 to
-2^30 - 1. The kernel side is:
-
-net/sctp/stream_interleave.c:sctp_skipped_idata() {
-    ...
-		if (mid - sin->skip_mid_uo - (1U << 30) < (1U << 30)) {
-			sin->skip_valid_uo = 0;
-			return false;
-		}
-    ...
-}
-
-Suppose that window shrank, for example so the skip is forgotten on the
-first unordered MID other than skip_mid_uo. Both unordered_skip_expires and
-late_unordered_idata would still pass.
-
-late_unordered_idata sends its only other MID (MID 1 at TSN 1) after the
-late MID 0 fragments. So no unordered traffic arrives between the skip and
-the late fragments.
-
-The commit message also says the cases cover "how long the skip is
-remembered". Would adding a step with an intermediate unordered MID,
-before a late fragment of the skipped one, cover that?
-
-[ ... ]
-
-> +/* Read everything the receiver has, then note what it sent the peer. */
-> +static void drain(int rfd, struct reads *r)
-> +{
-
-[ ... ]
-
-> +		if (msg.msg_flags & MSG_NOTIFICATION) {
-> +			union sctp_notification *sn = (void *)buf;
-> +
-> +			if (sn->sn_header.sn_type ==
-> +			    SCTP_PARTIAL_DELIVERY_EVENT) {
-> +				printf("partial delivery aborted on stream %u\n",
-> +				       sn->sn_pdapi_event.pdapi_stream);
-> +				r->pd_aborts++;
-> +			}
-> +			continue;
-> +		}
-
-[Severity: Low]
-Is the stream printed here right for the DATA cases?
-
-For associations without interleaving, the notification is always built
-with stream 0:
-
-net/sctp/ulpqueue.c:sctp_ulpq_abort_pd() {
-    ...
-		ev = sctp_ulpevent_make_pdapi(ulpq->asoc,
-					      SCTP_PARTIAL_DELIVERY_ABORTED,
-					      0, 0, 0, gfp);
-    ...
-}
-
-The following cases all run partial delivery on stream 1, yet they log
-"partial delivery aborted on stream 0":
-
-  late_ordered_data
-  fwdtsn_skips_unordered_pd
-  fwdtsn_reaches_unordered_pd
-  fwdtsn_skips_ordered_pd
-  fwdtsn_names_ordered_pd
-
-The hard-coded 0 in sctp_ulpq_abort_pd() predates this patch, but the
-message here is new.
-
-Also, every SCTP_PARTIAL_DELIVERY_EVENT is counted as an abort, and
-neither pdapi_stream nor pdapi_indication is checked.
-
-In the I-DATA cases, sctp_intl_stream_abort_pd() does pass the real sid.
-Should those cases check that the abort is for the expected stream?
-
-[ ... ]
-
-> +int main(int argc, char **argv)
-> +{
-
-[ ... ]
-
-> +	ok = check_reads(&r);
-> +	if (aborts)
-> +		ok = false;
-> +	if (r.pd_aborts != t->pd_aborts) {
-> +		printf("%d partial delivery aborts, expected %d\n",
-> +		       r.pd_aborts, t->pd_aborts);
-> +		ok = false;
-> +	}
-> +	return ok ? KSFT_PASS : KSFT_FAIL;
-> +}
+> +	if (TSN_lte(ulpq->pd_last_tsn, ftsn))
+> +		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
+>  }
 
 [Severity: Medium]
-After each passing case, does this leave the association, its socket and
-SRV_NS alive for several minutes?
+sctp_ulpq_retrieve_partial() calls sctp_ulpq_pd_track() on every step,
+so ulpq->pd_last_tsn moves forward each time another run of fragments
+is handed over. The check here only fires when ftsn reaches the newest
+of those fragments.
 
-main() returns while the association is still ESTABLISHED. rfd has no
-SO_LINGER with a zero linger time, and the scripted peer never sends an
-ABORT. On exit, sctp_close() only aborts in these cases:
+The comment above says that reaching a fragment handed over is enough.
+However, a FORWARD TSN whose new cumulative TSN lands on an earlier
+handed-over fragment of the same message does not match this check.
 
-net/sctp/socket.c:sctp_close() {
-    ...
-		if (data_was_unread || !skb_queue_empty(&asoc->ulpq.lobby) ||
-		    !skb_queue_empty(&asoc->ulpq.reasm) ||
-		    !skb_queue_empty(&asoc->ulpq.reasm_uo) ||
-		    (sock_flag(sk, SOCK_LINGER) && !sk->sk_lingertime)) {
-			...
-			sctp_primitive_ABORT(net, asoc, chunk);
-		} else
-			sctp_primitive_SHUTDOWN(net, asoc, NULL);
-    ...
-}
+Can that happen? sctp_sf_eat_fwd_tsn() only discards a new_cum_tsn that
+is too high. A value at or below the local cumulative TSN still reaches
+sctp_report_fwdtsn(). For example:
 
-In a passing case drain() has read everything and every message is
-complete, so sctp_close() takes the SHUTDOWN branch. The peer side has no
-address and its AF_PACKET socket is gone, so no SHUTDOWN ACK ever arrives.
+1. An unordered PR-SCTP message M is sent at TSN 100..103. The receiver
+   gets 100 and 101, and partial delivery hands both over, leaving
+   pd_last_tsn = 101. The SACK for 101 is lost.
 
-The association then stays in SHUTDOWN_SENT, with T2 retransmitting, until
-the T5 guard timer fires at 5 * rto_max (300 seconds by default).
+2. On the sender, 100 sits on one transport's transmitted list, and 101
+   is on another transport or on q->retransmit. M's lifetime expires
+   and T3-rtx fires for the first transport. sctp_retransmit_mark()
+   only walks that transport's transmitted list, so only 100 moves to
+   q->abandoned. sctp_retransmit() then calls generate_ftsn(), which
+   stops at 100. sctp_outq_flush_data() then frees 102 and 103 as
+   abandoned without giving them TSNs.
 
-Until then it keeps the closed socket alive. That socket holds a reference
-on SRV_NS after cleanup_all_ns has deleted its name, and it also pins the
-sctp module.
+3. The receiver gets FORWARD TSN(100). TSN_lte(101, 100) is false, so
+   partial delivery is not aborted. M is unordered, so the chunk has no
+   stream entry, and the new check in sctp_ulpq_skip() never runs.
 
-run_helper() creates a fresh namespace pair for each case. A full run can
-therefore leave up to 17 namespaces and associations behind.
+4. The receiver SACKs 101. The sender then has nothing outstanding for
+   M and sends no further FORWARD TSN.
 
-Would either of these avoid it?
+After that, ulpq->pd_mode stays set for good. The rest of M never
+arrives, and no SCTP_PARTIAL_DELIVERY_ABORTED event is queued.
+sctp_ulpq_tail_event() keeps parking notifications and unfragmented
+messages for this association in sp->pd_lobby. The unconditional abort
+that this patch removes used to cover this case.
 
-  - set SO_LINGER with l_onoff = 1 and l_linger = 0 on the socket in
-    receiver_socket()
-  - have the peer send an ABORT with srv_tag before main() returns
-
-> diff --git a/tools/testing/selftests/net/sctp_inject.sh b/tools/testing/selftests/net/sctp_inject.sh
-> new file mode 100755
-> index 0000000000000..393e667fa4865
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/sctp_inject.sh
-> @@ -0,0 +1,210 @@
+The fragments of a message get consecutive TSNs. Would it work to
+record the TSN of the first fragment when partial delivery starts, in
+sctp_ulpq_retrieve_reassembled() and sctp_ulpq_retrieve_first()? That
+value would be left alone in sctp_ulpq_retrieve_partial(), and ftsn
+would be compared against it here. A FORWARD TSN about an earlier
+message would still stay below it.
 
 [ ... ]
 
-> +# A fragment of a skipped message can arrive after the FORWARD TSN that
-> +# skips it. It must be dropped: neither taken as a protocol violation,
-> +# nor held, nor started as a partial delivery.
-> +test_late_ordered_data()
-> +{
-> +	run_helper late_ordered_data "late fragment of a skipped message"
-> +}
+> diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
+> index 96ac3490065e5..5301944a8767d 100644
+> --- a/net/sctp/ulpqueue.c
+> +++ b/net/sctp/ulpqueue.c
 
-[Severity: Low]
-Can late_ordered_data and late_ordered_idata actually see "nor held, nor
-started as a partial delivery"?
+[ ... ]
 
-In both cases the late chunk is a middle fragment:
+> @@ -966,6 +986,11 @@ void sctp_ulpq_skip(struct sctp_ulpq *ulpq, __u16 sid, __u16 ssn)
+>  	if (SSN_lt(ssn, sctp_ssn_peek(stream, in, sid)))
+>  		return;
+>  
+> +	/* Its next fragment may be above the ftsn, see sctp_report_fwdtsn(). */
+> +	if (ulpq->pd_mode && !ulpq->pd_unordered && ulpq->pd_sid == sid &&
+> +	    !SSN_lt(ssn, ulpq->pd_ssn))
+> +		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
+> +
+>  	/* Mark that we are no longer expecting this SSN or lower. */
+>  	sctp_ssn_skip(stream, in, sid, ssn);
+>  	sctp_stream_in(stream, sid)->skip_mid = ssn;
 
-	S_DATA(2, 0, 1, 0, FRAG)
-	S_IDATA(2, 0, 1, 0, 2, FRAG)
+[Severity: Medium]
 
-A middle fragment can't start a partial delivery.
+The abort in sctp_report_fwdtsn() is now conditional. That means
+ulpq->pd_mode can still be set when sctp_handle_fwdtsn() calls
+sctp_ulpq_skip() for the stream entries of the same FORWARD TSN chunk.
 
-Suppose the fragment were held in the reassembly queue instead of dropped.
-The later chunks are whole messages: TSN 1 on stream 0, and TSN 3 at
-SSN/MID 1 on stream 1. The FORWARD TSN has already made SSN/MID 1 the next
-one expected on stream 1. So the reads would still be { FRAG, -LAST, -LAST }
-with one partial delivery abort.
+For an entry on a stream other than pd_sid, the new check above does not
+match. sctp_ulpq_skip() then continues with partial delivery still active:
 
-note_chunks() only counts ABORT chunks and never looks at the a_rwnd in
-the SACKs. So a held fragment isn't visible there either.
+sctp_ulpq_skip()
+  sctp_ssn_skip()
+  sctp_ulpq_reap_ordered()
+    sctp_ulpq_retrieve_ordered()
+    sctp_ulpq_tail_event()
 
-If the drop in sctp_eat_data() regressed, so that it only suppressed the
-SSN/MID protocol violation and still queued the chunk, wouldn't both cases
-still pass?
+Is it safe to hand a lobby event to sctp_ulpq_tail_event() at that point?
 
-The second late chunk of late_unordered_idata,
-S_IDATA(3, F_U, 1, 0, 1, FRAG), is also a middle fragment and has the same
-gap.
+A complete fragmented message on another stream carries the first
+fragment's chunk flags. sctp_ulpevent_make_rcvmsg() ORs in
+chunk->chunk_hdr->flags, and sctp_make_reassembled_event() returns the
+first fragment's event. Its msg_flags are therefore
+SCTP_DATA_FIRST_FRAG | MSG_EOR, and sctp_ulpq_tail_event() takes this
+branch:
+
+	if (ulpq->pd_mode) {
+		...
+		if ((event->msg_flags & MSG_NOTIFICATION) ||
+		    (SCTP_DATA_NOT_FRAG ==
+			    (event->msg_flags & SCTP_DATA_FRAG_MASK)))
+			queue = &sp->pd_lobby;
+		else {
+			clear_pd = event->msg_flags & MSG_EOR;
+			queue = &sk->sk_receive_queue;
+		}
+
+Would the other stream's message go straight onto sk_receive_queue
+behind the partially delivered message? sctp_ulpq_clear_pd() would then
+end partial delivery without an SCTP_PARTIAL_DELIVERY_ABORTED event. The
+application would read that message as the MSG_EOR tail of the PD
+message.
+
+The remaining fragments of the PD message would stay in ulpq->reasm as
+MIDDLE/LAST entries with no FIRST. sctp_ulpq_retrieve_reassembled() would
+never deliver them, and that stream's peek SSN would never advance. Later
+messages on that stream would then wait in ulpq->lobby forever.
+
+Before this patch the abort in sctp_report_fwdtsn() was unconditional,
+so pd_mode was always clear by the time sctp_ulpq_skip() reaped.
+
+At this commit a conformant sender seems able to trigger this. It
+happens when an earlier PR-SCTP message on another stream is lost and
+partial delivery started above the cumulative TSN. The next patch in the
+series, "sctp: only start partial delivery when the message can finish",
+closes that path.
+
+At the end of the series a peer can still reach it.
+sctp_sf_eat_fwd_tsn() only discards a TSN that is too high:
+
+	if (sctp_tsnmap_check(&asoc->peer.tsn_map, tsn) < 0)
+		goto discard_noforce;
+
+sctp_validate_fwdtsn() only checks the stream id. For example:
+
+1. The peer sends Y, ordered, on stream 2 with SSN 1, fragmented at TSN
+   T+1..T+3. It never sends SSN 0. sctp_ulpq_order() parks Y in
+   ulpq->lobby.
+
+2. The peer sends M on stream 1 with SSN 0, at TSN T+4..T+10. Partial
+   delivery starts with pd_last_tsn = T+10.
+
+3. The peer sends a FORWARD TSN with new_cum_tsn = T+3 and entry (2, 0).
+   TSN_lte(T+10, T+3) is false, so sctp_report_fwdtsn() does not abort.
+   sctp_ulpq_skip(2, 0) then reaps Y, which is delivered as the end of M.
+
+Should sctp_ulpq_skip() also abort, or hold off reaping, when pd_mode is
+still set and the reaped event is from a different stream?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211121.1036527-1-austin.linux%40gmail.com
