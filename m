@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477125;
-	b=VlaWmy+ZlVH2sGxELfhSTUN9bbu+G5Mrw61Lwzg2SwLlzkSTV1hGmplLj8AyE0sI19EL
-	 z6fLLaG2q0f4INTn2OkJHq8RrJGzdhfoAz2xTpBPytSO5S7M/6NTrhloL8pc3pEObzX/k
-	 IFEh2NrmWd5d0a8WvoPH2uR7I2eUAg2gF2z6M7uLXDkTwT052tNMlGVNnoaHfKGwcvMAX
-	 yzdWNRTMI7XN79Dzr5PqSv60oNIqBTYKw+nNqGdTBha695pbEvzcWU2Xo9j2mue9LNE5y
-	 b7xiPZQbBgwokOoJKuD8/LhgWN71ZlZR/eT0fH04EZZCmh6L79w/MoAlhqaG2/zO1rw==
+	t=1797477127;
+	b=LBGEjqdoQXlFYghto7FNn6S5+1wLOizAwMd+Nvl+22H/1o2uYpny+dbccOTn+bA8MWAz
+	 8PLaxcQ9U8oVxgDP8hxRlnEEohZxfnnFsWoKw7NLH1AdUjtNqCW3OHYo6utjdqFiYgzc4
+	 yXQg6p/vfXN92qy11x5rzBY/8Qy83Rt/s4A4RShKnxYgSB+gjlPuuKDwQu9HF8p2GXkIK
+	 cwpVO1yyQV0UqgTkwkc+G4vx1wswLFEiLsS6DSuGlWg++SpjmhpfOAbbkNJELZR1I7Uh/
+	 gnBRBq7I5bfU7Y813WABnR0DVnT3iH47jKt4iGuegH7B7n+7LLUjd/I36GKrRAoLPcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477127;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=dB59StHfqYTeYFQjFud1P6M9EzIcktRvyZmePiDkmeg=;
-	b=mN4EwsHV7ptKFef+DcfTx4a7aGo0KMsguZxkAcF8kQx1IQQWOTuXAVQUj4PTUNH8Nsg0
-	 LL7XgqS57jBOqLAYDXEbS8OO3UkQ3f2i5/DrD9f7Vc8IIJqtFAKXNjnx/93VclJoGDvr3
-	 QVh8lFkubdXbUNyHdw6UkRTCSvnojq6F9UjV6m64FJph4YPDJGMtzC7wBFFtUXXkZ3ikj
-	 lPpkAvePRZ7pRhCgH7oX6mgGrIwrr/vPMj9N51aC+7qGrRNz4PEGFpBwX6Fnax8bFbGIr
-	 WuDoO6dDiHXjITA41Ls9xSkgNNv/O//ncfjNSqEdq56TrpkQ2dT6//0A2BjDhDhYA1A==
+	bh=nobHESXtWPpnkUmIT7RU8DO9jRypHWJ2LVHzK6GeV1k=;
+	b=JAUGc1MWgindMyxp3f3DkXwVEyn0n6sbyCTaWlvVZBwY6vXzYwngByG/naTxdSOdFV7+
+	 pvS4pFYwgBcZSaPuBpUtYkeItO/qdHdHVF3WKjSwCUS0hmJElRK9ys27b7TkxJTzgIPUR
+	 caVCKvR7ZZ/yTw5rwKpDYk1PIAF4GeXEQTi8cRDeBXBADbystL1wiskEND37S6rYjF2UH
+	 3f5iOsCVhhKy16TSY8eDGG8hEy2GnLgwhEwAm3js5d9slHiRu/NagUgLUqhG2V+mU+9/n
+	 h0vHWQHeJGJ4rybDeLaNisVWeE/HZ+Ds530KbALfmz8JUPG5VocjQPa+dpQbHf+D/JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZfibv4p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE8RaEfL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329FA606A336;
-	Thu, 17 Dec 2026 03:12:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA97A606A69D;
+	Thu, 17 Dec 2026 03:12:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZfibv4p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DCE21F00936;
-	Thu, 17 Dec 2026 03:12:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE8RaEfL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCF91F0156D;
+	Thu, 17 Dec 2026 03:12:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477124;
-	bh=dB59StHfqYTeYFQjFud1P6M9EzIcktRvyZmePiDkmeg=;
+	s=k20260515; t=1797477127;
+	bh=nobHESXtWPpnkUmIT7RU8DO9jRypHWJ2LVHzK6GeV1k=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OZfibv4pG3t3jNnWlHhkZyoWz32xiqiCazAaP9iCco3ogXO0Bhk2lvCqJKf8U/Cts
-	 F5cd5nw3KFUQE8/LnYxNr3tdZUIQRIHHt8HlB6Sp6YXRipo3Tj3OB/Eh1W7RUgAlGL
-	 nU59t0x+uv1PIhx2N7qBRWXw2xGrR6tf5MAwozpc65TZJoTl7XlzFUnzLZW1lBNO2w
-	 WmQ7TEFrIS2JYuyobF49V2pOE7ByA3bgWdTDMHKF4uxm5vF8/IloAtkgTfJadJUwjI
-	 tNxzqS5zXdo0sEq1xOZilnTtKa0HWijYttGMc8OsbPmyXi+Cs/JSPDuNm3P6zQTbH3
-	 Dn72N3A+cP6RA==
-Subject:
- Re: [PATCH net 4/9] sctp: deliver the lobby first when partial delivery ends
+	b=hE8RaEfLDZ1swH150dh8bmdlk4i4vnPC5StLtEulNiCHvR7PK4UrNWhd+hh9PCqij
+	 sLXPc0laSyZMSgeELCha1xVh25sQbarDk9vuEhHS3c7s67y9/bAdntQylhG9GTAFs6
+	 rgndg5spgTUU4zH+JkG5D2eODhHzWGeYbyOeSaktf6xS2pEIxNfbi5yGgsUx8NmC7r
+	 SU3kgTw/j4MIvIpzHrk6+qgxWV+zOeIS6Lj9/9mI3sshGITfn8nj0jWTuRi4912Je+
+	 mPzewI3HJHHQ+vjKSvE5jfh9dl4ktc2AjFGzhPEiN3hx9YNHLBCAiqq1UAxnPiVWhH
+	 67W3Z5yoz36bA==
+Subject: Re: [PATCH net 7/9] selftests: net: sctp: test an expired message
+ that was only partly sent
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,10 +49,10 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 03:12:03 +0000
-Message-ID: <179747712367.3147.1124086255918403373@kernel.org>
-In-Reply-To: <20261213211121.1036527-5-austin.linux@gmail.com>
-References: <20261213211121.1036527-5-austin.linux@gmail.com>
+Date: Thu, 17 Dec 2026 03:12:06 +0000
+Message-ID: <179747712633.3147.1433327714192149334@kernel.org>
+In-Reply-To: <20261213211121.1036527-8-austin.linux@gmail.com>
+References: <20261213211121.1036527-8-austin.linux@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,122 +72,130 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In net/sctp/ulpqueue.c, the patch adds the new static helper
-  sctp_pd_lobby_flush() directly under a leftover one-line comment, "/*…
-
-Pre-existing issues:
-- [Medium] sctp_pd_lobby_flush() is documented as "Returns whether there
-  were any" moved, and it does return that.
+- [Low] Comments in tools/testing/selftests/net/sctp_ifwdtsn.c describe
+  the timing of the new cases incorrectly.
+- [Low] This patch adds unsent_tail_data and unsent_tail_long_data with
+  `.no_intl = true`.
 
 --
 
-sctp: deliver the lobby first when partial delivery ends
+selftests: net: sctp: test an expired message that was only partly sent
 
-This patch moves the association's messages out of sp->pd_lobby before
-sctp_ulpq_clear_pd() drains the reassembly queue. Without that, messages
-drained with fragment interleave on can overtake earlier SSNs that are
-already waiting in the lobby. The lobby walk is also factored out into a
-new helper, sctp_pd_lobby_flush().
+This adds cases to sctp_ifwdtsn where a PR-SCTP message's lifetime runs
+out after its first fragments were sent and acked, while the rest are
+still queued. The sender must skip the message with a FORWARD TSN, in
+several steps for the long cases. The client also checks that its
+SCTP_SEND_FAILED events report the fragments it never sent as unsent;
+the _data variants use DATA instead of I-DATA.
 
-> diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
-> index b3f9bf3d4c02c..96ac3490065e5 100644
-> --- a/net/sctp/ulpqueue.c
-> +++ b/net/sctp/ulpqueue.c
-> @@ -119,6 +119,28 @@ int sctp_ulpq_tail_data(struct sctp_ulpq *ulpq, struct sctp_chunk *chunk,
->  }
->  
->  /* Add a new event for propagation to the ULP.  */
-> +/* Move @asoc's messages from the partial delivery lobby to the receive
-> + * queue.  Returns whether there were any.
-> + */
-> +static int sctp_pd_lobby_flush(struct sock *sk,
-> +			       struct sctp_association *asoc)
+> diff --git a/tools/testing/selftests/net/sctp_ifwdtsn.c b/tools/testing/selftests/net/sctp_ifwdtsn.c
+> index 23ae508d8523c..dea6eaa2a4496 100644
+> --- a/tools/testing/selftests/net/sctp_ifwdtsn.c
+> +++ b/tools/testing/selftests/net/sctp_ifwdtsn.c
+> @@ -13,6 +13,13 @@
+>   *           the nft rule drops (part of) it, so it gets abandoned
+>   *   marker: short ordered message on stream 0
+>   *
+> + * The unsent_tail tests instead send one PR-SCTP message on stream 1 with
+> + * a lifetime that runs out while the client still has most of it queued,
+> + * then an ordered marker on stream 1. The client has to report the
+> + * fragments it never sent as unsent. In the unsent_tail_long tests the
+> + * message has more fragments than the server's TSN map can hold, so it
+> + * takes more than one FORWARD TSN to skip.
+> + *
 
 [Severity: Low]
-This isn't a bug, but sctp_pd_lobby_flush() now has two comments stacked
-above it. The first one, "Add a new event for propagation to the ULP.",
-describes sctp_ulpq_tail_event() and appears with the same text on its
-prototype in include/net/sctp/ulpqueue.h.
+This isn't a bug, but does this paragraph match what main() sends for the
+unsent_tail cases?
 
-The new helper only moves skbs that are already queued from sp->pd_lobby
-to sk->sk_receive_queue. Could the leftover line be dropped, or moved to
-sctp_ulpq_tail_event()?
+Before the PR-SCTP message, main() sends a warmup on stream 0. After it,
+main() still sends the marker on stream 0, and got_all() requires that
+marker:
 
-[ ... ]
+    send_msg(cfd, 0, false, WARMUP, sizeof(WARMUP), 0);
+    ...
+    send_msg(cfd, 0, false, MARKER, sizeof(MARKER), 0);
 
-> @@ -141,19 +163,8 @@ int sctp_clear_pd(struct sock *sk, struct sctp_association *asoc)
+The headers of both files also still describe only I-FORWARD-TSN with
+interleaving.
 
-[ ... ]
+sctp_ifwdtsn.c:
 
-> +		if (asoc)
-> +			sctp_pd_lobby_flush(sk, asoc);
->  	}
->  
->  	return 0;
-> @@ -171,9 +182,18 @@ static void sctp_ulpq_set_pd(struct sctp_ulpq *ulpq)
->  /* Clear the pd_mode and restart any pending messages waiting for delivery. */
->  static int sctp_ulpq_clear_pd(struct sctp_ulpq *ulpq)
->  {
-> +	struct sctp_association *asoc = ulpq->asoc;
-> +	struct sock *sk = asoc->base.sk;
-> +	int ret;
-> +
->  	ulpq->pd_mode = 0;
-> +
-> +	/* The lobby is already ordered and goes ahead of what the drain
-> +	 * delivers, which with fragment interleave on bypasses it.
-> +	 */
-> +	ret = sctp_pd_lobby_flush(sk, asoc);
->  	sctp_ulpq_reasm_drain(ulpq);
-> -	return sctp_clear_pd(ulpq->asoc->base.sk, ulpq->asoc);
-> +	return sctp_clear_pd(sk, asoc) | ret;
->  }
+ * Helper for sctp_ifwdtsn.sh: I-FORWARD-TSN handling with SCTP user message
+ * interleaving (RFC 8260) and partial reliability (RFC 3758).
 
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but can
-the reader miss a wakeup here?
+sctp_ifwdtsn.sh:
 
-sctp_pd_lobby_flush() returns whether it moved anything. The else branch
-of sctp_clear_pd() ignores that result and returns 0. In
-sctp_ulpq_clear_pd(), ret only covers the flush before the drain. Anything
-sctp_ulpq_reasm_drain() puts into the lobby, which sctp_clear_pd() then
-moves, is not reported.
+# SCTP I-FORWARD-TSN handling with user message interleaving (RFC 8260).
 
-The only caller that uses the return value is sctp_ulpq_abort_pd():
+With .no_intl set, sctp_socket() skips SCTP_FRAGMENT_INTERLEAVE and
+SCTP_INTERLEAVING_SUPPORTED. That means unsent_tail_data and
+unsent_tail_long_data negotiate plain DATA and FORWARD TSN (RFC 3758):
 
-	if ((sctp_ulpq_clear_pd(ulpq) || ev) && !sp->data_ready_signalled) {
-		sp->data_ready_signalled = 1;
-		sk->sk_data_ready(sk);
+	if (!t->no_intl) {
+		val = 2;
+		setopt(fd, SCTP_FRAGMENT_INTERLEAVE, &val, sizeof(val),
+		       "SCTP_FRAGMENT_INTERLEAVE");
+		set_assoc_opt(fd, SCTP_INTERLEAVING_SUPPORTED, 1,
+			      "SCTP_INTERLEAVING_SUPPORTED");
 	}
 
-This sequence on a one-to-many socket looks possible:
+Should the headers mention the DATA cases and the stream 0 warmup and
+marker? Neither header changes later in the series.
 
-1. Two associations enter partial delivery with SCTP_FRAGMENT_INTERLEAVE
-   on, so sp->pd_mode >= 2.
-2. SCTP_FRAGMENT_INTERLEAVE is cleared with setsockopt().
-   sctp_setsockopt_fragment_interleave() allows this at any time.
-3. The peer sends a FORWARD TSN, so sctp_report_fwdtsn() calls
-   sctp_ulpq_abort_pd(). Another abort_pd path, such as
-   sctp_cmd_assoc_failed(), would work too.
+[ ... ]
 
-sctp_ulpq_reasm_drain()->sctp_ulpq_tail_event() then queues complete
-messages to sp->pd_lobby, because ulpq->pd_mode == 0, sp->pd_mode != 0
-and frag_interleave is off. sctp_clear_pd() moves them to
-sk_receive_queue in its else branch but returns 0.
+> @@ -179,8 +217,12 @@ static int sctp_socket(void)
+>  	return fd;
+>  }
+>  
+> +/* @pr: 0 for a reliable message, else the PR-SCTP policy, with a lifetime
+> + * of UNSENT_TTL for SCTP_PR_SCTP_TTL and one retransmission for
+> + * SCTP_PR_SCTP_RTX.
+> + */
+>  static void send_msg(int fd, int sid, bool uo, const void *buf, size_t len,
+> -		     bool pr)
+> +		     int pr)
+>  {
 
-Two more conditions are needed:
+[ ... ]
 
-- the pre-drain flush found nothing;
-- PDAPI events are not subscribed, so ev == NULL.
+> @@ -207,18 +249,15 @@ static void send_msg(int fd, int sid, bool uo, const void *buf, size_t len,
 
-In that case sk_data_ready() is not called. A reader blocked in recvmsg()
-or poll() is not woken, even though the data is already on the receive
-queue.
+[ ... ]
 
-The baseline had the same return 0 in the else branch and returned
-sctp_clear_pd() directly, so this patch slightly improves things by
-OR-ing in the pre-drain result. Could sctp_clear_pd() return the result
-of sctp_pd_lobby_flush() in its else branch as well?
+> -		pi->pr_policy = SCTP_PR_SCTP_RTX;
+> -		pi->pr_value = 1;
+> +		pi->pr_policy = pr;
+> +		pi->pr_value = pr == SCTP_PR_SCTP_TTL ?
+> +			       (t->ttl ?: UNSENT_TTL) : 1;
+>  	}
+
+[Severity: Low]
+This isn't a bug, but the comment above send_msg() says SCTP_PR_SCTP_TTL
+messages get "a lifetime of UNSENT_TTL". The code takes t->ttl first.
+So unsent_tail_long and unsent_tail_long_data, which set
+.ttl = UNSENT_LONG_TTL, send with a 700 ms lifetime, not 30 ms.
+
+The ttl field comment in struct test ("PR-SCTP lifetime if not
+UNSENT_TTL") gets this right. Could the send_msg() comment say the same?
+
+The new rto field comment in struct test has a similar gap:
+
+	int rto;		/* RTO.Initial and RTO.Min if not 300 ms */
+
+sctp_socket() also overrides RTO.Max, and the comment doesn't mention it:
+
+	if (t->rto) {
+		rto.srto_initial = t->rto;
+		rto.srto_min = t->rto;
+		rto.srto_max = 2 * t->rto;
+	}
+
+The send_msg() comment is still wrong at the end of the series. "selftests:
+net: sctp: test RTT measurement after the timed chunk is abandoned" adds
+SCTP_PR_SCTP_PRIO to it, but it still says "a lifetime of UNSENT_TTL for
+SCTP_PR_SCTP_TTL".
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211121.1036527-1-austin.linux%40gmail.com
