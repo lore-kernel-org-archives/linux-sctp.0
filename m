@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477123;
-	b=io0IfBvoGdomvogcVtogHywDh1k7xJh6HnEdyj8o4Q9KfaAaebgr/lg4NB0iZVzsVzzm
-	 ZeHHotRGgShLlHwHxRAj44ahVUgbnBHHF8Y+iwJ9bu3p3qGEhBhz9f6p7RLWk8t6uX1V1
-	 VFFZJ9nOfr2yvD40tLRpZsvQ2Z2aHe0MY+x2nJC4PztE3c+b1EbMgpn4FN2F5XiBCTwdU
-	 8fWRag0edZVcsw2kccM0+bqcwI6+7pOpYR15RvhwAeQi/ZsU1xNRJraejbVEvCVx8ihZ9
-	 YHCNDWwlKmhh1kiIcqXhAdnTX+nfvBc8rKIU5DcHu1Yt/O6v7ngDqBojCI+xwoLhuzg==
+	t=1797477125;
+	b=VlaWmy+ZlVH2sGxELfhSTUN9bbu+G5Mrw61Lwzg2SwLlzkSTV1hGmplLj8AyE0sI19EL
+	 z6fLLaG2q0f4INTn2OkJHq8RrJGzdhfoAz2xTpBPytSO5S7M/6NTrhloL8pc3pEObzX/k
+	 IFEh2NrmWd5d0a8WvoPH2uR7I2eUAg2gF2z6M7uLXDkTwT052tNMlGVNnoaHfKGwcvMAX
+	 yzdWNRTMI7XN79Dzr5PqSv60oNIqBTYKw+nNqGdTBha695pbEvzcWU2Xo9j2mue9LNE5y
+	 b7xiPZQbBgwokOoJKuD8/LhgWN71ZlZR/eT0fH04EZZCmh6L79w/MoAlhqaG2/zO1rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477125;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=MMUJkb1BcxNaTgHHL8cqt+HyGHFO4lLDTik5NLjmdHE=;
-	b=OoYp1AAaSN+oRZ6zDcv0l5dlxHfqp2jfpauOx7Hu0PcPhuGH3IRcs4qrZbHCHXz5/8y3
-	 Oovg1lqvMoLADXhQhHa7x9WXWL8rszL8aAFlDguWfPONBlJRcE7wbaBu4Pt5y+zl06J54
-	 KOKH1JNL6lr1AXftuyROC0HHfT1Z5pgDXXdrfdJAl00leQJHfBp1Esz3sR08yxIfBgJox
-	 KuCB4i62kyg1ASyQW81ZkvTaAggZvHZa1Yfpf+fC7l7c50xbzUdeOYKOVPJS4yX3ItMRy
-	 xlGza08ybNsMeV2Pc9d/Z0E2pGsrAyC5UMR62/8K4C56BEUP2vIv1qcP1JRXiyL+M8A==
+	bh=dB59StHfqYTeYFQjFud1P6M9EzIcktRvyZmePiDkmeg=;
+	b=mN4EwsHV7ptKFef+DcfTx4a7aGo0KMsguZxkAcF8kQx1IQQWOTuXAVQUj4PTUNH8Nsg0
+	 LL7XgqS57jBOqLAYDXEbS8OO3UkQ3f2i5/DrD9f7Vc8IIJqtFAKXNjnx/93VclJoGDvr3
+	 QVh8lFkubdXbUNyHdw6UkRTCSvnojq6F9UjV6m64FJph4YPDJGMtzC7wBFFtUXXkZ3ikj
+	 lPpkAvePRZ7pRhCgH7oX6mgGrIwrr/vPMj9N51aC+7qGrRNz4PEGFpBwX6Fnax8bFbGIr
+	 WuDoO6dDiHXjITA41Ls9xSkgNNv/O//ncfjNSqEdq56TrpkQ2dT6//0A2BjDhDhYA1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mh3dqgPW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZfibv4p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0304606A32D;
-	Thu, 17 Dec 2026 03:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329FA606A336;
+	Thu, 17 Dec 2026 03:12:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mh3dqgPW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1A591F00936;
-	Thu, 17 Dec 2026 03:12:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZfibv4p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DCE21F00936;
+	Thu, 17 Dec 2026 03:12:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477123;
-	bh=MMUJkb1BcxNaTgHHL8cqt+HyGHFO4lLDTik5NLjmdHE=;
+	s=k20260515; t=1797477124;
+	bh=dB59StHfqYTeYFQjFud1P6M9EzIcktRvyZmePiDkmeg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Mh3dqgPWzKXEvCcIFX1i4ygOEuGeBGBhhVmchdFn+ujLTSlZBclDQ0bPZelGU7p33
-	 s2Hkm+o0i3ECDtqkDpZ/ZBC3Aivm0GhNdi26KVBy3MTI6EUiadP9iD9FOz1+ckq4u/
-	 HNkGClXG+0ShFCKL8uBv5yu4mx4fT+fAYsQDge7EKKO/wOi93CUpuoXzAWVYmy6ln2
-	 ifppIqSy866eCy6JiPKxdYT0LbpFp2F8gvhhLbsNjermQFU/9MVBCrf8jIPZmMdre2
-	 63k8050w9MVGEreddbUwiPIF57JZhCSGeowSkqZKzZUGYW2a1HeBt7ZqehTfuPfHtg
-	 yIVgB73XAn/nA==
-Subject: Re: [PATCH net 3/9] sctp: drop late fragments of skipped messages
+	b=OZfibv4pG3t3jNnWlHhkZyoWz32xiqiCazAaP9iCco3ogXO0Bhk2lvCqJKf8U/Cts
+	 F5cd5nw3KFUQE8/LnYxNr3tdZUIQRIHHt8HlB6Sp6YXRipo3Tj3OB/Eh1W7RUgAlGL
+	 nU59t0x+uv1PIhx2N7qBRWXw2xGrR6tf5MAwozpc65TZJoTl7XlzFUnzLZW1lBNO2w
+	 WmQ7TEFrIS2JYuyobF49V2pOE7ByA3bgWdTDMHKF4uxm5vF8/IloAtkgTfJadJUwjI
+	 tNxzqS5zXdo0sEq1xOZilnTtKa0HWijYttGMc8OsbPmyXi+Cs/JSPDuNm3P6zQTbH3
+	 Dn72N3A+cP6RA==
+Subject:
+ Re: [PATCH net 4/9] sctp: deliver the lobby first when partial delivery ends
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -48,11 +49,11 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 03:12:02 +0000
-Message-ID: <179747712225.3147.6651419231626138390@kernel.org>
-In-Reply-To: <20261213211121.1036527-4-austin.linux@gmail.com>
-References: <20261213211121.1036527-4-austin.linux@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 17 Dec 2026 03:12:03 +0000
+Message-ID: <179747712367.3147.1124086255918403373@kernel.org>
+In-Reply-To: <20261213211121.1036527-5-austin.linux@gmail.com>
+References: <20261213211121.1036527-5-austin.linux@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
@@ -65,173 +66,128 @@ List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] In net/sctp/ulpqueue.c, the patch adds the new static helper
+  sctp_pd_lobby_flush() directly under a leftover one-line comment, "/*…
 
-- [Medium] The patch is titled "drop late fragments of skipped messages",
-  but it does nothing for late fragments of skipped UNORDERED messages…
-- [Medium] On DATA (non-I-DATA) associations, the new drop path only
-  handles fragments of the skipped ordered message that arrive AFTER the…
+Pre-existing issues:
+- [Medium] sctp_pd_lobby_flush() is documented as "Returns whether there
+  were any" moved, and it does return that.
 
 --
 
-sctp: drop late fragments of skipped messages
+sctp: deliver the lobby first when partial delivery ends
 
-This patch records the last message each FORWARD TSN skipped on each
-inbound stream. It also adds a skipped_data() hook so that sctp_eat_data()
-can report and drop late fragments of that message, instead of aborting
-the association or queueing them. The skip state is cleared on stream and
-association reset.
+This patch moves the association's messages out of sp->pd_lobby before
+sctp_ulpq_clear_pd() drains the reassembly queue. Without that, messages
+drained with fragment interleave on can overtake earlier SSNs that are
+already waiting in the lobby. The lobby walk is also factored out into a
+new helper, sctp_pd_lobby_flush().
 
-Closes: https://lore.kernel.org/all/20261026052706.187296-1-tim.budding@gmail.com/
-
-> diff --git a/net/sctp/stream_interleave.c b/net/sctp/stream_interleave.c
-> index b0e3baa803693..190615f766742 100644
-> --- a/net/sctp/stream_interleave.c
-> +++ b/net/sctp/stream_interleave.c
-> @@ -102,6 +102,29 @@ static bool sctp_validate_data(struct sctp_chunk *chunk)
->  	return !SSN_lt(ssn, sctp_ssn_peek(stream, in, sid));
+> diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
+> index b3f9bf3d4c02c..96ac3490065e5 100644
+> --- a/net/sctp/ulpqueue.c
+> +++ b/net/sctp/ulpqueue.c
+> @@ -119,6 +119,28 @@ int sctp_ulpq_tail_data(struct sctp_ulpq *ulpq, struct sctp_chunk *chunk,
 >  }
 >  
-> +/* Is this a fragment of a message a FORWARD TSN skipped, reordered behind
-> + * it?  Only the last skipped message per stream can still have fragments
-> + * above the cumulative TSN, as messages on a stream are sent in order.
+>  /* Add a new event for propagation to the ULP.  */
+> +/* Move @asoc's messages from the partial delivery lobby to the receive
+> + * queue.  Returns whether there were any.
 > + */
-> +static bool sctp_skipped_data(struct sctp_chunk *chunk)
-> +{
-> +	struct sctp_stream *stream = &chunk->asoc->stream;
-> +	struct sctp_stream_in *sin;
-> +	__u16 sid, ssn;
-> +
-> +	if (chunk->chunk_hdr->type != SCTP_CID_DATA ||
-> +	    chunk->chunk_hdr->flags & SCTP_DATA_UNORDERED)
-> +		return false;
+> +static int sctp_pd_lobby_flush(struct sock *sk,
+> +			       struct sctp_association *asoc)
 
-[Severity: Medium]
+[Severity: Low]
+This isn't a bug, but sctp_pd_lobby_flush() now has two comments stacked
+above it. The first one, "Add a new event for propagation to the ULP.",
+describes sctp_ulpq_tail_event() and appears with the same text on its
+prototype in include/net/sctp/ulpqueue.h.
 
-The subject says "drop late fragments of skipped messages", but unordered
-DATA chunks return false here, and sctp_validate_data() returns true for
-them. Does a late MIDDLE or LAST fragment of an abandoned unordered DATA
-message still get queued in ulpq->reasm?
-
-It would go through sctp_ulpq_tail_data()->sctp_ulpq_reasm()->
-sctp_ulpq_store_reasm(). Its FIRST fragment is at or below ftsn, so it can
-never be reassembled.
-
-Once its TSN is marked and the cumulative TSN moves past it,
-sctp_ulpq_renege_list() will not free it:
-
-	/* Don't renege below the Cumulative TSN ACK Point. */
-	if (TSN_lte(tsn, sctp_tsnmap_get_ctsn(tsnmap)))
-		break;
-
-sctp_ulpq_reasm_flushtsn() only frees it once a later FORWARD TSN has an
-ftsn at or above its TSN.
-
-While the fragment sits at the head of reasm, it holds receive window and
-rmem. sctp_ulpq_retrieve_first() also returns NULL on it:
-
-		case SCTP_DATA_MIDDLE_FRAG:
-			if (!first_frag)
-				return NULL;
-
-Wouldn't that block partial delivery for the whole association until such
-a FORWARD TSN arrives?
-
-The patch leaves this behaviour as it was. The commit message describes
-the same harm for unordered I-DATA ("sits in the reassembly queue holding
-receive window"), but it only lists the ordered DATA, ordered I-DATA and
-unordered I-DATA cases. It doesn't say that unordered DATA is left out.
-
-An RFC 3758 FORWARD TSN has no per-stream entry for unordered messages,
-because sctp_generate_fwdtsn() skips SCTP_DATA_UNORDERED chunks. So the
-per-stream skip_mid approach can't cover this case.
-
-Later patches in the series don't seem to cover it either. At the end of
-the series, sctp_ulpq_pd_can_start() returns true for an unordered head
-entry, but sctp_ulpq_retrieve_first() still returns NULL.
-
-Could the commit message state that unordered DATA is not handled, and
-explain why?
+The new helper only moves skbs that are already queued from sp->pd_lobby
+to sk->sk_receive_queue. Could the leftover line be dropped, or moved to
+sctp_ulpq_tail_event()?
 
 [ ... ]
 
-> diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
-> index 93823eebd727b..b3f9bf3d4c02c 100644
-> --- a/net/sctp/ulpqueue.c
-> +++ b/net/sctp/ulpqueue.c
-> @@ -948,6 +948,8 @@ void sctp_ulpq_skip(struct sctp_ulpq *ulpq, __u16 sid, __u16 ssn)
+> @@ -141,19 +163,8 @@ int sctp_clear_pd(struct sock *sk, struct sctp_association *asoc)
+
+[ ... ]
+
+> +		if (asoc)
+> +			sctp_pd_lobby_flush(sk, asoc);
+>  	}
 >  
->  	/* Mark that we are no longer expecting this SSN or lower. */
->  	sctp_ssn_skip(stream, in, sid, ssn);
-> +	sctp_stream_in(stream, sid)->skip_mid = ssn;
-> +	sctp_stream_in(stream, sid)->skip_valid = 1;
+>  	return 0;
+> @@ -171,9 +182,18 @@ static void sctp_ulpq_set_pd(struct sctp_ulpq *ulpq)
+>  /* Clear the pd_mode and restart any pending messages waiting for delivery. */
+>  static int sctp_ulpq_clear_pd(struct sctp_ulpq *ulpq)
+>  {
+> +	struct sctp_association *asoc = ulpq->asoc;
+> +	struct sock *sk = asoc->base.sk;
+> +	int ret;
+> +
+>  	ulpq->pd_mode = 0;
+> +
+> +	/* The lobby is already ordered and goes ahead of what the drain
+> +	 * delivers, which with fragment interleave on bypasses it.
+> +	 */
+> +	ret = sctp_pd_lobby_flush(sk, asoc);
+>  	sctp_ulpq_reasm_drain(ulpq);
+> -	return sctp_clear_pd(ulpq->asoc->base.sk, ulpq->asoc);
+> +	return sctp_clear_pd(sk, asoc) | ret;
+>  }
 
 [Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but can
+the reader miss a wakeup here?
 
-On DATA associations this records the skip but does not touch ulpq->reasm.
-For I-DATA, sctp_intl_skip() flushes the skipped message by MID with
-sctp_intl_reasm_flush_mid().
+sctp_pd_lobby_flush() returns whether it moved anything. The else branch
+of sctp_clear_pd() ignores that result and returns 0. In
+sctp_ulpq_clear_pd(), ret only covers the flush before the drain. Anything
+sctp_ulpq_reasm_drain() puts into the lobby, which sctp_clear_pd() then
+moves, is not reported.
 
-The only DATA reasm cleanup on a FORWARD TSN is
-sctp_report_fwdtsn()->sctp_ulpq_reasm_flushtsn(). It stops at the first
-TSN above ftsn:
+The only caller that uses the return value is sctp_ulpq_abort_pd():
 
-		if (TSN_lte(tsn, fwd_tsn)) {
-			__skb_unlink(pos, &ulpq->reasm);
-			sctp_ulpevent_free(event);
-		} else
-			break;
+	if ((sctp_ulpq_clear_pd(ulpq) || ev) && !sp->data_ready_signalled) {
+		sp->data_ready_signalled = 1;
+		sk->sk_data_ready(sk);
+	}
 
-What happens to fragments of the skipped SSN that arrived before the
-FORWARD TSN, with TSNs above ftsn?
+This sequence on a one-to-many socket looks possible:
 
-For example, say SSN 5 on stream 0 occupies TSNs 10-20:
+1. Two associations enter partial delivery with SCTP_FRAGMENT_INTERLEAVE
+   on, so sp->pd_mode >= 2.
+2. SCTP_FRAGMENT_INTERLEAVE is cleared with setsockopt().
+   sctp_setsockopt_fragment_interleave() allows this at any time.
+3. The peer sends a FORWARD TSN, so sctp_report_fwdtsn() calls
+   sctp_ulpq_abort_pd(). Another abort_pd path, such as
+   sctp_cmd_assoc_failed(), would work too.
 
-  TSNs 17 and 18 arrive early and are queued in reasm.
-  A FORWARD TSN with ftsn=14 skips SSN 5, so 17 and 18 stay queued.
-  Late TSNs 15, 16, 19 and 20 arrive. sctp_skipped_data() matches each
-  one, and sctp_eat_data() adds SCTP_CMD_REPORT_TSN for it.
-  The cumulative TSN then advances to 20, past 17 and 18.
+sctp_ulpq_reasm_drain()->sctp_ulpq_tail_event() then queues complete
+messages to sp->pd_lobby, because ulpq->pd_mode == 0, sp->pd_mode != 0
+and frag_interleave is off. sctp_clear_pd() moves them to
+sk_receive_queue in its else branch but returns 0.
 
-The sender sees everything acked, so it has no reason to send another
-FORWARD TSN.
+Two more conditions are needed:
 
-TSNs 17 and 18 are now at the head of reasm with TSN <= ctsn.
-sctp_ulpq_renege_list() won't free them, and sctp_ulpq_retrieve_first()
-returns NULL on the head MIDDLE fragment.
+- the pre-drain flush found nothing;
+- PDAPI events are not subscribed, so ev == NULL.
 
-Can this leave receive window and rmem held, and block partial delivery
-for the whole association until another FORWARD TSN happens to cover
-those TSNs?
+In that case sk_data_ready() is not called. A reader blocked in recvmsg()
+or poll() is not woken, even though the data is already on the receive
+queue.
 
-Before this patch, the same arrival order ended in a protocol violation
-ABORT at the first late fragment. The new REPORT_TSN path is what moves
-the cumulative TSN past the queued fragments.
-
-With messages larger than rwnd, such as the 1 MB workload in the commit
-message, the next message can't be partially delivered. On reliable
-traffic no FORWARD TSN arrives, so the association would stall until
-retransmission limits abort it.
-
-The later patches in the series ("sctp: only abort the partial delivery a
-FORWARD TSN skips" and "sctp: only start partial delivery when the
-message can finish") don't add a flush by SSN to sctp_ulpq_skip().
-
-Would it make sense for sctp_ulpq_skip() to flush ulpq->reasm by stream
-and SSN, as sctp_intl_reasm_flush_mid() does for I-DATA?
-
->  
->  	/* Go find any other chunks that were waiting for
->  	 * ordering and deliver them if needed.
+The baseline had the same return 0 in the else branch and returned
+sctp_clear_pd() directly, so this patch slightly improves things by
+OR-ing in the pre-drain result. Could sctp_clear_pd() return the result
+of sctp_pd_lobby_flush() in its else branch as well?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211121.1036527-1-austin.linux%40gmail.com
