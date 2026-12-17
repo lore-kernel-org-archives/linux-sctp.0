@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477127;
-	b=LBGEjqdoQXlFYghto7FNn6S5+1wLOizAwMd+Nvl+22H/1o2uYpny+dbccOTn+bA8MWAz
-	 8PLaxcQ9U8oVxgDP8hxRlnEEohZxfnnFsWoKw7NLH1AdUjtNqCW3OHYo6utjdqFiYgzc4
-	 yXQg6p/vfXN92qy11x5rzBY/8Qy83Rt/s4A4RShKnxYgSB+gjlPuuKDwQu9HF8p2GXkIK
-	 cwpVO1yyQV0UqgTkwkc+G4vx1wswLFEiLsS6DSuGlWg++SpjmhpfOAbbkNJELZR1I7Uh/
-	 gnBRBq7I5bfU7Y813WABnR0DVnT3iH47jKt4iGuegH7B7n+7LLUjd/I36GKrRAoLPcQ==
+	t=1797477129;
+	b=W/kaWs8/F7WiLiagDMaloBppDjT7U+mzl/X+HF0phDn2SHFeOrWQXjrPecoYshYOyyEp
+	 pi4hJihPGXQGAXucnZUbPqnx7mTnBaYsbTZTw+KS6pPOW6n2gLZySnjfVBHy6lB0dfcuM
+	 KptRjkQP+kMAPAvopsHVNDzhbiSEsvHC76UO3fyLNJqpwSILmWnM0XziJnvd37QtijdL7
+	 U+YJmMurS3lgmKnyQEi9Zjt0tUVS/ywC05oYz4ef8q4PfIqhdAcUcIFz7vG4mS5d7VrBq
+	 8tD4DHfvIQjnSZtbg1n4s/sxgq48/PzftsE/vL0A4mWOPQeYxaohr14mxwlPgRGE9sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477129;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nobHESXtWPpnkUmIT7RU8DO9jRypHWJ2LVHzK6GeV1k=;
-	b=JAUGc1MWgindMyxp3f3DkXwVEyn0n6sbyCTaWlvVZBwY6vXzYwngByG/naTxdSOdFV7+
-	 pvS4pFYwgBcZSaPuBpUtYkeItO/qdHdHVF3WKjSwCUS0hmJElRK9ys27b7TkxJTzgIPUR
-	 caVCKvR7ZZ/yTw5rwKpDYk1PIAF4GeXEQTi8cRDeBXBADbystL1wiskEND37S6rYjF2UH
-	 3f5iOsCVhhKy16TSY8eDGG8hEy2GnLgwhEwAm3js5d9slHiRu/NagUgLUqhG2V+mU+9/n
-	 h0vHWQHeJGJ4rybDeLaNisVWeE/HZ+Ds530KbALfmz8JUPG5VocjQPa+dpQbHf+D/JA==
+	bh=zeXOy5G07HGLKqGg2QMkXuM19pXloK2zfItl89RPBZQ=;
+	b=IPa1EyRPwaLrGaFWfJmL90evfFGCCrtjLUGkE/URQXKD9XDzHEgPNMzG8STij/m9IX3C
+	 2+Wi4iLr3uZmmeTd7TbOoHnwadUwCjz3AzkRv1mwlZRWjhe3sfbNYZOdSfvXliDujj3uB
+	 1Cg6tuk1ndQali3M39hcHQf1guaENk1O27GR3l0Lj7pKgHUbopfbZYg1S0E88Nn3qGpnx
+	 fddFlX9TX+6rhfRLmFF+SO2JV4miDzUUeKddvxjGb9iJKwVrLPFRlagNWZAKZZoCd7RHp
+	 h2rm1CPuJ8Pum7JKK8EqX98zeCDUFzXUN4I1MDmGeFsWT1ljaYLznpBcRxDo9vkj9HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE8RaEfL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSl6WP0E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA97A606A69D;
-	Thu, 17 Dec 2026 03:12:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1F1606A6B1;
+	Thu, 17 Dec 2026 03:12:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE8RaEfL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCF91F0156D;
-	Thu, 17 Dec 2026 03:12:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSl6WP0E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239E11F0156E;
+	Thu, 17 Dec 2026 03:12:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477127;
-	bh=nobHESXtWPpnkUmIT7RU8DO9jRypHWJ2LVHzK6GeV1k=;
+	s=k20260515; t=1797477128;
+	bh=zeXOy5G07HGLKqGg2QMkXuM19pXloK2zfItl89RPBZQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hE8RaEfLDZ1swH150dh8bmdlk4i4vnPC5StLtEulNiCHvR7PK4UrNWhd+hh9PCqij
-	 sLXPc0laSyZMSgeELCha1xVh25sQbarDk9vuEhHS3c7s67y9/bAdntQylhG9GTAFs6
-	 rgndg5spgTUU4zH+JkG5D2eODhHzWGeYbyOeSaktf6xS2pEIxNfbi5yGgsUx8NmC7r
-	 SU3kgTw/j4MIvIpzHrk6+qgxWV+zOeIS6Lj9/9mI3sshGITfn8nj0jWTuRi4912Je+
-	 mPzewI3HJHHQ+vjKSvE5jfh9dl4ktc2AjFGzhPEiN3hx9YNHLBCAiqq1UAxnPiVWhH
-	 67W3Z5yoz36bA==
-Subject: Re: [PATCH net 7/9] selftests: net: sctp: test an expired message
- that was only partly sent
+	b=cSl6WP0EVjimfiFVlsyr92HwnFv1bqEz2j+YJ3q/z0IxJhmPESlE0kvbOdCS0/vFv
+	 pRsIJVPSAcmyw3e5VlHkKzPY1Y6xH9yr8XB+SBMmp/h1Icj2vpPYivwf2wOX3kyLvE
+	 Z+8Nz/cig4m/zzR1+NXH6BbmaIxXyx8kmNBb3wZPOPsHWQFdIu6TBO9QsR11aT+o9N
+	 o0Fqm7bLUweDp1Rd+dqjYGTui2mABgXLX5QqD870kx6wMDYwDqASpAgOyfhCJbRXs/
+	 rbDjKzFbrJfKV+bM4LIjGyuEJ6dFl4eVVJnKDUyeWorMkkHVICOzdEJFnPd83ftzcB
+	 XUbdRT4nEBf7Q==
+Subject: Re: [PATCH net 8/9] selftests: net: sctp: test RTT measurement after
+ the timed chunk is abandoned
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,10 +49,10 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 03:12:06 +0000
-Message-ID: <179747712633.3147.1433327714192149334@kernel.org>
-In-Reply-To: <20261213211121.1036527-8-austin.linux@gmail.com>
-References: <20261213211121.1036527-8-austin.linux@gmail.com>
+Date: Thu, 17 Dec 2026 03:12:07 +0000
+Message-ID: <179747712768.3147.15830437942651358501@kernel.org>
+In-Reply-To: <20261213211121.1036527-9-austin.linux@gmail.com>
+References: <20261213211121.1036527-9-austin.linux@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,130 +72,89 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] Comments in tools/testing/selftests/net/sctp_ifwdtsn.c describe
-  the timing of the new cases incorrectly.
-- [Low] This patch adds unsent_tail_data and unsent_tail_long_data with
-  `.no_intl = true`.
+- [Low] In test_rtt_abandon()
+  (tools/testing/selftests/net/sctp_ifwdtsn.c), the comment above the…
 
 --
 
-selftests: net: sctp: test an expired message that was only partly sent
+selftests: net: sctp: test RTT measurement after the timed chunk is abandoned
 
-This adds cases to sctp_ifwdtsn where a PR-SCTP message's lifetime runs
-out after its first fragments were sent and acked, while the rest are
-still queued. The sender must skip the message with a FORWARD TSN, in
-several steps for the long cases. The client also checks that its
-SCTP_SEND_FAILED events report the fragments it never sent as unsent;
-the _data variants use DATA instead of I-DATA.
+This commit adds four sctp_ifwdtsn cases in which PR-SCTP abandons the
+chunk the client is timing for RTT. The cases cover I-DATA, DATA, T3-rtx
+expiry and priority pruning. Each case then raises the netem delay from
+50 ms to 150 ms each way and checks that the client's SRTT rises to at
+least 1.5 times its old value after eight pings.
 
 > diff --git a/tools/testing/selftests/net/sctp_ifwdtsn.c b/tools/testing/selftests/net/sctp_ifwdtsn.c
-> index 23ae508d8523c..dea6eaa2a4496 100644
+> index dea6eaa2a4496..f07421f9b60c1 100644
 > --- a/tools/testing/selftests/net/sctp_ifwdtsn.c
 > +++ b/tools/testing/selftests/net/sctp_ifwdtsn.c
-> @@ -13,6 +13,13 @@
->   *           the nft rule drops (part of) it, so it gets abandoned
->   *   marker: short ordered message on stream 0
->   *
-> + * The unsent_tail tests instead send one PR-SCTP message on stream 1 with
-> + * a lifetime that runs out while the client still has most of it queued,
-> + * then an ordered marker on stream 1. The client has to report the
-> + * fragments it never sent as unsent. In the unsent_tail_long tests the
-> + * message has more fragments than the server's TSN map can hold, so it
-> + * takes more than one FORWARD TSN to skip.
-> + *
+
+[ ... ]
+
+> @@ -598,6 +623,94 @@ static bool release_hold(void)
+
+[ ... ]
+
+> +	srtt = client_srtt(cfd);
+> +	if (!set_delay(netns, RTT_DELAY))
+> +		return KSFT_FAIL;
+> +	for (i = 0; i < RTT_PINGS; i++) {
+> +		send_msg(cfd, 0, false, MARKER, sizeof(MARKER), 0);
+> +		if (!wait_acked(cfd)) {
+> +			printf("client: data not acked\n");
+> +			return KSFT_FAIL;
+> +		}
+> +	}
+> +	/* spinfo_srtt is in jiffies, so compare it with itself: the new
+> +	 * round trip is three times the old, and the pings take the SRTT
+> +	 * to over twice its old value.
+> +	 */
+> +	new_srtt = client_srtt(cfd);
+> +	printf("srtt %d before the delay change, %d after\n", srtt, new_srtt);
+> +	if (new_srtt <= srtt || 2 * new_srtt < 3 * srtt) {
 
 [Severity: Low]
-This isn't a bug, but does this paragraph match what main() sends for the
-unsent_tail cases?
+This isn't a bug, but does the comment in test_rtt_abandon() match the
+check below it? The comment says the pings take the SRTT to over twice
+its old value. The condition only requires new_srtt to be at least 1.5
+times srtt.
 
-Before the PR-SCTP message, main() sends a warmup on stream 0. After it,
-main() still sends the marker on stream 0, and got_all() requires that
-marker:
+The integer update in sctp_transport_update_rto() also doesn't seem to
+guarantee more than a doubling on low HZ kernels:
 
-    send_msg(cfd, 0, false, WARMUP, sizeof(WARMUP), 0);
+net/sctp/transport.c:sctp_transport_update_rto() {
     ...
-    send_msg(cfd, 0, false, MARKER, sizeof(MARKER), 0);
+			tp->srtt = tp->srtt - (tp->srtt >> rto_alpha)
+				+ (rtt >> rto_alpha);
+    ...
+}
 
-The headers of both files also still describe only I-FORWARD-TSN with
-interleaving.
+sctp_getsockopt_peer_addr_info() returns that value as-is, in jiffies:
 
-sctp_ifwdtsn.c:
+	pinfo.spinfo_srtt = transport->srtt;
 
- * Helper for sctp_ifwdtsn.sh: I-FORWARD-TSN handling with SCTP user message
- * interleaving (RFC 8260) and partial reliability (RFC 3758).
+At HZ=100 the old SRTT is about 10-11 jiffies and the new RTT is about
+31 jiffies, so rtt >> 3 is 3. The eight samples then give either:
 
-sctp_ifwdtsn.sh:
+    10 -> 12 -> 14 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21
 
-# SCTP I-FORWARD-TSN handling with user message interleaving (RFC 8260).
+or:
 
-With .no_intl set, sctp_socket() skips SCTP_FRAGMENT_INTERLEAVE and
-SCTP_INTERLEAVING_SUPPORTED. That means unsent_tail_data and
-unsent_tail_long_data negotiate plain DATA and FORWARD TSN (RFC 3758):
+    11 -> 13 -> 15 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22
 
-	if (!t->no_intl) {
-		val = 2;
-		setopt(fd, SCTP_FRAGMENT_INTERLEAVE, &val, sizeof(val),
-		       "SCTP_FRAGMENT_INTERLEAVE");
-		set_assoc_opt(fd, SCTP_INTERLEAVING_SUPPORTED, 1,
-			      "SCTP_INTERLEAVING_SUPPORTED");
-	}
+That is about 2.1x in the first case and exactly 2.0x in the second.
 
-Should the headers mention the DATA cases and the stream 0 warmup and
-marker? Neither header changes later in the series.
+Could the comment say that the 1.5x check leaves margin for this,
+rather than saying the SRTT more than doubles?
 
-[ ... ]
-
-> @@ -179,8 +217,12 @@ static int sctp_socket(void)
->  	return fd;
->  }
->  
-> +/* @pr: 0 for a reliable message, else the PR-SCTP policy, with a lifetime
-> + * of UNSENT_TTL for SCTP_PR_SCTP_TTL and one retransmission for
-> + * SCTP_PR_SCTP_RTX.
-> + */
->  static void send_msg(int fd, int sid, bool uo, const void *buf, size_t len,
-> -		     bool pr)
-> +		     int pr)
->  {
+> +		printf("client did not measure the new RTT\n");
+> +		return KSFT_FAIL;
+> +	}
+> +	return KSFT_PASS;
+> +}
 
 [ ... ]
-
-> @@ -207,18 +249,15 @@ static void send_msg(int fd, int sid, bool uo, const void *buf, size_t len,
-
-[ ... ]
-
-> -		pi->pr_policy = SCTP_PR_SCTP_RTX;
-> -		pi->pr_value = 1;
-> +		pi->pr_policy = pr;
-> +		pi->pr_value = pr == SCTP_PR_SCTP_TTL ?
-> +			       (t->ttl ?: UNSENT_TTL) : 1;
->  	}
-
-[Severity: Low]
-This isn't a bug, but the comment above send_msg() says SCTP_PR_SCTP_TTL
-messages get "a lifetime of UNSENT_TTL". The code takes t->ttl first.
-So unsent_tail_long and unsent_tail_long_data, which set
-.ttl = UNSENT_LONG_TTL, send with a 700 ms lifetime, not 30 ms.
-
-The ttl field comment in struct test ("PR-SCTP lifetime if not
-UNSENT_TTL") gets this right. Could the send_msg() comment say the same?
-
-The new rto field comment in struct test has a similar gap:
-
-	int rto;		/* RTO.Initial and RTO.Min if not 300 ms */
-
-sctp_socket() also overrides RTO.Max, and the comment doesn't mention it:
-
-	if (t->rto) {
-		rto.srto_initial = t->rto;
-		rto.srto_min = t->rto;
-		rto.srto_max = 2 * t->rto;
-	}
-
-The send_msg() comment is still wrong at the end of the series. "selftests:
-net: sctp: test RTT measurement after the timed chunk is abandoned" adds
-SCTP_PR_SCTP_PRIO to it, but it still says "a lifetime of UNSENT_TTL for
-SCTP_PR_SCTP_TTL".
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211121.1036527-1-austin.linux%40gmail.com
