@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797671853;
-	b=Ocdg5jJ6Qio2ioMgLY4BWIt1/ESU7P5jIKkhREA0UtfXy0x0DtJTMaAdeeEBpqn+g1ON
-	 ELzY0UtnCD7KisLvduMOMdWzfTouCUqT744bNe3O2ySXiHw9v9udM2P8wQrLtu1VqwQsN
-	 WxIQ5gKxqzX+3u4sE5dmLmErj3yxfUSugpFT4poItb+mN6jn+JuTGL077QvG5p5XGaNcd
-	 5esSYzIa7RV3czULGDZzbisDZkSJYaCm6ksn59BgxLISSMnm3G8Wl0Fsm20uAxcVfCj5v
-	 q78M0iPRWXrjOt4/G+Gku+jUnQYkwIV3q4nJcIqBOmqk+to+Yf7Qm+42W75az23qTFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797671853;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797707763;
+	b=bQQt+qzwQEoX2P4bREZB82+znYNZHaVr/XbRM7e6Ua4B5Z/EUhK2TCKmG+m9xmsCjFBM
+	 DSBsxXdLiCsmPmekurSROeRNjuwlQq4MioHhHRq5NyA/Xx8PMGlrM8rvdTEhuIl5w6Gbn
+	 urj8VU2UT7NPLuxHXZ41vtKVp6jEYVu6ZBf8zMX10qTZpLrxkaucY8o5V6pB3hTgB7dMi
+	 rCucEJlDYz1eYvRMBn0NJEIu3vq2XvGkpF+KqZK6ihVw+DepsAx8c5estVrrrdXTUGxbS
+	 z83XAw9MnrYXO4iXBlbI5W/PwiKDT6Phpm4HWjp+cPgwpoR/F7Fb61WkRxHQdqH8qkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707763;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=u357tYwKOv17L3/FzBcSnn6L5GVKtFMbu0oQInqc83E=;
-	b=cWA1nr3li5Fw37+nXd71D/yWI6qdRYShHquxF+am60Km8NweTI3jHfMX75Nn1mS7u/fC
-	 5kY07usSKTAMBYWgZLwR3cOlk9SF+sY02Bb1xNTb2LB3RR7vh0IPj5iwBGuT2/D77nmk7
-	 vda77TIAzVqgtPR9dgak0acjY8/mBxCV1YyjUOzL/dN4SDvo+BMewy0P9egPz4EK0rbsH
-	 SnSHthRRMJlK8oA3NQPGVci/w0Ma4mhQ+SJirAB3Wo30ZOF1QM83SOjkB4Z5cooCbbWMz
-	 OVJw82VG8lWGqSCgxqeHgtUe0nsOp4UcU3XpvDyPkiTbj6+9sWtIbr7FAqcImJwlwvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQhU0eCs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=X6Wi8s9Rspyv4xzdNc5Tgzi970MH0QKBDi48zMJGVEE=;
+	b=pRbzX2nymgZ/aKFlaRo5zEqL0J8u8AJVpNPRFjFuanEh7W7UH7BpF33Iv7yNJdU8wQPw
+	 QtYIBzhbCShpr+DzBN/vi1yUpAk4sVfwvprSYStAyTH5LrXhNSfNoONBoxcN6bolUdC7Y
+	 kKk5MvEAUb+pCNhlNEP00nT4oBb4V7pbaoEAEscrKeLz0cFhXFCgqcPHCIoO0J8nFoay6
+	 jET6qvmqHLsRShKq6j57l+AoseEEqnECUOFHMMSDQUWYL8KlZS+vUa+d6czy00IzzAdl2
+	 Swj1JBGnMBVZgDVMQq4jKc4IuSOuGzwFC2lZB+qqSarqWDlAw3xGQE8vpHlM2kR/t0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=heapracer.io;
+	spf=pass smtp.mailfrom=heapracer.io;
+	dkim=pass header.d=heapracer-io.20260707.gappssmtp.com header.i=@heapracer-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pnn2Us2K;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A368606A332
-	for <linux-sctp@vger.kernel.org>; Sat, 19 Dec 2026 09:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A368606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48449606A32F
+	for <linux-sctp@vger.kernel.org>; Sat, 19 Dec 2026 19:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48449606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=heapracer.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=heapracer.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQhU0eCs
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b7d1c50fddso5236097b3.0
-        for <linux-sctp@vger.kernel.org>; Sat, 19 Dec 2026 01:17:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797671852; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UZbgbUPugcjMIcv0bttTHfuRZLCXnr0GSkCPvo8zthW2M5rYerJKylyDTPMdN/k3iK
-         p3IPGEQO+Bfx6YuYEWmFAIFbFm06f5RyxxlrQZQuTDm8FoSTEjWdVi/Dm88+YVJ3gxqN
-         gxmyzN3NgLcW4x/3sZgnBLdH+mT1kvsNsaaCxkixYXyxTYeobLnLzS2NmKyJXT/vvscz
-         w2uBm9lJ6IyJYX+Yvgk7xsI7K/QMr5Y3fPEkTrvvqZb0ZlP1kSO8/6xNhv8uiyQDACXB
-         mTWI3qOIoqGqNi4im0czoIi+ca31sXJ+cVUZZS2QNJ8rKyK9seowRYBsIgyk3flLGjMJ
-         N9Yg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=u357tYwKOv17L3/FzBcSnn6L5GVKtFMbu0oQInqc83E=;
-        fh=0uZH1/ZtW0sNJh0W0gu5lozN4a+v2e/hvsbFoVFIyV8=;
-        b=dFqD36HvcQnCxjk9oftPYfTBxNJXVEizSzQnrfaq1x+Lz00vk+91m/9lqn8apxZzVM
-         ExFMSfNAfaO1jrQp+qL69T5k+QbeVcQkYl9F04rZEZMEunXVZ7KgRLsnJe4LaQd/s2ni
-         /b/xZt7Etmp8UWwAVZ9dPn4Nb4mRcHobyr8LBNC4MfimXKbOHg57HSsLN76EwG7yIrr/
-         jKxvElms/9MRtslE+9vIRolRzlUDxvE7eQF3friBUWHX/zFvbRDmvhaxkRJ7dx5yKNE0
-         TH4+JkPSkFELhPbQeC9MzVKvnjB9a1sKyv4G5xQARXOng3n4r9gFIFs/2lB6SYQkd0Vb
-         EdIA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=heapracer-io.20260707.gappssmtp.com header.i=@heapracer-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pnn2Us2K
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94b084a5172so52275285a.1
+        for <linux-sctp@vger.kernel.org>; Sat, 19 Dec 2026 11:16:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797671852; x=1798276652; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=u357tYwKOv17L3/FzBcSnn6L5GVKtFMbu0oQInqc83E=;
-        b=pQhU0eCsoRw3vb7Yf+bwEM+IAnxuQeJA/VCJWPDNQdxAjZZhcO2RsveijFeeUOlm1x
-         h17RFCA1+pIjtqUEyE8gFeCiBc8/5N50Vuo+DHFo9kTlHhTnRQncgzxmNm5tIPmQZJV6
-         JmJ5S1j3Hz4DwaAH3Hcu1PmufMqL0D6/soBr46APThgTAczdM4y1L8bZRCAvnOde5u7v
-         wXsPQaIr3f20GYR4v34s0UnsuMa5atp51ZsLDznH5AgnNwmMG98Nc2S7SLrXo6h+VfCe
-         OLAXY21wymHrmrUr/0Ze+fwX7diCS+RaUZBO4FhjLwk2CJ4JYaKXo5+v3bfcLT0/y2yS
-         rDaQ==
+        d=heapracer-io.20260707.gappssmtp.com; s=20260707; t=1797707762; x=1798312562; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X6Wi8s9Rspyv4xzdNc5Tgzi970MH0QKBDi48zMJGVEE=;
+        b=pnn2Us2K4QxsatPO7wTBGxcR4rsiFQQ9w94l1goYnRhc98R5SC3mUBl36iPajpar8e
+         tMZlmKb7E0UNWGNiAfFMsdhUXBvrQJmwExJx5iolZJNuxC+ijW9YIG4ksQGnqxlnRTCS
+         7f6JkJkMbUnD+o2m1eqlnLwLnCEsT0HiKhYJOR4XoCvabJtPHUATLXvPV9mgaq151Uue
+         8mHGx28rzDH2q7VY9a9/GhzPbT5gQfRF5FY5IgWq3JCWcU4yBODpp4EpeVnHuJZKBRW0
+         ZjLBAe4w0OtVSi3w+1RNrKqGqNtwfeLExF23QMEWgYYG+mfIqGKMgIFMBh0UjVn0nNjf
+         6xvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797671852; x=1798276652;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u357tYwKOv17L3/FzBcSnn6L5GVKtFMbu0oQInqc83E=;
-        b=bHqZ4IbOjvQUkhfKitRr+Zv+Wapq5ggtvo+/mProM2pXkoy1kKDl09eXRnocmWs2y9
-         iDCDIwjptR8wXRIG4Ccn7sfIgJNKmHW1+oyVY5nim9pExOmQaEHmPxOzMDmqrGNlWLQ7
-         A1K5yHem34GfLXDpkzj/c/mr0EehtM6ToortxLNorlBx85grCfmAnfVkTtrMOMg5VylR
-         ORpprPQw8tDp3RMfr6yKrWmT+dzGMtqAx2DniFytdE0wLlWwfo8rjalJzIVFc3mGd48F
-         GYwgv+bB4H8e0vbEVVm8l12/JiDDuTEKqr+mNUE0rMnXQpHeds408s8lLW0UWk0b1S7k
-         IUDA==
-X-Forwarded-Encrypted: i=1; AL+hErG8kBwqhBQ62/Ndad/OhSC43Qc7AU0aU3wI16/SeN8LYwtfzgBQneCltdiQTwcrBNeL9p1HhoDRHyQz@vger.kernel.org
-X-Gm-Message-State: AB4q+uF23uZ0K5jQ0mD3QZMhR19yziKnsIBKs7f1/Mv4bdmVTmW7HNHj
-	S95dMx6TIOTauCVfejhrZTDzA5H96B63JrRW1hTBXldtGqFZjn16qY4FbOvEnc07cvH0Ef0TZDx
-	XnT5lIZlqa3ILaVsZhorOqQH+D7/SSdw=
-X-Gm-Gg: AZFdTZeUMjaxvB5UWGV+TcdFIQjPskibs1tQNK87k1AFZ0ds3CJvasVJkK0Go+fH13p
-	vU8hGSzjr4WKdMQA/jvKLzHEELoBgDecYQy+RZowyEKyIvAmAeNM2dTODV25xh34SJ9+tSlW87v
-	ZRmzNrHnAoDIE3VxbfFfVFEjqYXK76T07bmxY6mZE5gV0bkHHlksz98hgcL9/JsL9aFem4e9OHk
-	NEJJB9e45Z+xUsEBbkcqFGzIhwb/EMqk8r14QhdQrCyLRexdSYIXSj28KkZMuvp68y1qQULxYbd
-	sK41/NxMilMaRqFw5u8H/+K5XPo7VD4nAVqT+kyztb97qMKxQKOrUwvZ9B0YGob9JvTdAw7jp8P
-	Mp/mHIV9n+se68sNkcMz3kDb40h5ZGs3q6DOHHdBFb/lhPdImrpySxiyYe7KL+EyLpCO+ZCs+Ri
-	fmzn2Y
-X-Received: by 2002:a05:690c:f8d:b0:8b5:6e9:2175 with SMTP id
- 00721157ae682-8b8e33c2b07mr5081477b3.33.1797671852219; Sat, 19 Dec 2026
- 01:17:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797707762; x=1798312562;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X6Wi8s9Rspyv4xzdNc5Tgzi970MH0QKBDi48zMJGVEE=;
+        b=G6siHB+SlgjjENCkfoHCmqyd6mbK07qxQpfueVeQxM8odghPPY0iZz3M8GXaTpW2/Z
+         5MZTqf6RXFZj0t086sSGfsGtA9VIWR4xYt3TxvDVY5WdA/wNvYvgIwZuckrwlbmDuesO
+         hNW45GGFdJIZX5q3v9AkQtr2ofz/JTNoI2YxZQB5Amef/Q6IUxdYsnUVahRyWCIthqKC
+         YH9nULA8C7+vvK89NEu7koJvDvA1ecStCo0SxtIaID1HhXa2FIx5iomQOkRVDz/ESG0F
+         kY74aaOCyoWN2Avl+cgmtsFx/4kiqE8/XjXIym8KVwXcd9ccUy3X013+AC5eM6NCpjBZ
+         H0Zg==
+X-Forwarded-Encrypted: i=1; AL+hErG6HpzRMJ1evXCf+aacBiBYliNVanO5ycro2TQr7istEvoRyTfEenFmWOHsYCbpiDBKLW320cpuoIji@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMr/k9bmY+aAQenNDbmkSTQEV2CXPiS/0Q+lw4UmhDh9AafRZT
+	J0fIRfhnOgPVA7LJY9oMsiO50Zokio16Jlqa90Q+DmSARAzRs/Ru5Dio4kaTNj6s24au
+X-Gm-Gg: AZFdTZdOl+5EiWbWWdeMJsZ3mLdamCOj8oQ6rQb8hwxehiW2GK8WLGak61ARLVi7/Ne
+	ea2joWikUa5WvbMdgicaadoF9wg1b3zptqArYcialmacPFDuBw5CUi38kgId3qklB9xD9sphqIv
+	W0e3rCSoJ+NzOr3KHW4RAeM/K3pSdknyhZMzoSbRoqj4Tb/1gXC2Cm8CS+DGuAw6179AEFmNxjH
+	qo8x4bDK0O2iZg/XJN+WofTNBy+l+es6Sla6KOjn/DL75MIfYRXZy9AU+UyjcacZHmE3Uazj8Il
+	9c2JY+Wm8wv/cVp/0AICLWvwWEZWYg75Nn0kh8l1hNWp/s/5o60tbWeX8xQ1ywmGgDuli+Hfc9I
+	XJk6lj5bKaFYTtfQrIy8CIGk+IdPrt5WDOuHiZY27cfj9G7uBLVNbpvXJ5z8ut63tjEDDdcRr6H
+	x+GrlWDz3TQ7T3SKX+8xs91Oe0OYLNEnMB99R1y7GTounX8ZhNVgZXcE/r29NVzZKiOs2kRk57Y
+	JnBp+e1VNdN8hhDSZfHAheUwp1tHXSPemylWSFmNHVFykHdjIUsTtDDPlPZPneMO86/dDjoceW6
+	IlYbJ+e2UIPFJgUKLgfu1Vyx3JcZX9WE4Fgx2S62Y+GNydDrqEMtIQ==
+X-Received: by 2002:a05:620a:a883:20b0:94b:7909:b201 with SMTP id af79cd13be357-951e0a9d427mr403687585a.4.1797707762137;
+        Sat, 19 Dec 2026 11:16:02 -0800 (PST)
+Received: from heapracer.io ([152.232.133.162])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95262f128dasm110981985a.31.2026.12.19.11.16.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 11:16:01 -0800 (PST)
+From: Xin Yi Hsu <xy@heapracer.io>
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Kent Overstreet <kent.overstreet@gmail.com>,
+	Wyatt Feng <bronzed_45_vested@icloud.com>,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] sctp: clear stale outbound stream state on shrink
+Date: Sat, 19 Dec 2026 19:16:00 +0000
+Message-ID: <20261219191600.90451-1-xy@heapracer.io>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -105,56 +104,86 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044738.3926117-1-l1za0.sec@gmail.com> <179765572588.382735.10520326073756202851@kernel.org>
-In-Reply-To: <179765572588.382735.10520326073756202851@kernel.org>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Sat, 19 Dec 2026 17:17:18 +0800
-X-Gm-Features: Aa3M54oghxdKWKC-6PU8nXfa8Lx9FmvCeShVNSGzOI-q2gBIlW_fOpzd76McjFM
-Message-ID: <CAAwbnpfQzH6Xt2M31xgR9D2fqYTUE4a9yrnUrpwoqj-VorW7+w@mail.gmail.com>
-Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
-To: netdev-bot+sinfo@kernel.org
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 12:48=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrot=
-e:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+When outbound streams are shrunk in sctp_stream_outq_migrate() -- either
+when INIT-ACK clamps the negotiated stream count in sctp_stream_init()
+or when a denied ADD_OUT_STREAMS request is rolled back in
+sctp_process_strreset_resp() -- two pieces of stale per-stream state
+remain behind:
 
-Hi,
+1. Since commit 2075e50caf5e ("sctp: convert to genradix"), shrinking
+   stream->outcnt no longer frees or zeroes the removed struct
+   sctp_stream_out slots.  Slots previously marked SCTP_STREAM_OPEN
+   during initial setup retain state == SCTP_STREAM_OPEN as well as any
+   mid/mid_uo sequence numbers (affecting both standard DATA and
+   interleaved I-DATA streams).  A subsequent ADD_OUT_STREAMS re-exposes
+   those slots as already open before the peer confirms the request,
+   allowing DATA chunks to be transmitted on unconfirmed streams and,
+   for non-interleaved associations (!peer.intl_capable), setting
+   stream->out_curr to one of those streams when a fragmented message
+   is partially transmitted.
 
-The issue was identified by a tool developed by our research group.
-The tool combines static analysis with LLM-based analysis to identify
-potential bugs in Linux kernel drivers.
+2. sctp_stream_outq_migrate() drops unsent DATA chunks for sid >= outcnt
+   via sctp_stream_shrink_out() (without calling sctp_sched_dequeue_done())
+   and frees/clears their per-stream ext via sctp_stream_free_ext(), but
+   never clears stream->out_curr.  If stream->out_curr pointed to a
+   removed stream, the next outbound dequeue with a non-empty
+   out_chunk_list on any stream scheduler (FCFS, RR, PRIO, FC, WFQ)
+   dereferences the stale stream->out_curr->ext, leading to a NULL
+   pointer dereference or, if a fresh empty ext is later allocated for
+   that sid, treating the empty ext->outq list head as a struct
+   sctp_chunk (list_del corruption).
 
-These issues were identified through analysis only and have not been
-triggered or reproduced at runtime. Therefore, we do not have runtime
-symptoms or corresponding kernel logs to report.
+Fix both as a single logical teardown step in sctp_stream_outq_migrate()
+for removed streams (sid >= outcnt): clear stream->out_curr if it points
+to the removed stream, free its ext, and zero the struct sctp_stream_out
+entry so it returns to SCTP_STREAM_CLOSED with zeroed sequence numbers.
+Surviving streams (sid < outcnt) keep stream->out_curr intact.
+sctp_stream_update(), which replaces the genradix, only runs in
+COOKIE_WAIT, where stream->out_curr is always NULL: no DATA is
+dequeued before COOKIE_ECHOED, and the stale-cookie fallback from
+COOKIE_ECHOED purges the outqueue before returning to COOKIE_WAIT.
 
-Best regards,
-Haocheng, Yihe
+Note on tooling and testing: AI-assisted analysis was used to identify
+the root cause and draft this patch, which was reviewed by the author.
+The bug was reproduced by an unprivileged user on an unmodified v7.4-rc7
+KASAN kernel (no kernel modifications or fault injection).  Built with
+W=1 (0 warnings) on v7.4-rc7 with KASAN, PROVE_LOCKING,
+DEBUG_MUTEXES, and DEBUG_ATOMIC_SLEEP enabled, and verified in QEMU/KVM
+against the private unprivileged loopback SCTP reproducer with no KASAN,
+lockdep, or list-debug warnings (kernel selftests were not run).  The
+standalone reproducer is available privately to maintainers upon request
+(omitted from the public post per
+Documentation/process/security-bugs.rst).
+
+Fixes: 2075e50caf5e ("sctp: convert to genradix")
+Fixes: a5f8a90ac9f7 ("sctp: stream: fully roll back denied add-stream state")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xin Yi Hsu <xy@heapracer.io>
+---
+ net/sctp/stream.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/net/sctp/stream.c b/net/sctp/stream.c
+index 30037d0ca160..49d8bda80b3f 100644
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -98,8 +98,14 @@ static void sctp_stream_outq_migrate(struct sctp_stream *stream,
+ 		}
+ 	}
+ 
+-	for (i = outcnt; i < stream->outcnt; i++)
++	for (i = outcnt; i < stream->outcnt; i++) {
++		struct sctp_stream_out *sout = SCTP_SO(stream, i);
++
++		if (stream->out_curr == sout)
++			stream->out_curr = NULL;
+ 		sctp_stream_free_ext(stream, i);
++		memset(sout, 0, sizeof(*sout));
++	}
+ }
+ 
+ static int sctp_stream_alloc_out(struct sctp_stream *stream, __u16 outcnt,
+-- 
+2.43.0
