@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779212;
-	b=VA4xeJ9sAwW/QzEQByG+54dT2RpR0dacxCh+DSYNWSVr+voQVQjJZkDgiVswjF+7WY6b
-	 r3nqJayfuVhUV1EgzlcV/TEEZGvoOCzDXa3XOxsN8ZRqoCKdp3h9aWxB+z9y5aYV7WiNf
-	 YpKsbVJGb6mEmkGCzzOQWsWmlDSek/gjfB99tBjG7dSKoOh9wwfzIVD2OhVedzTfNdblJ
-	 gRFZIu3gnK8WNVnEmdRjOlaNmxtJntNSW/RUWzlBcVp9+yTwUIzaovWVQAQbvrdgfKioI
-	 8O2TFV/4d9xF9wT1vY30vmefiPMIcN1hJaBvLd+KFSQhBHNKZrPtbnNV2wfCkSlXkcg==
+	t=1797779409;
+	b=efoxHTCP1Oqy3d3+iG4d1SjqKLctkmjrQ56jVihKAZgjEAvTRAWwca3pHgf/WB0Myg+q
+	 vzRcIasHSxsMus+gZZaEKUwdi4Rh9SE31VDzHZZmsjlSUwfK+/n/pXQBk6tmgX/VCviZa
+	 +2R8PWO2WBOmrvfyTxBExE25d49hgO0/z7VgEEtqX6EXmqqoeIWdx6JgbHyPVJo9ukyt2
+	 E6PfRmG0blDm0OILyD2EgMSGS74dF2IRERbk0brX1viXqV3jMVndwfUlkh++gaParxlDu
+	 DMm7gdOq0oOWY7I5yRkn0FyPWgU7t+Jm7nxX8XlnUq1vdrlU9SbRTePcEE4AYw52iRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779212;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=u0TZokz46hI7QUHZcvsXwjRZwDxjRcipcrd4cnh5dFo=;
-	b=qH48zGycXyOQqNSZcpYlwejIrXBHiL9cqz5yVDOvoUkSjGMOLBjO6+ktQnsgszCYSGoF
-	 85Ic9GsnavJmaK2SZxHAW9ozrK5DrHUjU6HYCgDqjZ89KoaGV4BXrK9F3XYvdxgOiAETm
-	 tNd97HOdyzToT76p2zOSlkUwNV5lrjih0efrPGHN+if4MTc8IN0RHCmHHSJ+WF2XUhenL
-	 RSf1GYBJ2rxSRi5UWXvcfdoHPPeLJ70GIDaWY4AQOZDdsmySHB1TwBgVBnqQ2JOE3LxVK
-	 X9FpZnRt3lkg0u+vudKPCjOpDi9Cz3YqyxdmBJuyF+a6xb8UAbraczyJuZUDQ7h7l6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779409;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=vjrHOJekgIguebIN0qpwIXbBvBTqsu0gmMiehYEKFvA=;
+	b=FiEmP/KkWWlzVgTNBELKNKrS5otnZKgTKelaq4q26lJ73IzMG4/L2KC2tk6WufrsLg/2
+	 GufRmBtCpWvfQEK+T0jERPUv3BVF9wza6JAbibus0g0IBYMMYWIKerSYWkE6+mTMEYpZv
+	 i+IH+c7FY8pDDtEZ9Ujo0UEdvjKLTYN4kyNJUVcKSmerVw9IP8dhTB7DiOcbDKyjBFKWb
+	 5S7XIiUDZ0hMr7UzxZu8j66dep6T4UppKZSCm3Vjq9puhn6WRO//iLcxEvPbv/4BUebtj
+	 kh6qv77AEJnNF76i4+4bJZkv4DHimhUWYfNpENseyv9YY054B0R/v1Y0GvcVhxUZXEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8+LbyGl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MscTfMM6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37249606A31A;
-	Sun, 20 Dec 2026 15:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FAB606A32F;
+	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8+LbyGl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89CE01F000D9;
-	Sun, 20 Dec 2026 15:06:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MscTfMM6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32F451F000DE;
+	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779212;
-	bh=u0TZokz46hI7QUHZcvsXwjRZwDxjRcipcrd4cnh5dFo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=l8+LbyGlUJFyVpZHJr5emAbZVZEG+SsJ1OhIuZ32lWgqsyE2f/aKHARl7jfpZWSOl
-	 ZWokQg1jQS62zUHOkoVM1jbpz9wIhYBFw0ExTMCGNDIgOinyL3hP7WQQbJETFp1bt+
-	 Y+TlC/CXy8XsV1HQXh4IFWsWhONn5jPl0m69M9IS7JzmFE72YKQ4Sqv1/r0BpLEsa0
-	 fofhF2l3LAQ6m4fB2WCoQr4RyXVDDvDEZjJZ9o85SUTB4E2OZRmwKqkoBiF6/gE+V6
-	 ikktyHz2sVoSJ2Qv3cEmS4Yc9jVLjo97HojwU0r1LB5UMy+2Hzg3rWe7cLnyl2O2F6
-	 okDr0jK6yPsIg==
-Subject: Re: [PATCH net RESEND v4] sctp: fix use-after-free after association
- migration
-From: netdev-bot+sashiko@kernel.org
-To: pkfxxxing@gmail.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 15:06:51 +0000
-Message-ID: <179777921110.3147.17268079823052618083@kernel.org>
-In-Reply-To: <20261217030320.1656545-1-pkfxxxing@gmail.com>
-References: <20261217030320.1656545-1-pkfxxxing@gmail.com>
-X-sashiko-severity: Medium
+	s=k20260515; t=1797779409;
+	bh=vjrHOJekgIguebIN0qpwIXbBvBTqsu0gmMiehYEKFvA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=MscTfMM6w0DVIdRXw9AQ0gdjek3uIYwYfGz0lSiF8xmeypGrrWH8E+gUVIcYTkjTn
+	 /usFxGRbKmF8wa1rkGYf9PFb8A8ZNP77TVv6SkIN8n4oXLcrK3DoLY2L1SDb7ey/6Y
+	 GfYJv9NU/KWnVXTXVjljOXP3pgFomdJaCZwhGK/pHNNRXDsGII62Au237c6GQxjQ7j
+	 x0JpaL8M4KUHlbbJwKP1zYi24OecmNUlMsECryGy3LXtew2CNyWCtysIx2yC3aCHEG
+	 CdywMuFaB0whLRIvEKopakQ+Z7Ce32asvvHc6t9/9apcX7jHbOSus8xdErz72DfVHx
+	 kgSDQC6t5FtVg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 298A53809A18;
+	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -63,126 +53,43 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net RESEND v4] sctp: fix use-after-free after association
+ migration
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179777940781.2821431.15410908623879528485.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 15:10:07 +0000
+References: <20261217030320.1656545-1-pkfxxxing@gmail.com>
+In-Reply-To: <20261217030320.1656545-1-pkfxxxing@gmail.com>
+To: Yong Liu <pkfxxxing@gmail.com>
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hello:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Thu, 17 Dec 2026 11:03:17 +0800 you wrote:
+> SCTP timers and ICMP error handling can cache asoc->base.sk before
+> locking it. If accept or peeloff migrates the association in between,
+> processing under the old socket lock can race with an abort on the new
+> socket that frees the association's queues. Transport and association
+> references do not keep those queues alive. With mdelay() instrumentation
+> widening the race, KASAN reported a slab-use-after-free in
+> sctp_chunk_abandoned() from the T3 retransmit path.
+> 
+> [...]
 
-- [Medium] The patch moves the "does this PMTU actually lower anything?"
-  filter out of sctp_icmp_frag_needed() (net/sctp/input.c) and into…
+Here is the summary with links:
+  - [net,RESEND,v4] sctp: fix use-after-free after association migration
+    https://git.kernel.org/netdev/net/c/89bf6b8aabed
 
---
-
-sctp: fix use-after-free after association migration
-
-The SCTP timer callbacks and the ICMP error handlers now recheck
-asoc->base.sk after taking the BH socket lock. If the association has
-migrated, they defer or skip processing. The PMTU "does this lower
-anything" check moves from sctp_icmp_frag_needed() into
-sctp_transport_update_pmtu(), and asoc->base.sk is now published with
-WRITE_ONCE() in sctp_assoc_migrate().
-
-> diff --git a/net/sctp/input.c b/net/sctp/input.c
-> index 9494cfa51106c..555695718abf9 100644
-> --- a/net/sctp/input.c
-> +++ b/net/sctp/input.c
-
-[ ... ]
-
-> @@ -372,12 +372,7 @@ static int sctp_add_backlog(struct sock *sk, struct sk_buff *skb)
->  void sctp_icmp_frag_needed(struct sock *sk, struct sctp_association *asoc,
->  			   struct sctp_transport *t, __u32 pmtu)
->  {
-> -	if (!t ||
-> -	    (t->pathmtu <= pmtu &&
-> -	     t->pl.probe_size + sctp_transport_pl_hlen(t) <= pmtu))
-> -		return;
-> -
-> -	if (sock_owned_by_user(sk)) {
-> +	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
->  		atomic_set(&t->mtu_info, pmtu);
->  		asoc->pmtu_pending = 1;
->  		t->pmtu_pending = 1;
-
-[Severity: Medium]
-With the filter moved out of sctp_icmp_frag_needed(), can a PTB that
-lowers nothing now overwrite an earlier pending reduction in
-t->mtu_info?
-
-Before this patch, only values that could lower pathmtu reached the
-deferral branch. Now every ICMP_FRAG_NEEDED or ICMPV6_PKT_TOOBIG value
-is stored whenever the socket is user-owned or the association has
-migrated.
-
-Take an example where pathmtu is 1500 and the socket is user-owned:
-
-  PTB mtu=1200  -> mtu_info = 1200, pmtu_pending = 1
-  PTB mtu=9000  -> mtu_info = 9000  (the parent commit dropped this one)
-
-When the owner releases the socket, sctp_assoc_sync_pmtu() consumes
-only the last stored value:
-
-net/sctp/associola.c:sctp_assoc_sync_pmtu() {
-    ...
-		if (t->pmtu_pending && t->dst) {
-			sctp_transport_update_pmtu(t,
-						   atomic_read(&t->mtu_info));
-			t->pmtu_pending = 0;
-		}
-    ...
-}
-
-sctp_transport_update_pmtu() rejects 9000 with the relocated check, but
-pmtu_pending is still cleared. Is the 1200 reduction then lost, so the
-association keeps sending oversized packets until another PTB arrives?
-
-> @@ -410,7 +405,8 @@ void sctp_icmp_redirect(struct sock *sk, struct sctp_transport *t,
-
-[ ... ]
-
-> diff --git a/net/sctp/transport.c b/net/sctp/transport.c
-> index 6ea55b9fbde45..2124e73f7e794 100644
-> --- a/net/sctp/transport.c
-> +++ b/net/sctp/transport.c
-> @@ -404,6 +404,10 @@ bool sctp_transport_update_pmtu(struct sctp_transport *t, u32 pmtu)
->  	}
->  	pmtu = SCTP_TRUNC4(pmtu);
->  
-> +	if (t->pathmtu <= pmtu &&
-> +	    t->pl.probe_size + sctp_transport_pl_hlen(t) <= pmtu)
-> +		return false;
-> +
-
-The relocated check also runs after the SCTP_DEFAULT_MINSEGMENT clamp
-and SCTP_TRUNC4(). Was that intended?
-
-A report below 512 (including mtu=0 from older routers) is now raised
-to 512 before the comparison. If pathmtu is already at or below 512,
-that report now returns false here, where before it went on to
-dst->ops->update_pmtu().
-
-Neither change seems to be needed for the use-after-free fix. The
-commit message only says:
-
-  "Skip socket error reporting after migration and check PMTU only under
-  the owning socket's lock."
-
-It doesn't mention that filtering now happens after the value has been
-recorded for deferred processing. Since this is tagged for stable,
-would it be better to keep the original filter ahead of the deferral
-branch in sctp_icmp_frag_needed()? Alternatively, could the commit
-message describe the behaviour change?
-
->  	if (sctp_transport_pl_enabled(t))
->  		return sctp_transport_pl_toobig(t, pmtu - sctp_transport_pl_hlen(t));
->
-
+You are awesome, thank you!
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217030320.1656545-1-pkfxxxing%40gmail.com
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
