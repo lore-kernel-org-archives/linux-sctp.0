@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973808;
-	b=x9wqnn4zu8YTR1jX4n1PT9n6gPXJrjIAZmZYJNOdxMkuatTnHTGo37w0Y4MlE9MVQiwA
-	 eLrK7qbO1/Ty33skB8P7G27zGzWKZNc6SjJuIrsw6tIwflfgNtSjYqHuTspYjKwdMR08B
-	 g32dAl/Dcn6W4zUurNQMKZY9Ktf+2EZw13R6wdtO2tmAOo8imJYnzGdAMspBmSXdGtnjv
-	 rYeJNMEN4xnvbW9z/aNQTUxPeYnbGk+Z5b+U+IJjcHzIBfYRyJv9ex9w5MlLRR6jidIft
-	 jrq5vzEEt+ZFUzIJHMy7l8JF4kxkO+OvL5aF6M2GKX65y56wRedVqWZE0bOGHt9LEAQ==
+	t=1797981613;
+	b=j4nkm8pQ51JCAJmZwH1k5FWqsx1ag8XEvorhsb+T67pvt4xDIWzmrKhQ61coy4AgbY2q
+	 QE7jeat1Qzionc9b+Yzqzw0cEdiJFUyOvuylIS6SCB/2c6GMiQl43l/hCPAp65QH0Rvxb
+	 5JCsiQxE9jxfIwWXaJ7IxR9Rlw9/tGYbIfRLMPfSJCmaJJCei5tu0szWt8CYd1aMpJGaK
+	 s0rcuxFUNnmYeEcqABEZznzMQWfJuWQ1KOFIKfqDpV2zhfdXi5MBlYfJRd2iONVC5w6By
+	 QbUhEZ85jYahvH9rNDb+Tii8rtjCgFO32adAYoKr8Tw8yRmCNDt7eCZc/mXOTP083pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797981613;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=79cIel4CggDtKFeQmY7hjW/ldQ4lpYf4f3j1b1uuGEQ=;
-	b=Tdsi9Y0vub8zDuSiIViFN6xs58UEpwMsODAwH9qrZEmGb9ZnEFn6d3YEYO0s5AxtFl4u
-	 uNs9uPJo3Rq1zFM/YO6cuICwjS0Ivv2VfwAff2/3fqC1HJYlcKdgAbbIu9q4/FbgvRMbD
-	 csXnTe3j/n5yryaRrBB4J/RkuKotDGtG0TacmKCQP5y/0y6Zeyf+iuSgE9ydgzz41PL24
-	 0Y2XlqPa0lHEeAy0T0Zbul7lHiAwOmeegYe47ggWlgDRGA+HI/i4P5bhPB4n5JHOTrZxd
-	 RyCP74DbGuJNdrjsJA5MPiUF9732XvoE/ER0CfN5Fh2BAtR4mU+AuSefuJaOePv5shQ==
+	bh=i1ilw8ysbh1CYV18PjseX8b3tiidPR/8HIO7CSO9ffc=;
+	b=PWhOWWgQMvFzPojXrZWSynM0C1eEwHozJ60gGKSKLevzeHLRgCvMHv/NJ8I+/sVDWyWy
+	 ttm7XNr+pdU6dQOOtjFJVkb0McMAU6nZN+XyCXnq7fulPdyGlob9+E46nizz0tlnNpozd
+	 5jxz5fiOpW6IIn7PX1CGs+SWE6tSgF0Urer7DUZYK0v14vEteCUqKcgISf8e7OQYCe9hr
+	 i9LKxhNu4NzSUvyxSN/45UXRrc0d3BU2eRhefXJk76QgiL+BbGElU0TIa9ODPkTKAFg8R
+	 biD0w1V1YLZzq3UkutymJ38wW2TWhvU6Fd/C6vCRIxfl21g3OWtGkYcW/X/cvMpnAXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T1/lArip";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrjveW29;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AD5606A337;
-	Tue, 22 Dec 2026 21:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A9B606A338;
+	Tue, 22 Dec 2026 23:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1/lArip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCFD1F000D9;
-	Tue, 22 Dec 2026 21:10:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrjveW29
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0080F1F000DA;
+	Tue, 22 Dec 2026 23:20:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973808;
-	bh=79cIel4CggDtKFeQmY7hjW/ldQ4lpYf4f3j1b1uuGEQ=;
+	s=k20260515; t=1797981613;
+	bh=i1ilw8ysbh1CYV18PjseX8b3tiidPR/8HIO7CSO9ffc=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=T1/lAripcDDf/JYPeb5JCKNIZaFTMwe2dgKS+tL/tz5l8OmnSaD+L07zvqCtchq0U
-	 yVq2oZ9MsQmsY6SXTxridA0iujqtvGGtNDId1ucPsvsHCH4t2GoyMPe69V6uBKNH1W
-	 +m7NJJ7UnGZZBzPokjbCq826X520INwV7wQ2zk7uUV4NMtBhf7VT/8VfG9WEeKdRuP
-	 /PyEMxKSlYnqD0+DvR+KHkaOQgRQutfwlKdi6tJAHaRs+T5SZKI4Ny0soubp2DjLEf
-	 Od5sQlXA+X+tZfjcTz0u81YsNLE2GhqSMU3NlUBLmWdjAjK+eqdsJk4Rfb9QlohDQ0
-	 P31+KBxt7abXQ==
+	b=DrjveW29I6kUFjSokdMUQBXX/8kqWc1SpN9kXV3kBMnC1kECF6Fmy/HAlnqRp++Uc
+	 GgbJSeCmcH3cbGwKzxZgU55lCwG8eVqdLbLy1h6J9XPiep3CRm17qwLt9QgCiTtVdl
+	 xcKjC4dG2xDABDjHbAhpFaQbhl4QlDAjcVXwUA7l+QdXsyt6vlrf7JwL35m2y3MiSd
+	 X6M8D5j92gTnY0UmZ+Gjdz7A8jtBKD/xk7NKwK90+j7VQ58or7lpP6m/dK4n1ltlV/
+	 PnUnMEHH9+oyhJCxLxwlnGTTndpZfTQknOaNymqN70LyuX972UDIPp5Yo2JHbNDthj
+	 LpRvRQ1FEYQQw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32C0C3808236;
-	Tue, 22 Dec 2026 21:10:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9E203808236;
+	Tue, 22 Dec 2026 23:20:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
@@ -54,42 +54,37 @@ List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl
- handlers
+Subject: Re: [PATCH net v3] sctp: preserve linked associations on send errors
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179797380674.1280426.16827678147483469850.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 21:10:06 +0000
-References: <20261211171106.2775243-1-irogers@google.com>
-In-Reply-To: <20261211171106.2775243-1-irogers@google.com>
-To: Ian Rogers <irogers@google.com>
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ <179798161149.1339459.15194334266326028761.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 23:20:11 +0000
+References: <20261216182843.515742-1-ryosuke@ikotaslabs.com>
+In-Reply-To: <20261216182843.515742-1-ryosuke@ikotaslabs.com>
+To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, daniel@iogearbox.net, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- elkin@google.com
+ horms@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Fri, 11 Dec 2026 09:11:06 -0800 you wrote:
-> proc_sctp_do_rto_min(), proc_sctp_do_rto_max(), proc_sctp_do_auth(),
-> proc_sctp_do_udp_port(), and proc_sctp_do_probe_interval() point
-> tbl.data at an uninitialized stack variable new_value before calling
-> proc_dointvec() on writes.
-> 
-> proc_dointvec() can return 0 without writing to tbl.data, for example on
-> a zero-length write (*lenp == 0) or a write at a non-zero file offset
-> ignored by proc_first_pos_non_zero_ignore(). What happens next depends
-> on stack auto-initialization:
+On Thu, 17 Dec 2026 03:28:43 +0900 you wrote:
+> An addressed send can create an implicit association and then drop
+> the socket lock in sctp_wait_for_sndbuf(). Another sender can find
+> the association through the transport hash and establish it. If the
+> creating send times out, sctp_sendmsg() frees the association and
+> the other sender loses its connection. Holding a reference keeps
+> the object allocated but does not prevent this teardown.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v4] sctp: Fix uninitialized new_value in custom sysctl handlers
-    https://git.kernel.org/netdev/net/c/0e2485b4b5b7
+  - [net,v3] sctp: preserve linked associations on send errors
+    https://git.kernel.org/netdev/net/c/d91232657fbf
 
 You are awesome, thank you!
 -- 
