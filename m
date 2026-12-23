@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798057667;
-	b=tIlNCpwLlnxV4Av/aJMdgDpntG7kcM6T2vDBRZZ1wBv0f0MnFdt5xaxqivyT+WhHS9rO
-	 ne4jGhizd4XtpJkL283GgffVOsiFN1lb0jeMJN6a4/BhtK+PBCsSgkRzR1xSrSDcWp+H6
-	 LJ+gXdsCgLMJDPgEfGPHzI1AXgCjmC0QBpZ6twzd4AFA1+zNom+nreXShZN7NKefaCU/v
-	 XYxZJDXGy/ad27iFzAx0nYyXHdzNPQLIwJRvNYA+67dBXFMBb2OBkxnW11Z+hDnj8Ebpc
-	 vpCPOwmDT1MFRqcr0p/3gDA3YyXMay20/g7s0MUZvnZ61yXvpfpItT7AlawObdp/69A==
+	t=1798058170;
+	b=yFGqdqtUMIzprkLf8VDBHq4Lg0xDhBcYJ51CT8P2UCJnRkgPHP8hDSYpRFsgoRzfOGmq
+	 tWkl6unONlRq2bRaLJ+QgeuCIIMJqsRXRecdg6mBjp2vfqJ719+Q8dHBy6HJNaQvlMuVA
+	 VI9oxxkgt2wcb2DoKe/VagWDmruG26wg/ype2RhTvuI7NAWlMnwSMHW4ttLpeOu2Ioph7
+	 JxP2qAuEUuwnH0oGVlAWVw+I6huJhvixder+3hcZ7eK7Yrupn/1m1YF16NWVCzOfmsu1k
+	 X5yrPYf1i3NWR/WiHu1mPwRoTf9dRRlc5wnZe1hluc9nRa3wHq+upQCrEMxbTZgjCrA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798057667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798058170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
-	b=ZDihxkU+KqsoJHdqBUJo3q7j89Yyvb7qQcFmrP9aMNToRlfusepzEppV4vEYwy/oZ2ND
-	 OMXePPVP494kXY3ICcKm+7yFqITEVz63i2CZjFKsAGwITSuCMkvarpPTNcVMTGG2ANDxz
-	 1E727LpYu8embji134X6AUv9E8CUkEIDNnL76Q7E+A02FTDUeMURh4oK0yiRU7uUDdD9c
-	 giamuL3okOmVy+H8XkwXDGFB96VDmcfI3CURTmtJyVK4oC6E4SNZO+Ln4nbUFLUQervfz
-	 ++Ic6h/PFu2ACzun+o4NshknfwdPwuMUS5mkTLZZKiOiiwED2NnkkRQAUzd/83mmrjw==
+	bh=/bprFDRoOlT+YLP5GiUOpKFeylRwmfLiazcYq4W7Ykc=;
+	b=dvoLEvGGzoNZM+GNxOEEa6thY6G7UfBbfSV/d2k8l5SXCeT08ndn3Fm2T9QwyBEfXogO
+	 y/zdnIS2qjj34HgDxMFD39JQGw42zLRkcGm6b8GVaMEyJQ0t04QpFWqagP/ZdysWgYs8a
+	 YI5DiLYR+yFI2810t3OuKFWkpzw3gKAeBF0h7ZXgs4GGwG7hlkERFXFoMGYlr1LjAmdV+
+	 z9X4OTuCVqSTcuHUnjo5JJUJEkOFEmzziPGrSdBm23gPvU2Nm/v8hlZ3ax3vM2Nm3byey
+	 fW4SDAbX7POskFKBLTIumu7YbGkSUvzcd8bn84TSM5llTLZVkfIx7TAC/9ntvZlo/dw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2mYBgRj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dozo4e+E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC7E606A31A
-	for <linux-sctp@vger.kernel.org>; Wed, 23 Dec 2026 20:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC7E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B23606A31A
+	for <linux-sctp@vger.kernel.org>; Wed, 23 Dec 2026 20:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B23606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2mYBgRj
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso1223732b3a.0
-        for <linux-sctp@vger.kernel.org>; Wed, 23 Dec 2026 12:27:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798057666; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dozo4e+E
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so917364b3a.0
+        for <linux-sctp@vger.kernel.org>; Wed, 23 Dec 2026 12:36:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798058169; cv=none;
         d=google.com; s=arc-20260327;
-        b=HBRtqdO9SLHrEFfGOxTlyTx30yynnpcDunPRw/F5M/LlkMGaO7VG+U1pJC5kVjtHFo
-         BrQ/3RdRR9h7jqwZk2jb6U+EUnfQ8wTPuoVu56VcvnsD/jF5x1Sn8bcJ/TyKuDR5WciS
-         3EocM6k5HnHjAo8D3gAWuE3y9kYi/ZuBRGZHTdo0rFl9/cCs5m2KcloX2hc1qdtGrVHc
-         fxDsdKUahE5DcD6TAB6iyX2fB5VH/605l5HFdL6n1cb3QZkXWchuqi/US8EqQh8S/xTs
-         5rAUidZmJkYMb4yBurj1qs03lVeV9qjR6s5s9yjz4jsM5H3e4/w0NAVOE17HJV010rbn
-         CIsw==
+        b=eG/BWkj81nTrVp9XiBqfinnkfHxG9vpjVKq03kHVwaBIC6rbiex7Jo2fIzoG1oHe6G
+         roJyHQlc2OC25DkbBI5w+ZvX3rK4YWEyp9i+62oT9n46tocadnw5HdBr8OcXXAnjqUTW
+         48SAHuqq20Tu5TB4p5avIMwMNGsBZROfFWKIlJoUaq9cCRbmLXor0pY+FYAO/w5eCgj9
+         rdRfZ/JYZ1iSHIDZTLkaaHnsIb4F7ZE/3Ah4fwuT+97tModiLFAwohUberdh4e24MNtQ
+         6SYczLvORVYcOU32B2Pu4whHtyDCkpWV54CxFIL129cvq+gELZ0b2iq/KtDgKAGWKxS1
+         so5A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
-        fh=yo324xE4f+QTWE3CfdE4ALplWCjRj0iwqHjVgc54tcs=;
-        b=dFZQICUTy46Tp4YZhVsGhIG1+60eLxyf+bOUm8Lc5yjkQUTfKSwp3tpzva82lNbr9q
-         v8uI6FbRgAGRxWu8wL3sQGWoW8lBQzj0QIAbtyXJVWye37xMLKVyxuKp+7oCl60O8KFS
-         kzjMYjPW8F7PyAHe40NZz8W0m4LZvvubzZPCHytfWNQWpgJjqvWzcKPlc+Sbzu7jkXru
-         CZ73YjodAYY5ZS5oqfn0I02fgLqftMxjb+eU/9HCq2p1ytC3/o+/nhxW7qckiy3mD9Ch
-         Lq4HljBKdfklcnaF4vMlyaRAcjEFKyKN9iBFTPlIvlW2iLhOqx+7E94/NJJLue6B7waJ
-         lokQ==;
+        bh=/bprFDRoOlT+YLP5GiUOpKFeylRwmfLiazcYq4W7Ykc=;
+        fh=nv4iaTDW3cqDUcn6zavw4xfYYS0gA8pvgJkRH4Kgtw8=;
+        b=Q7/UHLsA4QKuc8I3n080N4Y8IU2RUNpHUbWYeEjrsQXmHsM37+gL2tD4/JulYeA5DQ
+         EcXeiaT7bfiFDJRFZ+XAjKIPgxfvCuSeBzquwV279GQ6rJgvLCq3sQZ/vIV9I0Rli5Rw
+         L4HKU+3omPMzRoIIKiW2a+fyzlFvD8nBWLW7agPFrFKA89cNeWHfa6F8HEkMpEohW2vS
+         3Vm9nf2Od7HOSvIzICmZ8+cDitpA99Yw2HbhkCSu40FBHHJyYLmt59E0YBbLfHRyo5uG
+         vIYj3WKdr/mjo1C6f9lJ+i6JHroJC7eXSR+ISGRIwyeJh37HZ/1rNwxH2tm0bfexhtz0
+         A6sg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798057666; x=1798662466; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798058169; x=1798662969; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
-        b=p2mYBgRjuEwgBx4A8+WgmsX6HHTx5PlTPrJss8oh+wsYn27TztzRcB8o47QDioGO/j
-         3Ahhxm6258EnwTHpyYtUs2HyOn9eTOHZsAPyeapYHudhmGxVgJZpA9d/R7aN8td7pZ5m
-         RXF/LAyAh24JuNq/tYZFOuz/ZT5iAh5skPK78ETBixbqzzBryegA2i63iYjzLhTcbvFC
-         lusb/F25FNo6+qlBugAG8OL2DWbBe87/FiJ+gQu3/CGSmUsu55Q64tUsjYN1Wh6tOlfK
-         6z6pqoTmc/R1TagYdUD5p5ZHb9XHob9Ife5c/hxP12I5s3d09cVT3+PYkalfTtW8DLzh
-         toxQ==
+        bh=/bprFDRoOlT+YLP5GiUOpKFeylRwmfLiazcYq4W7Ykc=;
+        b=dozo4e+EuQMi50HTiRrMm7+DviDkRxamM/xU1eKGXPYMYe3tiwadcf725ma6O3A6n0
+         xJKjrwKkvlgHjHBirzf/YrNzlmgLm0WFTBRw2ddSGrUsZ1yC+p3ZipQekXgQDgY2J734
+         L8NoZD+863aFzzlulPpq97bAaxfJ2gd6qWdC0TyJL/h9SvisZrqi0es/Hs+S7Yyo3+1/
+         HTFHDcSAgclQd7zne3Uh44aVkjuXsulNe6IC1ELt8kO8DJWb0JNenHY8Cnz7nCbyBbCV
+         TgIGUQFADb507MWuBN3wBz2gjTHFspN/Km2KNEWgJQmNXJ7mQQDjMrYsN390avj8GvzM
+         7bYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798057666; x=1798662466;
+        d=1e100.net; s=20260707; t=1798058169; x=1798662969;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
-        b=OnkSIMLFNMFRpUkRG4ty3tPMe7xvyi+y3d3RE5A8C8mR1q7FceQ0XrZlNVqxXOtrsE
-         Q90vgvSSJiHuqDeABTuXNrVU1bjD3hUj84lYmaLlGZOXxr1ju70aRxR2fYaUYXPIKqyp
-         wtLp8v/dfg8FNb8peX2uhYA5VkamKhEI+zvAWRP9wNc03wcwD0+Gyw7DM5A0NyCzGa2+
-         aMKMg1H0iiRBO+xFwvQUfUYTeGsRDlTQqhv/N67hrSPDiY+qLce+5KYexDNyexPVnZR3
-         xyY8VAAdFC/lq/0O26hBDosAv3sruKfIqPrXBgZosj0WVy29u/A1xtkmwaT2ESn218Rf
-         o/Ug==
-X-Forwarded-Encrypted: i=1; AL+hErHtIe4y3HbJ+ZHeiI8+xbE7qw1lfiolojLdo1ef3Mk3Zze6yrCPQ8vMLNtGOo6EGeU7yF7QI6Edsw4Q@vger.kernel.org
-X-Gm-Message-State: AB4q+uEd2d2LV26fl+vsbYmHZOWyV3S9sCWxEpAXw51V9jCa8drDMKU9
-	Dl6jQMKD0TH0ArU1CBrxie7AJzDAXpDE/riHCFToieDDuU4FjUKhh2tYzMa6ukRxnKQo0W9Rwlz
-	Y2XTZ7RjnBwIpodM3RRaOmnqSS8QCTCn6zGmA8rQ=
-X-Gm-Gg: AZFdTZd63gHddq5k/lSkbHwuzVqgVHLhHQGVGSXfoWjprB78wZhH0PpnlzCW38Bx0Bd
-	jy8rXx2iuAkngMIwmrmGtQAxxYY2EE04M0OPaGAcSfgDuqPsp4T9gkbMEJ9AhRLJVjFvyOVkvLQ
-	UgEerM2iOqDcqR1JX0wHBNtA5cOxJAKPKqsC5NCOvrFk0YIwvWFZezQCm9f2cDcidG7gqNJ9/cu
-	HcXIfv//ARhuwSVz7Exd8sLaO8vJrc8IUAw161qBPjOFgMfjQGGgdM1RQ0/T0BBvwSm0UFB2wbh
-	C6forTNHFeuSuxSWah9/O802dlEFmwZL7A+S8+7bX+0O6U8n3Mrx7bGVGzRMvh5ZgmYlqBmu5WZ
-	LCeHbaQmlwZXbxns2/SpiGKsE/I/85X2fBjYltZOzGVhRx1wWuwQQFVvwmQB/0sdW5TNIVq9En4
-	QkyeP31RhFpTcNESsuoP2MXoK26gZglHUsqQhl2q4nFSfJpXPy42K0QpDdcPXci9R2TvAsHnAGY
-	PQkS90=
-X-Received: by 2002:a05:6a00:2e98:b0:8f2:280c:6b6e with SMTP id
- d2e1a72fcca58-8f274e38675mr6130824b3a.57.1798057666377; Wed, 23 Dec 2026
- 12:27:46 -0800 (PST)
+        bh=/bprFDRoOlT+YLP5GiUOpKFeylRwmfLiazcYq4W7Ykc=;
+        b=cjeYOMoHaTS3saGTS2rNUQZP6+QDMwDIcYXFjK/DJnVoAibkJvoJIvIghPbcBQq4SS
+         Krhq+tD6Abq8Jwh7/kdu34yIp+iCzORi5zyZ3sl4C0yy3OV7Y80YcCzAZDhySk1D9MhB
+         znawZaKSSbHN0VffjGyDELcP6dr2cvJD+IGJOvVDET4ih8VKAHWgc/9erKwuasD8qbTa
+         pHi8+ppUHJq6E1kdFMNnLri1dbhrWpjmNc7azHwG8jV0YVpDfMM+Og3a9P5ok6Xo+Dxu
+         vtKIfmoh3dfSuKZg9q7ormNy5rUps6pRyrQ+leAcvhSl9LN0X6qMycFXsWr+TDp6vPhB
+         dXrA==
+X-Forwarded-Encrypted: i=1; AL+hErGNS/xrftDS8G0RmcHMhUCIPPxK6DEUnUn0EbOYmD9oUfVorQqnSMk2gqtveQcLCDFLPFfER+23jmUo@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7IgHrTstwSaezaGnAj2zb8ak0QnJ0qB2YNpP+KGahDeiyVdZ+
+	x0MZ1h88d2dmI5+Zuqx8HFkmqWaxy/cyv7BuIlh0xYqdD0Oszsl9wAQ64FcKU+9/nrAV/0IyISj
+	f5P5h0Waw613la4gsujspcjnlpn8BUWU=
+X-Gm-Gg: AZFdTZdjgpAWrefv/RDspvnhvFr2u5h3ASGMYJiMxFfPZ+jSyvFRe//hbZOleipnNVT
+	JMmLbJ7VLrw/RCU3oTvr4Tt+D1SYhSFCujhjF/jVHv/suQQT93jTXbBFtmEGQZTOsMNbW+r44c4
+	hjxt8wUQi6t9Jd6gDn4YSHf5EqShAiK4h+p9x2aOoQf7xIdmQaCUPMx3GlGLPAQ3bChC2ACPLjJ
+	uBuuH5m7vXqBjSe+7a3RioO+OwwVm47EGy2Ba4fivgSI8/2ObkR9ykCdqEx9aXilHFcfZvd9QL1
+	OQIOEYV2kzLc1iOxHCw+MtL0wqCdZXxh3yvFMhnuwu1FghgjmaAWlstNRvyDiZMbOaBaALIoSkV
+	wa/bjFSNSDInDrDI/txsaSx0BeAIIver19Euf5GEWMc7tibap27TLzaUnMPfPTuC8oBDm1PzYUA
+	1sPaUNA5SxAqUIPtb7mESXo2Mpe0HESKerzfb5jolZQ//jEC4USCFnvFi14rs=
+X-Received: by 2002:a05:6a00:4517:b0:8f2:272d:aa71 with SMTP id
+ d2e1a72fcca58-8f274e08084mr5135336b3a.38.1798058168671; Wed, 23 Dec 2026
+ 12:36:08 -0800 (PST)
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -106,56 +105,111 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044738.3926117-1-l1za0.sec@gmail.com>
-In-Reply-To: <20261219044738.3926117-1-l1za0.sec@gmail.com>
+References: <20261219191600.90451-1-xy@heapracer.io>
+In-Reply-To: <20261219191600.90451-1-xy@heapracer.io>
 From: Xin Long <lucien.xin@gmail.com>
-Date: Wed, 23 Dec 2026 15:27:34 -0500
-X-Gm-Features: Aa3M54p2Y0bI0Wkz3nn-bR7Byh9yf3LNQlskXsIf03mouN2Uot6UTNNslI97JQ8
-Message-ID: <CADvbK_eg5StGe5ryu=42Wx62orfsjvdzySxK-30hpGHjCvFgtg@mail.gmail.com>
-Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
-To: l1za0.sec@gmail.com
-Cc: marcelo.leitner@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+Date: Wed, 23 Dec 2026 15:35:57 -0500
+X-Gm-Features: Aa3M54o5qnz3Fn_trIvm5ayORvYuBCs_3BCRM39Dpipp9yNPezO2zVNdi_3MGK4
+Message-ID: <CADvbK_d8s9Q1VXedHHUwSvZstfH6FZ_aYQSN9msZRkJb5tpCvQ@mail.gmail.com>
+Subject: Re: [PATCH net] sctp: clear stale outbound stream state on shrink
+To: Xin Yi Hsu <xy@heapracer.io>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Kent Overstreet <kent.overstreet@gmail.com>, Wyatt Feng <bronzed_45_vested@icloud.com>, 
 	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 11:47=E2=80=AFPM <l1za0.sec@gmail.com> wrote:
+On Sat, Dec 19, 2026 at 2:16=E2=80=AFPM Xin Yi Hsu <xy@heapracer.io> wrote:
 >
-> From: Haocheng Yu <l1za0.sec@gmail.com>
+> When outbound streams are shrunk in sctp_stream_outq_migrate() -- either
+> when INIT-ACK clamps the negotiated stream count in sctp_stream_init()
+> or when a denied ADD_OUT_STREAMS request is rolled back in
+> sctp_process_strreset_resp() -- two pieces of stale per-stream state
+> remain behind:
 >
-> The out-of-the-blue chunk scan stops when exactly one chunk header
-> remains. A final four-byte COOKIE ACK or SHUTDOWN ACK is consequently
-> missed and the packet may receive the wrong response.
+> 1. Since commit 2075e50caf5e ("sctp: convert to genradix"), shrinking
+>    stream->outcnt no longer frees or zeroes the removed struct
+>    sctp_stream_out slots.  Slots previously marked SCTP_STREAM_OPEN
+>    during initial setup retain state =3D=3D SCTP_STREAM_OPEN as well as a=
+ny
+>    mid/mid_uo sequence numbers (affecting both standard DATA and
+>    interleaved I-DATA streams).  A subsequent ADD_OUT_STREAMS re-exposes
+>    those slots as already open before the peer confirms the request,
+>    allowing DATA chunks to be transmitted on unconfirmed streams and,
+>    for non-interleaved associations (!peer.intl_capable), setting
+>    stream->out_curr to one of those streams when a fragmented message
+>    is partially transmitted.
 >
-> Continue when a complete header remains, while still excluding a
-> truncated header.
+> 2. sctp_stream_outq_migrate() drops unsent DATA chunks for sid >=3D outcn=
+t
+>    via sctp_stream_shrink_out() (without calling sctp_sched_dequeue_done(=
+))
+>    and frees/clears their per-stream ext via sctp_stream_free_ext(), but
+>    never clears stream->out_curr.  If stream->out_curr pointed to a
+>    removed stream, the next outbound dequeue with a non-empty
+>    out_chunk_list on any stream scheduler (FCFS, RR, PRIO, FC, WFQ)
+>    dereferences the stale stream->out_curr->ext, leading to a NULL
+>    pointer dereference or, if a fresh empty ext is later allocated for
+>    that sid, treating the empty ext->outq list head as a struct
+>    sctp_chunk (list_del corruption).
 >
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: 0ead60804b64 ("sctp: properly validate chunk size in sctp_sf_ootb(=
-)")
+> Fix both as a single logical teardown step in sctp_stream_outq_migrate()
+> for removed streams (sid >=3D outcnt): clear stream->out_curr if it point=
+s
+> to the removed stream, free its ext, and zero the struct sctp_stream_out
+> entry so it returns to SCTP_STREAM_CLOSED with zeroed sequence numbers.
+> Surviving streams (sid < outcnt) keep stream->out_curr intact.
+> sctp_stream_update(), which replaces the genradix, only runs in
+> COOKIE_WAIT, where stream->out_curr is always NULL: no DATA is
+> dequeued before COOKIE_ECHOED, and the stale-cookie fallback from
+> COOKIE_ECHOED purges the outqueue before returning to COOKIE_WAIT.
+>
+> Note on tooling and testing: AI-assisted analysis was used to identify
+> the root cause and draft this patch, which was reviewed by the author.
+> The bug was reproduced by an unprivileged user on an unmodified v7.4-rc7
+> KASAN kernel (no kernel modifications or fault injection).  Built with
+> W=3D1 (0 warnings) on v7.4-rc7 with KASAN, PROVE_LOCKING,
+> DEBUG_MUTEXES, and DEBUG_ATOMIC_SLEEP enabled, and verified in QEMU/KVM
+> against the private unprivileged loopback SCTP reproducer with no KASAN,
+> lockdep, or list-debug warnings (kernel selftests were not run).  The
+> standalone reproducer is available privately to maintainers upon request
+> (omitted from the public post per
+> Documentation/process/security-bugs.rst).
+>
+> Fixes: 2075e50caf5e ("sctp: convert to genradix")
+> Fixes: a5f8a90ac9f7 ("sctp: stream: fully roll back denied add-stream sta=
+te")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> Signed-off-by: Xin Yi Hsu <xy@heapracer.io>
 > ---
->  net/sctp/sm_statefuns.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  net/sctp/stream.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
 >
-> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-> index 6a4205d..c319a6e 100644
-> --- a/net/sctp/sm_statefuns.c
-> +++ b/net/sctp/sm_statefuns.c
-> @@ -3799,7 +3799,7 @@ enum sctp_disposition sctp_sf_ootb(struct net *net,
+> diff --git a/net/sctp/stream.c b/net/sctp/stream.c
+> index 30037d0ca160..49d8bda80b3f 100644
+> --- a/net/sctp/stream.c
+> +++ b/net/sctp/stream.c
+> @@ -98,8 +98,14 @@ static void sctp_stream_outq_migrate(struct sctp_strea=
+m *stream,
 >                 }
+>         }
 >
->                 ch =3D (struct sctp_chunkhdr *)ch_end;
-> -       } while (ch_end + sizeof(*ch) < skb_tail_pointer(skb));
-> +       } while (ch_end + sizeof(*ch) <=3D skb_tail_pointer(skb));
+> -       for (i =3D outcnt; i < stream->outcnt; i++)
+> +       for (i =3D outcnt; i < stream->outcnt; i++) {
+> +               struct sctp_stream_out *sout =3D SCTP_SO(stream, i);
+> +
+> +               if (stream->out_curr =3D=3D sout)
+> +                       stream->out_curr =3D NULL;
+>                 sctp_stream_free_ext(stream, i);
+> +               memset(sout, 0, sizeof(*sout));
+> +       }
+>  }
 >
->         if (ootb_shut_ack)
->                 return sctp_sf_shut_8_4_5(net, ep, asoc, type, arg, comma=
-nds);
-> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+>  static int sctp_stream_alloc_out(struct sctp_stream *stream, __u16 outcn=
+t,
 > --
 > 2.43.0
 
