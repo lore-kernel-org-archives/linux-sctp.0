@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797989046;
-	b=aGYfSMi4matO3Wntgk8jdT8TQ6VSsOC6RJv/PIRv1TFQ99lMImeZjcqMJISfih7Z2Hac
-	 IiDsdLlDjroK6Kp6LM0C38bxK7eU7QgchPAfZKc65g7bRBkxwu8WVtAtuMtFAv78aM8J6
-	 LbeKpcGPALgFgRQ4TNfwwT3jTQOl4uPJuX2//bzBpCjzgyqw0hbIkDaHezJ+h6UWol1jb
-	 2iEVC9DhujHohFrtL3eKaGORAPdOIiNLU9fJXSfa9kg6yc22KeeRHrBvxZ0FRXM2BSq3q
-	 a3618z6ee9LKs4yBNCCGDLacilX4zg5H3grWuzCBADzf1CqKCng2wHZ62lQuwtMfl8Q==
+	t=1798035864;
+	b=G8ygvh3J6xKmu2bbC8W7tqCBeYAfD92ZYdBQKHtfR15H6hmdeWJbwzEqoPZO7GE/0Qla
+	 aw1wzmj1tPtX7ylgV/ZVCYtS2ViIrod29B4fqdcVlcqXZJE7RS+4JIF4GFN6DUaeOx9Uu
+	 FpPTIm6QBOwhpE9fOJYNyiOeuY9tsaMt0/aQJhATlgxQgGeSW4Q6xv3KkKK4Duxc5x5Ip
+	 OkP4fIQMP0EYfVhQCbvecP4L/nyi4GVGfKOZHY004hGmDP5EYUOooqd1ErZ5Aap9CH4q/
+	 FxKv3jMbCR96qizbXtkTDSqqSr6hBeH19qmOgNageVAYhHQJHwjAVG5UU40f/cQPHdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797989046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=uuXHcs9xecesG8qjN8nL4uRi+OHBXCA+12s11S3lcXo=;
-	b=Gsfn2CHQOL5utmPttO261eY2XIPZD7OalOe6yUAGo4evWss6KtPG2A7aGiI4Hhb1Hdc/
-	 6SavpKy/E/NAykOif3WFGXlfHnBdJwrxyUzLbJEFdhuIh+I6AMdGSgqbnsuDaZDNrGOLp
-	 rS24qmFpAIh8n3kbUXH+UbQUglJNKmDJNFxi3mvuFDiQDDn+X5j/sjCJJK4RbvRDfWWoC
-	 ZKRwn9V1ByrAU/Qy2gYQjW4VGso2gpiFeVsbBjT6gv4I1myYyU+tlkfpilXMfnVuvf+AD
-	 nXUNKCnvkkA4nNo9Uq8Z1yj/rrHccHbD6EjIZFv9XyUOBIzetw/HWl6jmVvHvQ2KYVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035864;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=E9CVynGfjaosfOmFqXDBXj8zn/dIjz42v6i3GcqEbRM=;
+	b=i75K4gUVhgmkufx1bs7T81UNUIDFs/wVUPo3auOXWo8skBBcEos2JC8M5MqyfHXYyXeZ
+	 Fq/CHjfAK+DvF+zm+gNaJsRS+OxzIrfmg2wE4cvB9H4gz7wX01hiZl/3MLzlUca+DgGGD
+	 /kIDIfn09/ol/JyQeUapEE+TJWgfoxjBthQoqu9aE79pHg0yogrLUFxOoL+TGuaHbdVLL
+	 ODMxNDAminmrrh45z2P14SOLw5gKS1446vvxeeIQkti0zcXg8/YPQD2aPcZgRvuF9qenK
+	 Nf8jZwOrkM0c+lvaRazFgrRyKhkmmLxeweQSlD6JzazWMxR/HnLKEIoFzuNuVb995hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=l3o+tWGV;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="p5f/761G";
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B23E9606A333
-	for <linux-sctp@vger.kernel.org>; Wed, 23 Dec 2026 01:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B23E9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AA5606A336;
+	Wed, 23 Dec 2026 14:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48AA5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=l3o+tWGV
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4fb73e868aaso1416226b6e.0
-        for <linux-sctp@vger.kernel.org>; Tue, 22 Dec 2026 17:24:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797989045; x=1798593845; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uuXHcs9xecesG8qjN8nL4uRi+OHBXCA+12s11S3lcXo=;
-        b=l3o+tWGV6JbnROP6CdGqDE2slHezjCo/ys0Kc71amJc8Mbyg7Vm4kqqxDXMitGz4+n
-         HVyRKHRUBvLegnIt1fqSemRXoRQwW2gC5isM9iF951vXjLjpJIjKIpp/P6oSCGm3m2co
-         HKSOfqMh0pP1ZmjQ2YY14weGRSm6fUHkCkQlg8Ht5EnWcnJ3us6/G3c/2kE/l3g/sH8N
-         lGV7GMSmn6wHwjtVmBG3WhXCc8t7CzTAcErryoTJEbQe/0vcAvg+QbasibLkPvyLGKp6
-         n+0OGQpb6H4atDnVYovPDee7PELV+NlG4sBVnF9563yTTGrMNjr/r0LSaw18JsMnOB4q
-         03Ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797989045; x=1798593845;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uuXHcs9xecesG8qjN8nL4uRi+OHBXCA+12s11S3lcXo=;
-        b=V4uGQM89jNXsgD+xpn+vrSp5Kxr44z5ZGW0ssralipauL1cb9+a/Muc/cT+Lk+UvIO
-         I+imBDXpEQgc/7TUwscOXbW2FIBDwGc/h2vLrqfNgrbBdqYU7BxTRH1YY1C8uUB64GCz
-         zk54EHGn6VZ6/SrI/GzSTeUvmODeTYt5JgOpHkYrcBwDzvdZtP1Wj+9se5a+qLixpyqk
-         pPVcprZMvKgBlBqbf59XqLqa48nQ1QD+l9gsHJt7uFkjpRpVD+2K1fy0O7xBos2e60F1
-         LU4Zo7Qqf8vjJ71a8yI8/zQUH1h/Oq8NmVqLqsqp1sD2ahwq9MUazPDUrWK4TSj2e5MZ
-         S7hw==
-X-Gm-Message-State: AB4q+uF9Hgzz9xwYoTVkOl3yDIK020jnSFE0GtPbH6WeTi0kffryL3O9
-	ZHLSN28KR9Il8e2VRie+YuOZHQXb08CQYsDgNSO1hbYHgHVWHm0ntxEWYCR3uowjO+qJZfbLvJo
-	0j0ylQbB4w9WnBO/lFG7/6zp2Ar6C3fTNq4xBAAq2zTzdUdWed05MnH9pzyW+xI6IEWgEJ6tTMW
-	PaNPhCW/K9qfjjtrum5hdUuOkGhfOJ+Bj/uyFH14FqmUsMm1n9Hw0Gs2FmZAjGLf/XvsovIzLGV
-	w==
-X-Received: from iowa11.prod.google.com ([2002:a05:6602:148b:b0:9ee:3fdf:1dc])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:5195:b0:573:f2e:2c17 with SMTP id 5614622812f47-589a376b30fmr3466981b6e.45.1797989044463;
- Tue, 22 Dec 2026 17:24:04 -0800 (PST)
-Date: Wed, 23 Dec 2026 01:24:03 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=p5f/761G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=E9
+	CVynGfjaosfOmFqXDBXj8zn/dIjz42v6i3GcqEbRM=; b=p5f/761GDoheKMwqTM
+	GTnllib0Fv/eG9kDvnBsUH+tbCc0owPi67b6OyHePLuHSCENvKPi9XDAmzk0k5Gp
+	/jO2zF3UiTNV55atuA4K2oFBC7rgTi+4tDDOEB42dyVtMcl0lQQqZ00meg7Lr2U0
+	oz+aMR0yxkBWyHPHVKUAPhSPg=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD377xv2StrPy5yFQ--.61267S2;
+	Wed, 23 Dec 2026 22:23:44 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	MingXuan <omeux327@gmail.com>,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH net] sctp: pass af->sockaddr_len to sctp_add_bind_addr() for stack addresses
+Date: Wed, 23 Dec 2026 22:23:43 +0800
+Message-Id: <20261223142343.974201-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -76,58 +67,102 @@ List-Subscribe: <mailto:linux-sctp+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223012403.3843534-1-zhenwenliang@google.com>
-Subject: [PATCH net] sctp: wake all asoc waiters when the association is freed
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: linux-sctp@vger.kernel.org, netdev@vger.kernel.org
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD377xv2StrPy5yFQ--.61267S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAF17tF1kurWUAFW5CFWrAFb_yoWrWFW5pr
+	Zxua15G345JF1rWr1kCF47Ga1rCw4kt347CFW8CF1S9FsxXryrtw18KF4jv3WDAF4kCFWj
+	qrW5Kw43tr4DCFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_NVy7UUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqxE4v2sr2XGhIwAA3X
 
-Senders blocked in sctp_wait_for_sndbuf() sleep exclusively on
-asoc->wait. When the peer aborts, sctp_cmd_new_state() wakes only one of
-them, and sctp_association_free() then removes the asoc from ep->asocs,
-so the write space wakeups from sctp_wfree() no longer reach it. The
-other senders sleep until a signal arrives.
+When adding an IPv4 address to an SCTP bind address list, callers should
+pass af->sockaddr_len to sctp_add_bind_addr() so that the trailing bytes
+beyond struct sockaddr_in in the kzalloc-allocated sctp_sockaddr_entry
+remain zeroed.
 
-Wake all waiters in sctp_association_free(), once base.dead is set.
+Currently, union sctp_addr is 28 bytes (sizeof(struct sockaddr_in6)),
+whereas IPv4 address helpers only initialize the first 16 bytes
+(sizeof(struct sockaddr_in)). Three call sites populate a stack-backed
+union sctp_addr (directly or via sctp_init_addrs() in sctp_rcv()) and
+then pass sizeof(union sctp_addr) (28) to sctp_add_bind_addr():
 
-Reproduced on next-20261217 as an unprivileged user: two threads send on
-one association until the send buffer is full, then the peer aborts. One
-send() returns -ESRCH and the other stays blocked (9 of 9 runs). With
-this patch both return (0 of 9).
+  - sctp_raw_to_bind_addrs() in net/sctp/bind_addr.c
+  - sctp_unpack_cookie() in net/sctp/sm_make_chunk.c
+  - sctp_send_asconf_add_ip() in net/sctp/socket.c
 
-This problem was found with AI-assisted search for siblings of recent
-fixes; I have reviewed the analysis and the patch.
+This overwrites bytes [16..27] of addr->a with 12 bytes of uninitialized
+kernel stack memory, which inet_diag_msg_sctpladdrs_fill() copies out to
+unprivileged user space via NETLINK_SOCK_DIAG (INET_DIAG_LOCALS). The
+other sctp_add_bind_addr() callers either already pass af->sockaddr_len
+(sctp_do_bind()) or copy from existing kzalloc-backed sctp_sockaddr_entry
+lists, and asoc->peer.transport_addr_list (INET_DIAG_PEERS) already
+copies only af_specific->sockaddr_len in sctp_transport_init().
 
-Fixes: 52c35befb69b ("net: sctp: wake up all assocs if sndbuf policy is per socket")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Pass af->sockaddr_len at all three stack-backed call sites so trailing
+bytes in sctp_sockaddr_entry.a stay zero-initialized at the source.
+
+Fixes: 133800d1f028 ("sctp: fix copying more bytes than expected in sctp_add_bind_addr")
+Fixes: 8f840e47f190 ("sctp: add the sctp_diag.c file")
+Reported-by: MingXuan <omeux327@gmail.com>
+Closes: https://lore.kernel.org/netdev/20260730023309.21654-1-omeux327@gmail.com/
+Suggested-by: Xin Long <lucien.xin@gmail.com>
+Cc: stable@kernel.org
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
 ---
-sctp_wait_for_connect() sleeps on the same queue and gets the same
-wakeup; the reproducer only exercises sctp_wait_for_sndbuf().
+Note: MingXuan <omeux327@gmail.com> previously proposed clearing the
+trailing bytes on the diag output side in v2:
+  https://lore.kernel.org/netdev/20260730023309.21654-1-omeux327@gmail.com/
+This patch implements the producer-side fix suggested during review by
+Jakub Kicinski and Xin Long:
+  https://lore.kernel.org/netdev/CADvbK_f6qcqPj=YqFDfkgYzzw+wJp9k5fkH1jjgM6xn1rQggJw@mail.gmail.com/
 
- net/sctp/associola.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/sctp/bind_addr.c     | 2 +-
+ net/sctp/sm_make_chunk.c | 3 ++-
+ net/sctp/socket.c        | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/net/sctp/associola.c b/net/sctp/associola.c
---- a/net/sctp/associola.c
-+++ b/net/sctp/associola.c
-@@ -336,6 +336,13 @@ void sctp_association_free(struct sctp_association *asoc)
- 	 */
- 	asoc->base.dead = true;
+diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
+index 31737f144c7f..1b9bfac17816 100644
+--- a/net/sctp/bind_addr.c
++++ b/net/sctp/bind_addr.c
+@@ -294,7 +294,7 @@ int sctp_raw_to_bind_addrs(struct sctp_bind_addr *bp, __u8 *raw_addr_list,
  
-+	/* Waiters in sctp_wait_for_sndbuf() and sctp_wait_for_connect()
-+	 * sleep exclusively on asoc->wait.  The asoc is no longer on
-+	 * ep->asocs, so sctp_write_space() will never reach them: wake
-+	 * them all so they see base.dead.
-+	 */
-+	wake_up_interruptible_all(&asoc->wait);
-+
- 	/* Dispose of any data lying around in the outqueue. */
- 	sctp_outq_free(&asoc->outqueue);
+ 		if (sctp_bind_addr_state(bp, &addr) != -1)
+ 			goto next;
+-		retval = sctp_add_bind_addr(bp, &addr, sizeof(addr),
++		retval = sctp_add_bind_addr(bp, &addr, af->sockaddr_len,
+ 					    SCTP_ADDR_SRC, gfp);
+ 		if (retval)
+ 			/* Can't finish building the list, clean up. */
+diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
+index 22207ac4de14..cf5b5d390ac4 100644
+--- a/net/sctp/sm_make_chunk.c
++++ b/net/sctp/sm_make_chunk.c
+@@ -1882,8 +1882,9 @@ struct sctp_association *sctp_unpack_cookie(
  
+ 	/* Also, add the destination address. */
+ 	if (list_empty(&retval->base.bind_addr.address_list)) {
++		af = sctp_get_af_specific(chunk->dest.sa.sa_family);
+ 		sctp_add_bind_addr(&retval->base.bind_addr, &chunk->dest,
+-				   sizeof(chunk->dest), SCTP_ADDR_SRC,
++				   af->sockaddr_len, SCTP_ADDR_SRC,
+ 				   GFP_ATOMIC);
+ 	}
+ 
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index e97eb78e202f..8e2dbc46fbc0 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -675,7 +675,7 @@ static int sctp_send_asconf_add_ip(struct sock		*sk,
+ 			af = sctp_get_af_specific(addr->v4.sin_family);
+ 			memcpy(&saveaddr, addr, af->sockaddr_len);
+ 			retval = sctp_add_bind_addr(bp, &saveaddr,
+-						    sizeof(saveaddr),
++						    af->sockaddr_len,
+ 						    SCTP_ADDR_NEW, GFP_ATOMIC);
+ 			addr_buf += af->sockaddr_len;
+ 		}
+-- 
+2.43.0
+
