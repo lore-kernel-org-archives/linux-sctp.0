@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092591;
-	b=YbPvZ/pnMLHmEfu8bFlcsOAxviTuRR03JrvaoUQXCirjgq8txRkvzWaWaG8q7mtF98nD
-	 8tqApNi2zmzjZhYPpRJpc7kBUIo5rCZCNm3fs7gr4oTINhue0q0vP1GhOvtNxeGdw1YcK
-	 j9M12t2WXkFH3wGEuLz2NJft/ATn2gfmW6W4/7r5X6O3lZPgsPuQyLomq4CiGNOiEoBiV
-	 Ho5j8IcM4vTADzZEuBbCakZ6FISgI3br4CPglcRuKdrfTP9dmGMYaGIcn1sb3SkVrHkab
-	 81UvOC4DAi80K3d61hL40ZEpqgF3Tks3X8kSjyLvmRIeEwe8vwVKIzNPSbSQWuTcFsA==
+	t=1798326882;
+	b=xOPRttZPdKaHwqipIVhk+Hayy8DyE2zFT0Z6tewXU6EN/9Cp5J/FpBMlfmUTTWnuKXWv
+	 HM9PjifgRbOSGw844KsdqnCEkxKzx0NTGvJ94qcpgwnmcIVGMo2xvV4Y90bmJSyhG33L7
+	 vO42vqOuA6OLEkVp0+j5Tg83PeezvCvTP5Jzn/W+jdrmHxJy8U6Le/VIfJ4qcv4rOHVSU
+	 oQCApE3RG0aZVGiEQhryyATTeezAjahKQfuYt7vstyp5pXVgw0l1nM+v5DMkf5wAFL1ao
+	 npJhtbOfws6Uh4YL/90oqSjC7meEpM4yf1ETC2COdhWx5xlijY1CMo8W3yVYOHp5FYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092591;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sghjCDbdkH7HS9Kp/SbiUx3Nhboxuh0gIbEqtkq7go4=;
-	b=MzH0R68ZnZUD1S4zNRZuHEK6HNShiyT4sVrffx1QFFt00rEapuD1KmRK5T1uMtRSI/XS
-	 yM27BMmMkscZf9fog9TQKMWATwwZ6Bl3oeOJl7LgrfcHm6gtCN2rKMyaUrZojWXCGRwq6
-	 1mEippt2QS/K1KSpj0BGJVQLvTnViIALh6bO9UByAuO80rDDMXBzXhELyhZMCJ+WnpbO/
-	 sd+T2JMWpzL7X8lBNdHn2NiIEVSC4LEZEVRtI6Keq/fHEuyYXEocLni5JjcJlAWTYWXYJ
-	 83Hhmi/8wsSpMyDPSGuHTeFssz58HuvsVJ7Q6dKaFlZh3RB9puAmZNBamLiXAVuc0mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326882;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WF4c1KGP6FUnHueYr+zQxpL9K0hAsc60vj+wCac+5/w=;
+	b=RzonCewunyH4hMOKXe+pTny7kTUyE0iGUa1NQO48515yGsnQhjMae+RYGvJ/wVEz2uvK
+	 jwADgLKQv3Mvc3ytzShdx/2sLLElnozIVUC70QSR0yXornbJAok6SS9YuJSGonuU0MGWx
+	 h8hY9LCCoR+yHAG7hYKCsuoxCMp2XCVUFAjm3WErZDnUjlXWIqEWSX9QgPziYmvFm3Zw8
+	 +Tb1lX3a2qHcaL/rG7S1395qGHkuZtx6zNaKhDtpAryK+Wj+10Zom+JOGysuVbpJev2Bx
+	 h5PaUfblmwUOXGqb9S5E6x/J1EOwYlCEDgPzdFFIGwFzUDHEX/RZHf136U6okig3nCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ad4exKS7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wSeK4Z1E;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25303606A33B;
-	Thu, 24 Dec 2026 06:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9A0606A321
+	for <linux-sctp@vger.kernel.org>; Sat, 26 Dec 2026 23:14:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D9A0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ad4exKS7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B7001F000D9;
-	Thu, 24 Dec 2026 06:09:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798092591;
-	bh=sghjCDbdkH7HS9Kp/SbiUx3Nhboxuh0gIbEqtkq7go4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ad4exKS7MQBxGIBxZiW26aOo008hR8oUVW1Qd5sF8EuMQLcrmEjVA0v3rSOOZip61
-	 XKKuBsyw/GodoMMTsXnP1Q2KxMx4l8nrxora7YGszqQWFCe5iAcEuJqB6sX0LOlM6k
-	 guMINCBOr0tOv4UcGgm6qIsDeiDDjJYtkj51nRakUqAmiZ/8NWEyQz5m4aQsFj4tVD
-	 kMGGsotLlooakHLHUnl11+9TXvdahhF606Pp0Z+SJud4ONX9sv7gJlR7FtpmOX86Ya
-	 EWZ171ZTtXoqKFI59gZ04aCeUErvVE203b77cjRA3HNl9AnVEJvLcvrY54AM8YSP0T
-	 4v7L5cjZnHSuQ==
-Subject: Re: [PATCH net] sctp: set peer.auth_capable only with a valid key in
- sctp_assoc_update()
-From: netdev-bot+sashiko@kernel.org
-To: zhenwenliang@google.com
-Cc: linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
- marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, wbriggs@cellusys.com
-Date: Thu, 24 Dec 2026 06:09:49 +0000
-Message-ID: <179809258977.179043.971141033190390586@kernel.org>
-In-Reply-To: <20261221180749.3849350-1-zhenwenliang@google.com>
-References: <20261221180749.3849350-1-zhenwenliang@google.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wSeK4Z1E
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so6379026eec.1
+        for <linux-sctp@vger.kernel.org>; Sat, 26 Dec 2026 15:14:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798326881; x=1798931681; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WF4c1KGP6FUnHueYr+zQxpL9K0hAsc60vj+wCac+5/w=;
+        b=wSeK4Z1EawwPfYqGn4tlSKXHN0awxNPqL+/bEqWDVW8TK9LZjlG4cKBC4GFB88D5jS
+         KWbxeJJWixR/XC04qxXiT2lk3huo80i8K1WgpREjKd8P81NCZGNo2Lxx/iUiBmbWRKj9
+         7wh2VdFTBy+wwSKU+GB71dKBKwmhsOMQ0VUOS9xUlq5sdJSc9yCkliXJ2LtiKw07Cb1A
+         3KeztU0msfOHobFwG032sfeNTVlTM0wXjPiJIvwidnuHDgqEdVEhuHqWcBm+DPIMpq3H
+         6eSFcTYSnYfXGd2L985zIeiFlkK0fs3lgSLg6D44vPnSqkGZEkFTkDdfkzsStViDiiLZ
+         Yi9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798326881; x=1798931681;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WF4c1KGP6FUnHueYr+zQxpL9K0hAsc60vj+wCac+5/w=;
+        b=JjTqdv1CTlbURdlqVGwSRleKpfSS8++88auaYl5Xd2wmyy3t39B0CaLv9RjuM7umIV
+         INc8CPJktkfB6gFtsIGmW2YWLRBLqhkyNwU8zYXJ0s5sOBpSS4bL7lszigcJ8RkmfnFP
+         cooaR0SwmNspo0fMxz/2siTxKZ+LyQ3Ua/n9fKnImWuj2WsH352HOAIRIZgUrEKlHZV1
+         qe00tYaqfJBxuA8mGrNbYPtXRABreVvn+3f4uHhCtXBdNYuNQ0MECdJVfKlcQ1B096gi
+         95PGZFfzeptXu+o8MWoe+piON7G+QyxLkCAslad3//CmGSJZGFqUUFuzCt6anqUFmzI/
+         9tnQ==
+X-Gm-Message-State: AB4q+uEGi7H/kLcAqyfqCvw1/hugE/s+ItkcDOT8xvV95WkAHIC5vUDU
+	Pdj/y6FiDI1CUImSJOoFIWZOTI/gPh1XzQCMEH5jcSr9Zi+VHVKTV+26
+X-Gm-Gg: AZFdTZcO1raMGQ3uXBGUeUfZJUW4z8M29dgnRKG8ODQhmy6TtKly2jZSaQ5Crxxk6Iv
+	vEBAWNdA08nAFwDNSOWqyIn7AvidT0SORqUZUuJ5hpc+DSgNqWBDR5fKRKhEV1a4qAMSk/pO8T/
+	NnrNwSUTQe8rtzf7S9KNsfrtXOwsMBuZ7K7cUVIZn5YDCd4Ic1yMPfvd9vDgvv6P15LXeTlfMg/
+	+UpdqOVOS0FpG2x0b+q/tjgLfl8O4dSdo9hXtdCDPLSTSGA3hdzeLrjFWcob+r5ZbdAGXnrKcpR
+	yqIK/VKMqc2Yr+quI7ibIVqw38bRhw+1h7KdtE5mwCmkD2P8PknU1Tm9Cp+fttRh6fJBfZxT+2+
+	2AV+Ja0lqn39BqlTyaqt+6b7Uw4GzUfR9yHhyp8mrzHkBLZUVUqqcy6UwHiZLP4EsK9SE3hH4nC
+	Uv/Lt4GiyCbr0rkMwLIUKF9Er1rCI/b3v55jGdj1T036eD1l9s7qCNBJyfD8RnqWHyHp/g0rMgc
+	63vo4ZHlAuyU9vr586bK3bkadZoi+WYmLwuYcEHzCJbLXmgDxlQLoGlcpDIMIEMc5ULi58cRD66
+	hQqDqtwDks08/qaY+TQWXu519RQoyuWfy3q/F6tys4G9eJIuvIK95asw4trUm6A3xEZtykVOQx2
+	NqDtRhY/01/rPgsbnrvtsPHvycUVx80Y4kOKWhW8PzbjgvoE4c71yUyUC8ED47vb2mbE56nCODW
+	030A==
+X-Received: by 2002:a05:7300:d0c:b0:381:1eb7:938e with SMTP id 5a478bee46e88-38b181e7711mr23967347eec.4.1798326881161;
+        Sat, 26 Dec 2026 15:14:41 -0800 (PST)
+Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm10252859eec.19.2026.12.26.15.14.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 15:14:40 -0800 (PST)
+From: Austin Schuh <austin.linux@gmail.com>
+To: Xin Long <lucien.xin@gmail.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
+Cc: linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Minghui Zhang <zhangminghui01@kylinos.cn>,
+	Austin Schuh <austin.linux@gmail.com>
+Subject: [PATCH net v3 00/10] sctp: fix abandoned messages, late fragments and partial delivery
+Date: Sat, 26 Dec 2026 15:14:27 -0800
+Message-ID: <20261226231437.304988-1-austin.linux@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -64,162 +106,184 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+This series fixes seven problems in the SCTP data path, found while working
+on our userspace SCTP message bridge application, which uses PR-SCTP,
+and adds selftests that reproduce each of them on an unmodified kernel.
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 0
+Sender, PR-SCTP:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+ 1. A message abandoned after part of it was sent and acked, because its
+    lifetime ran out or a message of higher priority pruned it, is never
+    skipped: the unsent rest is freed without TSNs and no FORWARD TSN is
+    sent, so the receiver waits for it forever and the stream, then the
+    association, stalls.
+ 2. If the chunk a transport is timing for RTT is abandoned, RTT
+    measurement stops for good on that transport, and the RTO stays where
+    it was, backed off or not.
 
-- [High] The patch fixes only one place where 'peer.auth_capable set but
-  asoc->shkey NULL' can happen, inside sctp_assoc_update().
-- [High] In sctp_assoc_update(), the patch moves the
-  'asoc->peer.auth_capable = new->peer.auth_capable' assignment from the…
+Receiver:
 
---
+ 3. A fragment of a skipped message can arrive after the FORWARD TSN.
+    For an ordered message, the receiver then aborts the association.
+    For an unordered I-DATA message, the fragment is merged into the
+    next message.  With DATA, fragments that arrived before it are not
+    freed either.
+ 4. With fragment interleave on, messages that waited in the lobby during
+    partial delivery are overtaken by the ones the reassembly queue
+    releases when it ends.
+ 5. With SCTP_PARTIAL_DELIVERY_POINT set, partial delivery starts with a
+    gap below the message: an ordered message is handed over ahead of
+    the one before it, or the stream stalls.
+ 6. If the peer restarts the association during partial delivery, the
+    kernel acknowledges new data but never delivers it to the
+    application.  With I-DATA it does deliver it, but doesn't tell the
+    application that the earlier message was cut off.
+ 7. A FORWARD TSN about an earlier message, retransmitted ones included,
+    aborts a live partial delivery, losing a reliable message and
+    stalling its stream.
 
-sctp: set peer.auth_capable only with a valid key in sctp_assoc_update()
+Patches 8-10 add the selftests.  8 and 9 add cases to sctp_ifwdtsn.sh for
+1 and 2.  10 adds sctp_inject, a scripted peer that sends exact chunk
+sequences over AF_PACKET, for 3-7: the orders that trigger them only
+come up by chance with a real sender over a lossy link.  Each fix names
+the cases that fail without it.
 
-This patch moves the copy of peer.auth_capable in sctp_assoc_update() so it
-sits next to sctp_auth_asoc_init_active_key(). It also clears auth_capable
-when that call fails. The aim is to keep the ABORT that
-sctp_sf_do_assoc_update() sends on failure from calling
-sctp_auth_shkey_hold(NULL).
+The fixes are independent, except that 7 needs 5 and 6: a partial
+delivery that 7 no longer aborts could have started with a gap below
+it, or have been left behind by a restart, and then not continue.  They
+should be backported together.
 
-> diff --git a/net/sctp/associola.c b/net/sctp/associola.c
-> index c5d520c8d799a..76ff4ef24987b 100644
-> --- a/net/sctp/associola.c
-> +++ b/net/sctp/associola.c
-> @@ -1101,12 +1101,12 @@ int sctp_assoc_update(struct sctp_association *asoc,
->  {
->  	struct sctp_transport *trans;
->  	struct list_head *pos, *temp;
-> +	int err;
->  
->  	/* Copy in new parameters of peer. */
->  	asoc->c = new->c;
->  	asoc->peer.rwnd = new->peer.rwnd;
->  	asoc->peer.sack_needed = new->peer.sack_needed;
-> -	asoc->peer.auth_capable = new->peer.auth_capable;
->  	asoc->peer.i = new->peer.i;
->  
->  	if (!sctp_tsnmap_init(&asoc->peer.tsn_map, SCTP_TSN_MAP_INITIAL,
+Testing: on net/main (base below) in a virtme-ng VM with KASAN, lockdep
+and kmemleak:
+ - each commit built and run on its own against the final selftests:
+   every case for a fix fails until that fix and passes from then on,
+   apart from a few that check what net/main already gets right, and
+   on the tip the sctp_ifwdtsn cases for 1 and 2 pass 10 runs out of 10
+   and the sctp_inject ones 5 out of 5;
+ - with any one part of a fix taken out (each of the four places 1
+   skips the unsent rest from, its SEND_FAILED change and its PRIO
+   accounting, each of the three RTT measurement clears in 2, the
+   reassembly queue flush, the unordered skip expiry, keeping the
+   newest unordered skip and forgetting the skips on a reset in 3, each
+   of the three partial delivery checks and the lobby for whole
+   messages in 7), only the cases for that part fail;
+ - the RTT cases also pass with HZ=250;
+ - sctp_ifwdtsn.sh, sctp_inject.sh and sctp_vrf.sh pass;
+ - lksctp-tools func_tests pass, v4 and v6;
+ - the bridge's own SCTP tests pass; two of them fail on net/main and
+   pass from 1 on;
+ - no KASAN or kmemleak reports, and one from lockdep that net/main
+   gives too: sctp_bind_addr_state() walks an RCU list outside a reader
+   section when an ABORT is processed from the socket backlog.
+Patches 1 and 3 were also reproduced with the bridge itself between two
+ARM64 boards, on a 6.12 vendor kernel, and fixed there by backports of
+earlier versions of them.  Earlier versions of the patches, on 6.12 and
+6.18, have also run in stress tests (large messages, PR-SCTP lifetimes,
+loss, reordering and duplication from netem) and soaks on two ARM64
+boards.
+The series adds no warnings to net/sctp with W=1 under gcc, clang and
+i386 allmodconfig, or with sparse.
 
-[Severity: High]
-With the assignment moved down, what value does auth_capable have when
-sctp_assoc_update() takes one of its earlier -ENOMEM returns?
+The fixes, selftests and commit messages were written by an LLM coding
+agent (Claude) working with me on the message bridge, and several were
+also checked by a second review agent.  I also ran several rounds of
+sashiko review locally, as on v1 and v2, and fixed what it found, except
+for a few Low findings.  I reviewed every line before posting.  1 was
+found by a unit test of the bridge, and 2 by running the bridge on an
+ARM64 board.  3 was reported by Tim Budding while he was fixing
+I-FORWARD-TSN; thanks, Tim:
+https://lore.kernel.org/all/20261026052706.187296-1-tim.budding@gmail.com/
+4, 5 and 7 were found by a stress test program the agent wrote to
+exercise partial delivery, which the bridge doesn't reach as configured
+today, and 6 by sashiko's review of v2.
+Each commit message says how its bug was found.
 
-sctp_tsnmap_init(), sctp_assoc_add_peer(GFP_ATOMIC) in the else branch, and
-sctp_assoc_set_id(GFP_ATOMIC) all return before the new assignment. The
-association therefore keeps its old auth_capable and old peer_chunks.
+Changes in v3, mostly from sashiko's review of v2:
+ - 6 is new: end partial delivery when the association restarts.  7
+   (6 in v2) removed the FORWARD TSN that used to end it; new
+   restart_ends_pd and restart_ends_pd_idata cases.
+ - 3: the skip kept for a stream is the highest one, not the last; say
+   so in the comment and the commit message.
+ - 10: fix the comment and description of fwdtsn_names_ordered_pd, whose
+   FORWARD TSN reaches the first fragment handed over.  net/main has
+   CONFIG_PACKET in the selftest config now, so don't add it.
+ - add Minghui Zhang's Tested-by for v2 (thanks), except to 6, which is
+   new, and 10, which has new cases.
+ - rebased on net/main.
+v2: https://lore.kernel.org/all/20261221001551.3139473-1-austin.linux@gmail.com/
 
-That old value can be 1 while asoc->shkey is NULL, if an earlier
-SCTP_CMD_PEER_INIT or SCTP_CMD_ASSOC_SHKEY failed during INIT-ACK processing
-in COOKIE_WAIT (see the comment on the second hunk).
+Changes in v2 (v2 numbering), mostly from sashiko's review of v1 (thanks):
+ - 1: give the unsent rest of the message one TSN instead of one per
+   fragment, which could push the next message past the peer's TSN map,
+   and drop the TSN map limit that is no longer needed.  Also do it
+   when sent fragments are pruned for a message of higher priority or
+   abandoned on retransmission, which could hang the same way, keeping
+   the PRIO pruning accounting and the SCTP_SEND_FAILED events; new
+   unsent_tail_prio, unsent_tail_t3 and unsent_tail_rtxq cases.
+ - 3: with DATA, also free fragments of the skipped message that arrived
+   before the FORWARD TSN, in one pass over the reassembly queue per
+   FORWARD TSN; new early_ordered_data case.  Say that unordered DATA
+   isn't covered.  New unordered_skip_highest and reset_skip cases for
+   which skip is remembered.
+ - 4: report the messages sctp_clear_pd() moves out of the lobby, so
+   the reader is woken for them; put the stray comment back.
+ - 6 (5 in v1, now after 5, which it needs): compare the FORWARD TSN
+   with the first fragment of the message in partial delivery, not the
+   last one handed over, which missed a FORWARD TSN that stopped in
+   between.  While partial delivery goes on, send a whole reassembled
+   message that the FORWARD TSN releases from the ordering lobby to the
+   partial delivery lobby, instead of appending it to the message in
+   partial delivery.  New fwdtsn_reaches_pd_start, fwdtsn_names_pd_only
+   and pd_lobby_reaped cases.
+ - 7, 8: the SEND_FAILED check compares with the number of fragments
+   sent, and the unsent_tail_prio cases check the PRIO statistics; fix
+   comments and headers.  7 also gets the new cases for 1 and 3.
+ - 9: end the association with an ABORT, so a passing case doesn't
+   leave it and its namespace for minutes; check that the receiver holds
+   no data at the end, and that I-DATA partial delivery aborts name
+   stream 1; make the late unordered fragments ones a sender could send,
+   after another message; new unordered_skip_remembered case.
+ - rebased on net/main.
+v1: https://lore.kernel.org/all/20261213211121.1036527-1-austin.linux@gmail.com/
 
-An INIT collision from the peer could then reach the same crash site the
-commit message describes:
+Austin Schuh (10):
+  sctp: send a FORWARD TSN for the unsent rest of an abandoned message
+  sctp: restart RTT measurement when the timed chunk is abandoned
+  sctp: drop late fragments of skipped messages
+  sctp: deliver the lobby first when partial delivery ends
+  sctp: only start partial delivery when the message can finish
+  sctp: end partial delivery when the association restarts
+  sctp: only abort the partial delivery a FORWARD TSN skips
+  selftests: net: sctp: test an expired message that was only partly
+    sent
+  selftests: net: sctp: test RTT measurement after the timed chunk is
+    abandoned
+  selftests: net: sctp: feed the receiver exact chunk sequences
 
-sctp_sf_do_5_2_4_dupcook()      /* tietags case 'B' */
-  sctp_sf_do_dupcook_b()
-    sctp_sf_do_assoc_update()
-      sctp_assoc_update()
-        sctp_assoc_add_peer(..., GFP_ATOMIC, ...) fails
-        return -ENOMEM;         /* stale auth_capable = 1 */
-      sctp_make_abort(asoc, NULL, sizeof(struct sctp_errhdr));
-        _sctp_make_chunk()      /* chunk->auth = 1 if ABORT in peer_chunks */
-        sctp_control_set_owner_w()
-          chunk->shkey = asoc->shkey;   /* NULL */
-          sctp_auth_shkey_hold(chunk->shkey);
+ include/net/sctp/stream_interleave.h        |   1 +
+ include/net/sctp/structs.h                  |   5 +
+ include/net/sctp/ulpqueue.h                 |  10 +-
+ net/sctp/associola.c                        |  15 +-
+ net/sctp/chunk.c                            |   3 +-
+ net/sctp/outqueue.c                         |  75 +-
+ net/sctp/sm_statefuns.c                     |   6 +
+ net/sctp/stream.c                           |  17 +-
+ net/sctp/stream_interleave.c                |  80 +-
+ net/sctp/ulpqueue.c                         | 149 +++-
+ tools/testing/selftests/net/.gitignore      |   1 +
+ tools/testing/selftests/net/Makefile        |   2 +
+ tools/testing/selftests/net/sctp_ifwdtsn.c  | 595 +++++++++++++-
+ tools/testing/selftests/net/sctp_ifwdtsn.sh | 161 +++-
+ tools/testing/selftests/net/sctp_inject.c   | 859 ++++++++++++++++++++
+ tools/testing/selftests/net/sctp_inject.sh  | 268 ++++++
+ 16 files changed, 2155 insertions(+), 92 deletions(-)
+ create mode 100644 tools/testing/selftests/net/sctp_inject.c
+ create mode 100755 tools/testing/selftests/net/sctp_inject.sh
 
-There is also a narrower case that this patch changes. Before the patch,
-auth_capable was overwritten with new->peer.auth_capable at the top of the
-function. If the colliding INIT carried no AUTH, the ABORT was not marked
-for auth.
 
-After the patch, is the stale 1 kept on these early returns, so that the
-ABORT now goes through sctp_auth_shkey_hold(NULL) where it did not before?
-
-> @@ -1186,7 +1186,16 @@ int sctp_assoc_update(struct sctp_association *asoc,
->  	asoc->peer.peer_hmacs = new->peer.peer_hmacs;
->  	new->peer.peer_hmacs = NULL;
->  
-> -	return sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
-> +	/* peer.auth_capable makes chunks listed in peer_chunks use
-> +	 * asoc->shkey. Set it only together with a valid key, so the
-> +	 * ABORT sent by the caller on failure does not need one.
-> +	 */
-> +	asoc->peer.auth_capable = new->peer.auth_capable;
-> +	err = sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
-> +	if (err)
-> +		asoc->peer.auth_capable = 0;
-> +
-> +	return err;
->  }
-
-[Severity: High]
-The comment states an invariant: auth_capable is set only together with a
-valid key. Only this call site enforces it, though. Can the same
-init_active_key failure still happen on the INIT-ACK path?
-
-In COOKIE_WAIT, sctp_sf_do_5_1C_ack() queues these two commands:
-
-	sctp_add_cmd_sf(commands, SCTP_CMD_PEER_INIT,
-			SCTP_PEER_INIT(initchunk));
-	...
-	sctp_add_cmd_sf(commands, SCTP_CMD_ASSOC_SHKEY, SCTP_NULL());
-
-During PEER_INIT, sctp_process_ext_param() sets the flag when the peer lists
-AUTH in SUPPORTED_EXT:
-
-	if (asoc->ep->auth_enable)
-		asoc->peer.auth_capable = 1;
-
-Neither the clean_up nor the nomem exit of sctp_process_init() resets it.
-Several GFP_ATOMIC allocations can fail on the way to those exits.
-
-If PEER_INIT succeeds, SCTP_CMD_ASSOC_SHKEY in sctp_cmd_interpreter() calls:
-
-	error = sctp_auth_asoc_init_active_key(asoc,
-				GFP_ATOMIC);
-
-sctp_auth_asoc_create_secret() can fail at that point, and the function
-returns -ENOMEM before asoc->shkey is assigned. On a fresh connect()
-association, shkey is still NULL.
-
-In either case sctp_cmd_interpreter() drops the remaining commands, so the
-T1 stop and the NEW_STATE to COOKIE_ECHOED never run. The association stays
-alive in COOKIE_WAIT with auth_capable = 1, peer-supplied peer_chunks and
-shkey == NULL.
-
->From there, would any control chunk whose type is in peer_chunks hit the
-same NULL hold in sctp_control_set_owner_w()?
-
-	if (chunk->auth) {
-		if (!chunk->shkey)
-			chunk->shkey = asoc->shkey;
-		sctp_auth_shkey_hold(chunk->shkey);
-	}
-
-Two triggers appear reachable:
-
-A local close() with SO_LINGER {1,0} or with unread data goes through
-sctp_make_abort_user(asoc, NULL, 0). sendmsg(SCTP_ABORT) takes the same
-route.
-
-A remote trigger runs in softirq. T1-init retransmits the INIT, and the
-peer answers with another INIT-ACK carrying an unrecognized "skip and
-report" parameter. sctp_verify_init() then builds an ERROR chunk through
-sctp_make_op_error_limited().
-
-Would it be more complete to clear auth_capable on failure inside
-sctp_auth_asoc_init_active_key() itself, so every caller is covered? Another
-option is to skip marking a control chunk for auth when asoc->shkey is NULL.
-
+base-commit: 76c16ec1e8dfdb7b0013d87ab97ec614e5f0e454
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221180749.3849350-1-zhenwenliang%40google.com
+2.47.3
+
