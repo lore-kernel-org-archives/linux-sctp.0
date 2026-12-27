@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798388032;
-	b=Y5+C5UWkClEKw6e8FmHq/uJFoU1ICXgyV82Ia4CMHYK/d8EeUadeSbiQoHuW5ZcRhQuM
-	 2ZTwdI4hXaxyET1JPpHDEbVtjumaaEDJwXLXluHdH8KwjczUem/qkdJ+4dbqGAn21pDF8
-	 KjAcGvX92HrF5vfZJAszeGqudjKHuXiHhtR6VGK6f0N7Oazqb/m5VVHlNTDjB/AjUsq0l
-	 jhQwnOxA33LPcPuxFYaGTW8BBKCTmXbG8ITEfJoAY4m+TyLQuJB+hr3OJwd7md2u01j4g
-	 tmtKDGBN+7TWjyDKsmEi99Gfi+NUQStnHcEG0ubszQxX5v313s6dxTDgCYIOvln+4jQ==
+	t=1798392182;
+	b=AnlP1Tw+dF4VP9dErPgGK/1CtFMeJG8BChKijHr2bX6t2Qv4v0h+7Dsl4rl5K3ism0v4
+	 HyAYgzc3RbR5qPtUGLTOGwhYrEq9mgQhlQEvlP2NoPshpDyOr71CB+dbnWtBCLC5C/q04
+	 4DTb0CCWg+0puBLiucLjmJF+OM5SqhofnguvpSnRwheG+6d46GbvrQkZbqOQIQfqsTHzZ
+	 +5P+M/Rksb+7/RXzUuyiGPNN9GKe7/RSbYOMMaXUF3/aao4xNSbvTkIZ2YLkaxSlSdXSJ
+	 h2TWaElSSLoC9B08WTwtrsUjH2ioAiMu+4TAeMxXlCcGeT09mnBemBY9WjGuCp86kYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798388032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798392182;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lRLRHlQOCt+iVeUUKYClIflC1I71YSmeHgKvPljRnEQ=;
-	b=4Emq8OYfqe/dbXUjyyUhDmbmAMA82Y0gxRZgBdLgbw/vEhplqfsZb1PuWeqFEPRZLzfu
-	 OD6Gbts0P5Ms90Z8ncaLR06akatTjRGGcnQnh/s3xvmzCYfR8ImC+0qIJEzFDahFXpZ1L
-	 wQvLibY9Muhz/lWbl8inVE/dcXsYHxo5SsfvALhJz4yP/NRgDOw+T7b2sVZDQkHQTJCZY
-	 jFwoKoSWptPefGJGNiL6jHwD/jWERRBIjyJYX1lP5GjGphe9Ef3dWUtTDB2PFDrqpLXRi
-	 VDF8ZpznpexlaJOUH7jxrWhL9g4mboiUOa9MAKQm8/uzAHb7XaHfPfnBu/ZD2utFquw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gD0k4XXfOfbGhSwQ9nkbgKwql6lNPv16Wo03fYRwPuI=;
+	b=014E1kWyerAPEnEFXT2aZuU2JE4Q6mgJWRvsz7Iqy2huBi4dWgZr/AaatXaiOy8hC3dU
+	 QmhkrQXXDg8vHnuFR0JxOnR7GyhZ/ecSj3GXElyRRL4iuWrs1QTG1CWSuew4swbjwJwhG
+	 /38VsEpxMOzO1ayckYo1CSFw2jX74/CEFzDm6dEzmyjHEczAAp25eNQIzs8bBvXOBYCKI
+	 XVPb9FL+/yQAQTArbw1bzxfU6cj74e45NT2IwLVMMUhW/cOdKtd20q6dlVPE76OJ/OiOQ
+	 UOC0keyPNMR2Cg3/B9oYCff6MHyiz3JRkVGo/AY+jvDMXv8VGbODjxzcukT02O+/Gnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e/YWQwIJ";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sci5sCH0;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E99606A320
-	for <linux-sctp@vger.kernel.org>; Sun, 27 Dec 2026 16:13:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E99606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4637F606A31F
+	for <linux-sctp@vger.kernel.org>; Sun, 27 Dec 2026 17:23:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4637F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e/YWQwIJ
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so42272215e9.2
-        for <linux-sctp@vger.kernel.org>; Sun, 27 Dec 2026 08:13:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sci5sCH0
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso1762786a91.3
+        for <linux-sctp@vger.kernel.org>; Sun, 27 Dec 2026 09:23:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798388029; x=1798992829; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lRLRHlQOCt+iVeUUKYClIflC1I71YSmeHgKvPljRnEQ=;
-        b=e/YWQwIJruY94cO74asezzAGE//6Rz7FPi/a1WivZWeLTUymFkH2o28wBvFoDwR6dz
-         RxlpgmgEEAjBhLWQLr4kgESzsrA7Mu+9JY29HZlmZf6VaXuHW9bPGBmiKCZbQG9JNhDZ
-         vRQ/kt/BAnOWH4wBUw9VbgZ7bf4V6lMFtCPU/nTE0McyAapvmmj7KHaJ44qoJkqyp0hW
-         vHyag3ZpO2K2mLmzVYKXISTYsiBPA6efxH+KT7lswW9bDNHW1yUQM+1sOYvpjHecJRy1
-         R4dro6MpSg25r+y5HmnBRuOGaqYh39nKEImpBYa6fuedKXdh49zYpz51Dc716gdQNg32
-         07LQ==
+        d=gmail.com; s=20260707; t=1798392181; x=1798996981; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gD0k4XXfOfbGhSwQ9nkbgKwql6lNPv16Wo03fYRwPuI=;
+        b=sci5sCH08t60W4t1WwDKeXtwk/RH421kZNL0WJrltdf1Q2euNQ5Vua0O2QKrwhVAC/
+         pPE47QWrp0i+fM6UzfKnboW/zlSjd7daUdXMJcJ7MKaN+cjXdOJQKwqHjtLimo2E5JON
+         0V4lNRcWbJQIR+lfxnZ9ee9PqjyrgI2BmCCG7d4MALobzUrCPeJpuUVY1XQt84uHqvRw
+         LVNTT/FCKiM+GEeZGL7J4Sgd0Zj9yxnP2GbTLaxtkyQUF4Ah2k7GoncG604UxlfJ8S5l
+         SwDZU4yPwPJUflrhWvhKQ+/h1Wbe7HEk1KZyxz2Yn37enjQHyM5sGlD/1ntLzsA2cB1G
+         eAXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798388029; x=1798992829;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lRLRHlQOCt+iVeUUKYClIflC1I71YSmeHgKvPljRnEQ=;
-        b=fZCizI57pT7bOGeB5D5DhfjmjVeNr9b73r3vUgzhgl7sVKp9LdELDfDupQVn/BDocn
-         D1ujFrKHPR4g90WjWCdEClOdo+EsHG4QNGb8vsjLPdbTmdqg+UX8aOU6qijuUj8hC8bj
-         Av+8Mq6rgWyylQjAYl52FA+tDlgs1ra/XJ71wTJ0g3hidD/G7RfWqlunh/ID4GQh5A/U
-         cksB3hKI0dUb62QaB04wIZ9/dHqw2Jic5rmd6QSGplNOhwWP79bhJBT8AzXUt63QWY6d
-         fFIDDBVUtASmoSnzDsTUJbF5r6BSVRbgHqVa5iky0h3QkaiFzsT7NEitd86tj4/24DEl
-         f8aA==
-X-Forwarded-Encrypted: i=1; AL+hErFbCGzA2B82HOdMrOdKVf5ctyLYo+FM9Z4hlwZr3KDNzBNY5bvIjcaHRhyr1OWGgChW9xKi+iCseg3+@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1nR2ewkdncNTFCwlU27Nd6zI/8ETS3pEv8ENPLx123hh5C5eH
-	cVekt+3wTrK7pSVzO1aF2k6/KK3IbFWvdxNErQL6pB4O5JF7Nk5TVv6a
-X-Gm-Gg: AZFdTZej5mezFaQ9GcSCWwIwFdhNz2/m3Hent63KMPRsmWIZNpcH2xE2Lu58jmVkjSn
-	jp7Xh7gxTIHlWF/O1eoBCJWjQJ9n4+pwn/+HHeB1umyE6pLpZ8jEKAa4SnTYWdua5YYnoLP2NO9
-	aKtUKZuLMMYFVfbCMF+pN/dzV/r2qQN3wcfTQb8oMLijVxd57ZI2uDGlJExTsYSQqqDdd2Am1U6
-	aUJbBWD0+TptvBepLwNBTtt/sTEpCewTrliuoEJ4FJos1FoIZASvRC027H8Xj0BGpDXpJ/OB5G7
-	jHlXfxPSIiui6oKLGL+/dKsT5BUtB8CkDYeeMEZbFzKpkVGwr8m0l9KFJZMXHHEr1DkBdvm5EPz
-	ujgpzMD4oI8Vuq3dVcB1y2JSoY/Nu7vxg1V53b7e8+yfX+W3HX72cjp2W+lUKwb7bJpEr1UhkAd
-	9aVTUeZqd5UZ0dztIZCtS+MsSIcY9aI428g0lLlQ2+07d2VTPiOqCSnn5UhDKgFyoqENo+YFMXx
-	ZML9u0zY9I30mrfF6Z5bC1grPJWiyha2zuZf6Ye2WSoVK/XDjOTDnubDYGb4n/8QCahtHwnf502
-	OQ8w4RfsDGdx3v+QjMsDYRWNkBylIF+YuznlZW8fDKGgCdbNFhmj6EdGYhG/HfT8HNot8DDTKwL
-	OFtA9tCdh39Q=
-X-Received: by 2002:a05:600c:5704:b0:4bd:8348:62b1 with SMTP id 5b1f17b1804b1-4bdcf8aa300mr207532365e9.13.1798388029318;
-        Sun, 27 Dec 2026 08:13:49 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm209230835e9.0.2026.12.27.08.13.48
+        d=1e100.net; s=20260707; t=1798392181; x=1798996981;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gD0k4XXfOfbGhSwQ9nkbgKwql6lNPv16Wo03fYRwPuI=;
+        b=T08T67V1efu3BHQ97JU7DH3HgAzxSQw351Z3n8khSZHVDUQEavkxLFwrF+tYWf9uwV
+         GWuem3Ppnnrr1HxyihDagMS9cbUetLjZRJFjKyVhLFjorBCAjl0PCCBmfS7gnKpbZU0q
+         JjTf3DDtCUeLs8HUfBY4z6sMdNyorC+bY0LVXrmmedHMHh2hJt1Y/59Seh6ns0AvGjB7
+         qw/sTSlNqEk9w2S8I+FdVWmZR3IG5lY3tZWFCe7V5vAZ214AhjWnGfGwE8FCl2K1DgSx
+         8faAL4oCQ7WHGYaoVPaJIWh8qzGTcnBw9WBilHONYHPBgv8xyX0BLSWCgMNzLkNxCZjm
+         3O1A==
+X-Forwarded-Encrypted: i=1; AL+hErFaZDGka71ArKMSU+QBpSqEQkrfgVy1V8/h9UURchLlwrdZMQg02Fx7NmP8E4twvBpxYlpenVO+67Yz@vger.kernel.org
+X-Gm-Message-State: AB4q+uEN3nx17zu6meftHLNJ6//NkJAzxqZJz9RFXtS9MJqU0VHWPwzq
+	wtGGO0aK64RO1xDGiOl79onzbFwyi/2gQKXt4/B1QGIWhJ17X5hvO41x
+X-Gm-Gg: AZFdTZeoH9uwAfi6RRf07aSCKcGcP2xQaS7M8w+eA7ZPTdx9SMemT0GD+vuG+0fMbuY
+	0uc9KoxxNEQaEwDOMPkBOVSJ1l8g0D0kB2n7AijYzNXXYH80G7+4ksYTfiK3aN1BZlBwKUxFUwT
+	TFR3sHkhq6u/YQkXqlMAIclobY0PeMNHe2KBqKqxB3i38/eC71HfLHli6H48acp6u/ubdoHm/ta
+	An7DLkJuw4vZ0wEjIx6dW26e9DrMijauY7k5X6JYy/iN0daQ8Xg2zrFsB21SeO76F2ZAFrR9CkF
+	knDAdooxGGXDA3D10OLpDQdeSRj1DCXySAqTlA28o01PS0bwgdTYBdgnfqKGJZVFF8/9l2xWVUC
+	tEGS5oJrx5nXXFz0qPch4egSlwN/qCTDuhddKGxszgtHsh6FLB7BW5vSHBVK626a2iMw3YVA19k
+	5UGVsthDdEb7NdSPTs4hXRectlikFyUMvUN4puIzPDbDGWCR5yRp8Go2Ve3UfMMAhC0Rks802Zh
+	5uMJGkgRrj+NMK573PAx8M2pZINcL1gDQoKuqzpQLXWsh+1zJHRyaMW9bVOn1YZOgAx3cCIKxay
+	S40UX1xNwcGbBbLywZA3sW0xpRMTJLkDGgSUQGaQ69XgddZku2wb
+X-Received: by 2002:a17:90b:39a7:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3bbbb7c8e04mr15040040a91.41.1798392180511;
+        Sun, 27 Dec 2026 09:23:00 -0800 (PST)
+Received: from cc-lxf.w453y.xyz ([59.164.88.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm16252027a91.1.2026.12.27.09.22.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 08:13:49 -0800 (PST)
-Date: Sun, 27 Dec 2026 16:13:48 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Austin Schuh <austin.linux@gmail.com>
-Cc: Xin Long <lucien.xin@gmail.com>, Marcelo Ricardo Leitner
- <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de
- Bruijn <willemb@google.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] sctp: take the RCU read lock in
- sctp_bind_addr_state()
-Message-ID: <20261227161348.670a663e@pumpkin>
-In-Reply-To: <20261226235438.466890-1-austin.linux@gmail.com>
-References: <20261226235438.466890-1-austin.linux@gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Sun, 27 Dec 2026 09:23:00 -0800 (PST)
+From: Abdul Wasey <w453y.me@gmail.com>
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-sctp@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Mohit P. Tahiliani" <tahiliani@nitk.edu.in>
+Subject: [PATCH net 0/2] sctp: fix restart on a closed socket in SHUTDOWN-RECEIVED
+Date: Sun, 27 Dec 2026 17:22:51 +0000
+Message-ID: <20261227172253.4105668-1-w453y.me@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -104,100 +105,41 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sat, 26 Dec 2026 15:54:38 -0800
-Austin Schuh <austin.linux@gmail.com> wrote:
+If a peer restarts an association in SHUTDOWN-RECEIVED state, and the
+socket has been closed, the association goes back to ESTABLISHED: the
+peer is connected to a socket that nobody can use. This was fixed for
+SHUTDOWN-PENDING in 2014, and for SHUTDOWN-SENT in 2020 [1].
 
-> With CONFIG_PROVE_RCU_LIST, an ABORT that arrives while the application
-> is using the socket can trigger this warning:
-> 
->   WARNING: suspicious RCU usage
->   net/sctp/bind_addr.c:419 RCU-list traversed in non-reader section!!
->   1 lock held:
->    #0: (sk_lock-AF_INET){+.+.}-{0:0}, at: sctp_setsockopt
->   Call Trace:
->    sctp_bind_addr_state
->    sctp_sf_do_9_1_abort
->    sctp_do_sm
->    sctp_assoc_bh_rcv
->    sctp_backlog_rcv
->    __release_sock
->    release_sock
->    sctp_setsockopt
-> 
-> sctp_bind_addr_state() used to take the RCU read lock itself.  That was
-> removed because its callers were thought to always hold it, as the
-> packet receive path does.  But if the application owns the socket when a
-> packet arrives, the packet goes on the socket backlog.  release_sock()
-> processes it later, without the RCU read lock.
-> 
-> We found no way for this to cause more than the warning.  The backlog
-> runs with the socket lock held, and addresses are only removed from an
-> association's list under that lock.
-> 
-> Take the RCU read lock in sctp_bind_addr_state() again, as
-> sctp_bind_addr_match() and sctp_bind_addr_conflict() do.
+I found it from this message, seen once in a long test sending SCTP
+traffic between netns:
 
-Performance-wise it would be better to take the RCU lock in this path
-to avoid the cost of the extra atomic? inc/dec in the much more common
-paths.
+  IPv4: Attempt to release TCP socket in state 8 000000006c59a49a
 
-David
+It can be reproduced with clients using a few source ports over a link
+with some loss, 6 times in 50 seconds here, or with only one connection
+in the new test.
 
-> 
-> Found by the tests of our userspace SCTP message bridge application, on
-> a kernel with lockdep.  A small program that aborts associations while
-> other threads call setsockopt() on them triggers the warning on net/main
-> in every 20-second run, and in none with this patch.
-> 
-> Fixes: 3cab2afb149c ("sctp: remove rcu_read_lock from sctp_bind_addr_state")
-> Signed-off-by: Austin Schuh <austin.linux@gmail.com>
-> ---
-> The fix and this message were written by an LLM coding agent (Claude)
-> working with me.  I reviewed them before posting.
-> 
-> Tested on net/main in a virtme-ng VM with KASAN, lockdep and kmemleak:
-> the reproducer above, sctp_ifwdtsn.sh, sctp_vrf.sh, lksctp-tools
-> func_tests (v4 and v6) and the bridge's own tests pass without reports.
-> 
->  net/sctp/bind_addr.c | 13 +++++++++----
->  1 file changed, 9 insertions(+), 4 deletions(-)
-> 
-> diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
-> index 31737f144c7f..0b20dac2df1e 100644
-> --- a/net/sctp/bind_addr.c
-> +++ b/net/sctp/bind_addr.c
-> @@ -411,19 +411,24 @@ int sctp_bind_addr_state(const struct sctp_bind_addr *bp,
->  {
->  	struct sctp_sockaddr_entry *laddr;
->  	struct sctp_af *af;
-> +	int state = -1;
->  
->  	af = sctp_get_af_specific(addr->sa.sa_family);
->  	if (unlikely(!af))
-> -		return -1;
-> +		return state;
->  
-> +	rcu_read_lock();
->  	list_for_each_entry_rcu(laddr, &bp->address_list, list) {
->  		if (!laddr->valid)
->  			continue;
-> -		if (af->cmp_addr(&laddr->a, addr))
-> -			return laddr->state;
-> +		if (af->cmp_addr(&laddr->a, addr)) {
-> +			state = laddr->state;
-> +			break;
-> +		}
->  	}
-> +	rcu_read_unlock();
->  
-> -	return -1;
-> +	return state;
->  }
->  
->  /* Find the first address in the bind address list that is not present in
-> 
-> base-commit: d1073e098336e9e00a8621ca7b39ea029e87bc31
+Tested with virtme-ng, KASAN and lockdep enabled: the new test fails
+without the first patch, and passes with it. sctp_ifwdtsn.sh,
+sctp_vrf.sh and the functional tests of lksctp-tools pass as before.
+
+[1] https://lore.kernel.org/netdev/20200520151531.787414-1-jere.leppanen@nokia.com/
+
+Abdul Wasey (2):
+  sctp: start shutdown on restart in SHUTDOWN-RECEIVED if closed
+  selftests: net: sctp: test a peer restart in SHUTDOWN-RECEIVED state
+
+ net/sctp/sm_statefuns.c                     |  13 +-
+ tools/testing/selftests/net/.gitignore      |   1 +
+ tools/testing/selftests/net/Makefile        |   2 +
+ tools/testing/selftests/net/sctp_restart.c  | 177 ++++++++++++++++++++
+ tools/testing/selftests/net/sctp_restart.sh |  71 ++++++++
+ 5 files changed, 259 insertions(+), 5 deletions(-)
+ create mode 100644 tools/testing/selftests/net/sctp_restart.c
+ create mode 100755 tools/testing/selftests/net/sctp_restart.sh
+
+-- 
+2.53.0
 
