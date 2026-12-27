@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798329283;
-	b=k+4wKxSWxS2MVNRglPPtQhaWY/jnCe5P8tdaWTFGMBCSreVnVOWoQYkmaSjATAcSYW2D
-	 ddQC2o5hL0HVVTDIxD7g+kkyBjp3crDyqNxM/FgtdA77QlDqwyyGHXA+CdOASDiT6cbCQ
-	 IVTKX2Vxe32aoRZuJZSSY7SRd38GNU87mFn7XgvZO1m3s0KySNmPbCV9fLwwFspRy4ew6
-	 jVsHE0PRkCtK+PyLdnps/59BXgxYzpnoORXrOV0DW5dtcX8q0ycrsevTZ7KVqPrsxbe7p
-	 Nq4N8y2+YR11AVa9msudP/LqqjH1Pq9jLyDSp2Jcc51CmfARJmGwh9Kz6EzVu7Abc4A==
+	t=1798336080;
+	b=ZqmNk0NEmY9bRc5MN2TTWFQisEBHAraYvLFAWPqk1tAcbUSKqtdEKbXgOHC6cOXxCTwC
+	 eFFIultIVKhyP2TnMHqsOrY35rU8forgZYmAELA2ka38pr1nE3BYsOigWsvoKKVhE1km+
+	 2Ij4ZIowSL7d7FZHTid9U5eQf0DoKMCtpVAGHxOcFys1BmrrvMgQzswMOZz3Q0Aj/RRcs
+	 +3XRjfPQsUw512fR98PML44MPgZzBpQcac94R84FHRXFTc+cmfoCZBIQWFCUat4SjFedA
+	 fAYCJ6N+YGaEXuFJ86gsNgn9eQHBQNCL8Zc9oVB0Akn+Tg5/HnBB9MeLWmmq70OBaiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798329283;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=asDrIHb9oOJU15DNWz+bIhmHkn30DlcwONbdLicjbQE=;
-	b=QFdY9+g3LM6oEfgozXvAgcCD4VlCHoT7gPykOf1eVKNAZE14qaLgwHOaTUJe22mKVB7F
-	 od/pinx5lWl1Rf9DPN3HO5KqY0OLXulqimBCHXGuDkCNW5MWcqCDfQpx2Z5N2eE8X0frX
-	 dYdOAM1NJD5NYo0wB4+td+yHH+9eZR6CVDskIYCZS4hKDYZDlcl1FaSFaxcZfJGJs6TC5
-	 aJW3rLMzmEAY2X/fkdAHYE8jxwCSyH/NqKY9aCRtug2NJvuporctbIv+maxTUrtEPFt9g
-	 oQzSGJDofaI4GGTUcJ6FQ1lgPpJEI3aXDOT0nQJQgD86ANVoM/8mT45kAG9lwn1p5Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798336080;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Yn3NcfCDx0A8t76oqKumNJhCLSQMzqLZYYww0m6uTGU=;
+	b=s7bLeYub4IWWXkEc0BtKGtInejaD/NcS00TXIEzW0KRc74pE8wRLvRZBgEzaxI3P4lAM
+	 tP5xPQfjHEZmE6GkwM9Z+SBB87RQvKFOGwF94L3/QW1i4ecY2BMJpRYy5sMGKeRsSP45f
+	 YYHKB2uVkyrFgPmIqi8WnJ0yWYasKA9GOq+YUvYev7ANatxDJLivWr7IA0p2wUm/FLTkl
+	 RNVuVU2sLTDrbaNchduPml9zft7ButSV1ct/tvrx7vtSwQcbNd9EDO+pUXo7zHz2HHfuP
+	 t6R8GMckq8/1tUTyIyb8geQhzvX+OB43S7shjhft/otyRCfj09ELxOxHnizSNoqeBVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zACzR/5l";
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZsf31oM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B54A606A31A
-	for <linux-sctp@vger.kernel.org>; Sat, 26 Dec 2026 23:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B54A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F29C6606A31A;
+	Sun, 27 Dec 2026 01:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zACzR/5l
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3282db206d3so6056529eec.0
-        for <linux-sctp@vger.kernel.org>; Sat, 26 Dec 2026 15:54:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798329282; x=1798934082; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=asDrIHb9oOJU15DNWz+bIhmHkn30DlcwONbdLicjbQE=;
-        b=zACzR/5lCp2Qks4uDv3VVIQb3BKmczRBb+ITUwXUM0v75FnFvGwjqsbUmSgf/uYyiF
-         y/zOhKN275VSltAbCBZ9qSSDJAyyKoWciwys2Euh6FzbgWVBefjbCUM15TQTsdcD1HNu
-         T3fJwo7hVlHYSwRRur77ClR5YPDog+UZFoqOAq4YgTUrJkBo93n/Lxd8juwmiFLuPa8S
-         9fMBSm3e/2XVGVykkCG+BFGuu3tidfCDjsvTxH+2nduyktnCI5ZHp6ELrhC84jTF7jt7
-         lH5TBm2NwRbhFsJcE3tzlMRQiuYM0HrthE2AjLAZ5Zzj8Q/+pDBFFx/GVH1mW99tiwDX
-         NCZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798329282; x=1798934082;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=asDrIHb9oOJU15DNWz+bIhmHkn30DlcwONbdLicjbQE=;
-        b=qoYmDRsfyEecx3wkjPe3kbCC6OPfUetF4cs6Vo6Ndby8uyyDPvaHqwzwf/tAS+bjfj
-         DLfme6eETd21DFEMs2ZmHgtN3pel4Rbak1HXAoVSWCM6TE1fbPfooQ5pgzT4vx8UttFb
-         HVO3DqnQ5wwgr6ct98GjT6YLabK33P65ZkS+R6MAzQkW5rp+tPiUJnddqPbcqfTEC9l4
-         VlqZTUSHFRGcSBiXNMHou6uhFfegAH1BOrBN0ezFxp8CKZGyGQ3sODWJvB9P7WFcFSH3
-         +xRTzzxCLxtDG7jGuDV1oWK4VbQnGu2AJvSDgYzWyGiqWc8gcAna3l+9y2yp90HeSdW6
-         Tiug==
-X-Gm-Message-State: AB4q+uHo4YbQ5ffuppLYuBW05iuoJXqTyJtVsZp0UbRPX34ocKGDxWft
-	gTW8ZZsqMwYZge/Xid2PhShxmWcJ1OnWVsWVfeQupErRJcZ4fMOpYnnn
-X-Gm-Gg: AZFdTZdgZtEvrX61q7nQQeu2v6AzjSoiPkf2FtdmFk0Vkm2N5bsahOvFg9PCcPo22Ui
-	QvGPlRZjfH3nKpgVjcJlcSKjQ7GwO0SwXqwmykpCXCdXpYy4V3vCHzq9hRB01L42lc7x/BJjm0K
-	Hz0ZY11pTd/5ZAUMkS8i4wQToDa9E4eu/XnVFJFvjohxMK1Va+f84mLMym/3DdqW2zsemMA7DO+
-	uuidrlNMqRrviXpGjMCkvkllIjHVw3og6mz35uwrQsx2k8fqIQwd3+GnfvVPus+YC9JVoPCsu1g
-	8hpVgkqiQxIgmECoiJTT4sRlhrWudx4VNiMmhL4WDXMRfGvdB5Zqz8qKO1dxhWJwit3YrheLAfh
-	vOzNLL7j/0dmYs+Rm0yEx7IqlSn1zAiB0vUBAbgJCRYCXNeP8+b6L84mKNMXgYzL/sBzzVsBTwK
-	nT6wBxm56wQRnIwYBMb+02DIgyK2Szo4PsjfpmCJpZA4cJ7ls/p5JnYD/q/bvDl/hCKt37mo+K1
-	w5KGVf7qiQ/ZE6Fll0CAwMR9n1TPiOXfA6ae4n72rD/S/DONDplh+14uFMW5mjhCI0PUKNyYmdN
-	/38qAAM0ORybL6uQJNestt98RxdNtR8OdSA8Rr95j6liTw+sU+9pW4DW0yM7NchKMwJZrlt2cMi
-	fRbTTL5KQZqyIadAp7hqcg5FrBx9l4gKmqnL74YQEHznNNq27BKbHbvM7mWszqibogjLd2DxiA/
-	XnDg==
-X-Received: by 2002:a05:7300:fb85:b0:38a:c08d:78ea with SMTP id 5a478bee46e88-38b27b00436mr24219665eec.32.1798329282221;
-        Sat, 26 Dec 2026 15:54:42 -0800 (PST)
-Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm34998767eec.8.2026.12.26.15.54.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 15:54:41 -0800 (PST)
-From: Austin Schuh <austin.linux@gmail.com>
-To: Xin Long <lucien.xin@gmail.com>,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
-Cc: linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-kernel@vger.kernel.org,
-	Austin Schuh <austin.linux@gmail.com>
-Subject: [PATCH net] sctp: take the RCU read lock in sctp_bind_addr_state()
-Date: Sat, 26 Dec 2026 15:54:38 -0800
-Message-ID: <20261226235438.466890-1-austin.linux@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZsf31oM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFDFA1F000D9;
+	Sun, 27 Dec 2026 01:47:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798336079;
+	bh=Yn3NcfCDx0A8t76oqKumNJhCLSQMzqLZYYww0m6uTGU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fZsf31oM7wI4a95lJq3Sc+GmcDghEwyDc1iB6blMua5BHi3wS5LSFxIbsrxL7V9Zm
+	 Ira6hNaBWvb25dEJLu+eygcp+9xkpSsd94iZNPEkcybOVo12Ozh78/cDUJjSLh7VYc
+	 6OmNJ1sVOlDdrY4oJ8UkGnLui7zCxVQ5fZhcJq+3Akoowg0MS6ZU8weIFVbxkpxkwm
+	 NlTp9wPI1ICXl8C5zc3Mb4P36zSHWLovorjRC6quPifixco9S6EnuJuRDaah9J70x7
+	 /Ov3HzaTB1T/59k1/+p1zwXhR88rB/6pGFcb5x66VUESKKckkSfWwlt647Mst4T3Jg
+	 Mp7t9nNwv+dMw==
+Subject:
+ Re: [PATCH net] sctp: wake all asoc waiters when the association is freed
+From: netdev-bot+sashiko@kernel.org
+To: zhenwenliang@google.com
+Cc: linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
+ marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Date: Sun, 27 Dec 2026 01:47:58 +0000
+Message-ID: <179833607844.179043.18280164425399343473@kernel.org>
+In-Reply-To: <20261223012403.3843534-1-zhenwenliang@google.com>
+References: <20261223012403.3843534-1-zhenwenliang@google.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -103,91 +64,187 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-With CONFIG_PROVE_RCU_LIST, an ABORT that arrives while the application
-is using the socket can trigger this warning:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  WARNING: suspicious RCU usage
-  net/sctp/bind_addr.c:419 RCU-list traversed in non-reader section!!
-  1 lock held:
-   #0: (sk_lock-AF_INET){+.+.}-{0:0}, at: sctp_setsockopt
-  Call Trace:
-   sctp_bind_addr_state
-   sctp_sf_do_9_1_abort
-   sctp_do_sm
-   sctp_assoc_bh_rcv
-   sctp_backlog_rcv
-   __release_sock
-   release_sock
-   sctp_setsockopt
+Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 0 (1)
 
-sctp_bind_addr_state() used to take the RCU read lock itself.  That was
-removed because its callers were thought to always hold it, as the
-packet receive path does.  But if the application owns the socket when a
-packet arrives, the packet goes on the socket backlog.  release_sock()
-processes it later, without the RCU read lock.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-We found no way for this to cause more than the warning.  The backlog
-runs with the socket lock held, and addresses are only removed from an
-association's list under that lock.
+- [High] The fix does not cover a peer abort when the association is not
+  freed.
 
-Take the RCU read lock in sctp_bind_addr_state() again, as
-sctp_bind_addr_match() and sctp_bind_addr_conflict() do.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but a sender
+  blocked in sctp_wait_for_sndbuf() on a newly created association is…
+- [Medium] This problem wasn't introduced by this patch, but
+  sctp_wait_for_sndbuf() (net/sctp/socket.c:9353-9381) can consume an…
+- [Low] This problem wasn't introduced by this patch, but the comment in
+  sctp_cmd_new_state() (net/sctp/sm_sideeffect.c:895-899) no longer…
 
-Found by the tests of our userspace SCTP message bridge application, on
-a kernel with lockdep.  A small program that aborts associations while
-other threads call setsockopt() on them triggers the warning on net/main
-in every 20-second run, and in none with this patch.
+--
 
-Fixes: 3cab2afb149c ("sctp: remove rcu_read_lock from sctp_bind_addr_state")
-Signed-off-by: Austin Schuh <austin.linux@gmail.com>
----
-The fix and this message were written by an LLM coding agent (Claude)
-working with me.  I reviewed them before posting.
+sctp: wake all asoc waiters when the association is freed
 
-Tested on net/main in a virtme-ng VM with KASAN, lockdep and kmemleak:
-the reproducer above, sctp_ifwdtsn.sh, sctp_vrf.sh, lksctp-tools
-func_tests (v4 and v6) and the bridge's own tests pass without reports.
+This commit adds a wake_up_interruptible_all() on asoc->wait in
+sctp_association_free(), after base.dead is set. It is meant to release every
+exclusive waiter in sctp_wait_for_sndbuf() and sctp_wait_for_connect() when
+the association goes away, for example after a peer abort.
 
- net/sctp/bind_addr.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+> index c5d520c8d799a..c87078bb00af2 100644
+> --- a/net/sctp/associola.c
+> +++ b/net/sctp/associola.c
+> @@ -336,6 +336,13 @@ void sctp_association_free(struct sctp_association *asoc)
+>  	 */
+>  	asoc->base.dead = true;
+>  
+> +	/* Waiters in sctp_wait_for_sndbuf() and sctp_wait_for_connect()
+> +	 * sleep exclusively on asoc->wait.  The asoc is no longer on
+> +	 * ep->asocs, so sctp_write_space() will never reach them: wake
+> +	 * them all so they see base.dead.
+> +	 */
+> +	wake_up_interruptible_all(&asoc->wait);
 
-diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
-index 31737f144c7f..0b20dac2df1e 100644
---- a/net/sctp/bind_addr.c
-+++ b/net/sctp/bind_addr.c
-@@ -411,19 +411,24 @@ int sctp_bind_addr_state(const struct sctp_bind_addr *bp,
- {
- 	struct sctp_sockaddr_entry *laddr;
- 	struct sctp_af *af;
-+	int state = -1;
- 
- 	af = sctp_get_af_specific(addr->sa.sa_family);
- 	if (unlikely(!af))
--		return -1;
-+		return state;
- 
-+	rcu_read_lock();
- 	list_for_each_entry_rcu(laddr, &bp->address_list, list) {
- 		if (!laddr->valid)
- 			continue;
--		if (af->cmp_addr(&laddr->a, addr))
--			return laddr->state;
-+		if (af->cmp_addr(&laddr->a, addr)) {
-+			state = laddr->state;
-+			break;
-+		}
- 	}
-+	rcu_read_unlock();
- 
--	return -1;
-+	return state;
- }
- 
- /* Find the first address in the bind address list that is not present in
+[Severity: High]
+Can senders still be left asleep after a peer abort when the association is
+not freed?
 
-base-commit: d1073e098336e9e00a8621ca7b39ea029e87bc31
+sctp_cmd_delete_tcb() returns before calling sctp_association_free() for a
+non-temporary association on a TCP-style listening socket, so the new wake-all
+is never reached:
+
+net/sctp/sm_sideeffect.c:sctp_cmd_delete_tcb() {
+	...
+	if (sctp_style(sk, TCP) && sctp_sstate(sk, LISTENING) &&
+	    (!asoc->temp) && (sk->sk_shutdown != SHUTDOWN_MASK))
+		return;
+
+	sctp_association_free(asoc);
+}
+
+On that path the only asoc->wait wakeups are the single exclusive ones from
+sctp_cmd_new_state().
+
+It looks reachable on a SOCK_STREAM socket with this sequence:
+
+  1. start a non-blocking connect()
+  2. several threads send until the send buffer is full and block in
+     sctp_wait_for_sndbuf()
+  3. another thread calls listen()
+  4. the peer aborts
+
+sctp_inet_listen() only rejects the socket if sock->state is not
+SS_UNCONNECTED, and SCTP connect() does not update sock->state, so step 3 is
+not refused.
+
+An abort in the established state gives one wakeup. An abort in COOKIE_WAIT or
+COOKIE_ECHOED gives two, so a third waiter is needed to see the hang there.
+The remaining senders then sleep until a signal arrives, which is the symptom
+described in the commit message.
+
+Would a wake-all in sctp_cmd_new_state(), or before the early return, be
+enough on its own? sctp_wait_for_sndbuf() has no exit for an association that
+is closed but not dead:
+
+	if (sk->sk_err || asoc->state >= SCTP_STATE_SHUTDOWN_PENDING)
+		goto do_error;
+
+SCTP_STATE_CLOSED is 0, and the first woken sender clears sk->sk_err through
+sctp_error()->sock_error(), so later ones can go back to sleep.
+
+Should the wait loop also treat this state as terminal?
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can a
+sender waiting on a newly created association miss all write space wakeups?
+
+sctp_sendmsg_to_asoc() in net/sctp/socket.c waits for send buffer space before
+it associates:
+
+	if (sctp_wspace(asoc) <= 0 || !sk_wmem_schedule(sk, msg_len)) {
+		timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
+		err = sctp_wait_for_sndbuf(asoc, transport, &timeo, msg_len);
+		...
+	}
+
+	if (sctp_state(asoc, CLOSED)) {
+		err = sctp_primitive_ASSOCIATE(net, asoc, NULL);
+
+The new association is only linked to ep->asocs later, when the associate
+primitive runs SCTP_CMD_NEW_ASOC->sctp_endpoint_add_asoc().
+
+With the default sndbuf_policy of 0, sctp_wake_up_waiters() and
+sctp_write_space() walk only ep->asocs, so neither finds the new association.
+
+For example, on a one-to-many (SOCK_SEQPACKET) socket:
+
+  1. non-blocking sends to peer A fill the send buffer
+  2. a blocking send to new peer B sleeps on B's asoc->wait
+  3. A's data is acknowledged and the buffer drains
+
+Does the send to B then stay blocked even though space is available? The
+wake-all added here would not help, since B's association is not being freed.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can sctp_wait_for_sndbuf() in
+net/sctp/socket.c consume an exclusive write space wakeup without using the
+space or passing the wakeup on?
+
+The timeout and signal checks come before the space check:
+
+	if ((!*timeo_p) || (transport && transport->dead))
+		goto do_nonblock;
+	...
+	if (signal_pending(current))
+		goto do_interrupted;
+	if ((int)msg_len <= sctp_wspace(asoc) &&
+	    sk_wmem_schedule(sk, msg_len))
+		break;
+
+and the common exit path only calls finish_wait().
+
+Suppose threads A and B both sleep here on the same association:
+
+  1. sctp_wfree()->__sctp_write_space() wakes only A
+  2. a signal arrives for A, or its timeout expires, before it rechecks
+  3. A returns an error without waking B
+
+If that was the last outstanding chunk and nobody else sends, would B stay
+blocked with send buffer space available? The association is still alive in
+this case, so the new wake-all does not run.
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but the
+comment in sctp_cmd_new_state() in net/sctp/sm_sideeffect.c doesn't match its
+code, or the new comment above:
+
+	/* Wake up any processes waiting in the asoc's wait queue in
+	 * sctp_wait_for_connect() or sctp_wait_for_sndbuf().
+	 */
+	if (waitqueue_active(&asoc->wait))
+		wake_up_interruptible(&asoc->wait);
+
+Both of those functions queue themselves with prepare_to_wait_exclusive(), so
+this call wakes at most one of them.
+
+The comments on sctp_write_space() in net/sctp/socket.c ("wake up all per
+association waiters" and "Wake up the tasks in each wait queue") have the same
+problem, because __sctp_write_space() also issues a single exclusive wakeup
+per association.
+
+Could the sctp_cmd_new_state() comment say that one waiter is woken, or should
+that call become wake_up_interruptible_all()?
+
+> +
+>  	/* Dispose of any data lying around in the outqueue. */
+>  	sctp_outq_free(&asoc->outqueue);
+>
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223012403.3843534-1-zhenwenliang%40google.com
