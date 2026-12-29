@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798513543;
-	b=eDuTJFAY0WrSitPYNponhfJAH7DyeMo2BBaWomClctnLSwiXdOekxmCBh8n1cnkh2fje
-	 M3EwB7qqpwEGDS0p08du7rfd9zLgDThp7Xb1cLUQ1Axt1fWEshTTjebhAE3jZ0px6Pp4U
-	 c8mjjzCqE8OMAbsScJYgXZy0Ld+muddZ+iKH1FRs6cxTDbiD8NxcE4rwpR2fvFZCLHdHM
-	 Iw2gP1NTLcFUh0gI17fBo8yalmPNaSlqwTU2mNw4r/s0nTw6XazyVc3oQEUKO6oA3+OqH
-	 vds3ycBHnjwr4Wkd3P9nsyee/JNhtWeUpQhsVDy2sywjZxgvOVcPr8jyLPyHijuXrRA==
+	t=1798539642;
+	b=BKX6dvRWrd8YSVLUW+Bg108VtZya0DGP7zn6CO4AgIgpW/57XfFc6X9XJm1sntnEz7Eb
+	 zKunGDnRLYUJ1rJrJp0ICe2+IcBXHZotq9xJTnwQK7vmm+fo2GZD+nXAbEUjPSGML4EC5
+	 s4uz8tEp79ZOh6LeIgH6VmUOsMAyNHltnenRKia+H2yYQjvwmoAadKuFRLWs6YR0X3b2t
+	 S4bUHGdqBGGTFnP4hhXicDH5KvGzdNYMd9/HyTdLBXyqclAh1q30nbEYTVdO9He5Uhgef
+	 zmbRev216k9JmxkCJew4XQbjswM72MYnN+TclgfqNApBYUlG9zG2e1JXyXOpe5Wdh2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798513543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539642;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DQnCoG5Ps1M6TOIXbISmNWgDm3fQRpejCpiae/saFS8=;
-	b=vYTai9hXmJ+DmJpWh4L754+edaUvtr5IOSmHoSETMpRYbRqsEcXqh9pLxIAkcO8ulCa+
-	 AowRpsA+toBVP5Otix9r5k1PTq/LgH2mxX9ID4kwVD6Qpp2wA0gIw+YAt2F4UtlLjCszf
-	 HjSKnZJr82f9Bv7icwGgZKhJZeXD9XLvvjTbingbTXCOh9laAgaKdXYE9EZx58XyW/kT1
-	 DxD/bfnb0Fmb94RhqfTu7EL7nk8ySS5QTyLVHbORdxJQQDS0gL8FrcaLre2CqFU2AI7v4
-	 0g4o6SI8OE+RgsD4Hc+srttysZBUX4BXCUcgb1OznapKbxFAPvhDcQ+Z2oxpfquGa0g==
+	bh=EFKzM6jJwKkx/E4cmSOxjaSss/rt3NtkfihXLQ5GCfI=;
+	b=oNr09kuxuSVdZ6WiKrzo0k/EHtvALXFr5hAEWrAk/sK5GkDXVfzVEizx5Hv28xkdroFB
+	 9rdYqSD5DNvhwWYjtDbzKu+LUpOkEPAtZ7749QlWAZJC38weByqc6t/LwXGZuLYevXnli
+	 d2z17CUCCdce11vdzBBXxIFb97HzoWhYIBp3OTzubM4gFqwmSbd3OfFFjusjMXZrqGqSy
+	 Sxi1T8t9lmG+PqGXX09hAvrL/DuI2vjzhDPUSbHNKGLrwbqTZFYrtMYf+IaHnJhHdwzpc
+	 /ASsSYyflOLD82kMZEYBNOfv/42pzmzOzI7yId8mADeplgBw2/YZdBdWPn+fzdv67tQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1odE2p0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBNGN0eO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870BB606A31F
-	for <linux-sctp@vger.kernel.org>; Tue, 29 Dec 2026 03:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870BB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1311F606A330
+	for <linux-sctp@vger.kernel.org>; Tue, 29 Dec 2026 10:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1311F606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1odE2p0
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9265d3719feso41855676d6.3
-        for <linux-sctp@vger.kernel.org>; Mon, 28 Dec 2026 19:05:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798513542; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBNGN0eO
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92110499585so67394976d6.0
+        for <linux-sctp@vger.kernel.org>; Tue, 29 Dec 2026 02:20:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798539641; cv=none;
         d=google.com; s=arc-20260327;
-        b=bJnXwCmjH48a4H1/tk3hHL6HlCiEl2L2mKpxgDPjA9jXA7J1IxiWnj+FyvwQf/w2HU
-         aaTyoQEzqL8URoBoVv7vAIrxbapm6ZsLtpJvUkiQ0btAbQqp3gKMhL3d3lGtkzs2KNj6
-         RkdUfSvOg578zuMEXVYuJM0Ui5J2kovgHI/L5fFEBn2GkKc2A5KLs94t60/xI2mTUsjC
-         KSnMk5gYRh4XUVsDmMDIZcqv9D8fCJTMs5AiN1PFZJ0taU0mWdhNqtK/Z2kRcY3vQ+vn
-         t529FedBE+pYd77iOfQeRTKh/H+JqSHvuYvpqjZay4Y1Cfm4NAMNBmK0i87p8s4+eVXb
-         +EYg==
+        b=aYYu/38PXUqhGDfRYngcdy2xwXoVzFpSC8wIjIhAWJM1+RR3M3TcIsRN9YGMuWPgc0
+         pCwa3sZU4YbIuWvVQJi6lAfplv5hHDVuzlZg+GrsOD3lNFDBgp4moHV8K82pigIhF1lY
+         lA9OH+GWePuVyOGehmxPcUpBmI/MNCG/FwaEsEc9NRVhEjOZYXPcTZ0uQUxBIPbD/3aP
+         nWdX4xmehAJqR5is3lx8B+znE87GVv4qKcQaYKMEBP5VB2v8VzDEIH2DCxRZYuudEF09
+         4k9whIeOIOw3mz2pYP+XBVUx4nZbF+5KCI0Mk9bMjWRjuXHoMZ0Z76Ifbt+TgKJX0MXt
+         cd3A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=DQnCoG5Ps1M6TOIXbISmNWgDm3fQRpejCpiae/saFS8=;
-        fh=4qQT7709K1mEXYioiDHxcM60RdNUGJYoVlb1hyHvzEg=;
-        b=kf/1LhtdNO6iW2E6yZTXauVrw+pNozntPIEb7NEOmrojSxt0cSc2wIvUcMkqNVIHo6
-         c8lRj2MltWkZcRqeptSnauBd0cdAjnzoe6d/e1kIi/5j+v+WjmzuogcGLDGjcJRtshms
-         cqe1eau/4J3A2sMxy1HgCwhXFNzBKn1MI0uL8xXDMwjDvSo+zYZJTuwH0sw8hT2b/PfD
-         NOCtrUgJL3cGaVDHc01GB3naw6hR2cgzdKC1tum0i2oZx+4FsU9Bq3dFcaVdzx1aFfG3
-         4iBFi8zLVNFKdxbRy6i9vV6lpJ2obgVfZBhl4j976AXJYAPEeUtljrXC/WWSymHEF391
-         DNiA==;
+        bh=EFKzM6jJwKkx/E4cmSOxjaSss/rt3NtkfihXLQ5GCfI=;
+        fh=z+sUGhT72WH7U6+yRpwdPLlnI2ku9AwPIsmaq7Oi/aE=;
+        b=PSB+fjTkCLsNH/vQFoOkvB60dxuHgqGI8QNmEh0Ry8skCFa8ZGUat+ZVtyLm8zdVaM
+         srewD6drIi+rPz5VyXwERQ9cj9svkEuxI2znGRiC0WT8TP6uiyicy2VFHZjbH7W3wK9l
+         AmiEat24LjuBdyUcqHGlriXnqoWytyj/ohyhYeU/98hW7JTbtWIwkt9VtqcO/Q3l3DWa
+         Zgrxis3yn1H+lfviH3Hf/Gp31U3jh11oTPxnJXgJOVxjZ0uUqFlKi1bn0LMBpmQJQuaL
+         BW6Z55IHUuj712FgV/tLBY2yBbDieK2+OJMLyuHT1tHYCnRL5kmzv1Wh6UVyYAo5Maen
+         pBMA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798513542; x=1799118342; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798539641; x=1799144441; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=DQnCoG5Ps1M6TOIXbISmNWgDm3fQRpejCpiae/saFS8=;
-        b=u1odE2p0SxT0uhWBexzAFt0zVszZceckRhpXLpnj6TUZfQpb4wxMDNulGlI3HhAf7H
-         0+7kHTDXfEpHRXgygS9hcFokD8gdgUywWpr+7P9/QMQHIb/7oOzjc7fBF3pzfOfOe7+w
-         yLzednoBBOxXMkQY8nw6xywlBnH+fwpsB8DuqyG617Qvz3M8IRVvQrskIRShzi7Q9fLa
-         Km4kB6lq1aG0UgB68bsfUNDWCUkL0rV+cROIC7uu7hpyaLlzNJVAqvnMuqzWpvebfhMv
-         l/vh4JLPkQEYi3eJmsW1SUvy+ku4F8KYGz/0CHIu8+KWNfGL1KgcB76M46U1fA+vWlU+
-         IlkA==
+        bh=EFKzM6jJwKkx/E4cmSOxjaSss/rt3NtkfihXLQ5GCfI=;
+        b=BBNGN0eOQ46TiVkx/hCfZQ3x8QfR/QGrndcy+H/Uu2/VFHNMq7wksAFUWB/pW3G1fc
+         1Vai8xTvwNm++NJUQ8MtT1PD3wH71N8fbcveIVJIPcBCRlJQ4WSp0RTaV1sorBeNHl5J
+         BiDwjmunnYidH978bWB5t7q9aJF8pzePdI/fTzIXfnsvJAR/YxieGZhF8iYQI2bu3rS9
+         wuX7BZ4gjGGBaomeAWDdIXY65MQnul+vEUHLC4sn8NErLH/LUBvJbdlWXaKbO4KtQ/sQ
+         hzIj06UfAeLT3OZ5N7bFwJn8xdkstsBzb0CAu0SfZGT8Dfh+Sh8tnS8xzYrONTsNbsEh
+         HpQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798513542; x=1799118342;
+        d=1e100.net; s=20260707; t=1798539641; x=1799144441;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DQnCoG5Ps1M6TOIXbISmNWgDm3fQRpejCpiae/saFS8=;
-        b=seQHfWCY+5BubL7IFLwE7A3UQzircqSrCGRQerqq0Mj9SijxNhDqLpP+2wbCjVed2n
-         CqC8pIsHG+Y05bXL76s4mvd8v/F47UEil6tWkRXwF5j/Wa3Iy+dF2yEWvrIb3i9JPC+A
-         he3JiqY3CzmnknlOWEtUPSpcVp2Meb6HY2+PlsTzUZX5bZG+aPBJGDWcIbsuinIPvMf1
-         9WvUOwN7rq+BFdrMEqxvJK6fhmuyerFIU2L4Wxudkmp4uoKOgdZsNwKzdZ711/G+W6sw
-         03RKtYQ3bs6u+fPdviv+0fs76vWjYASAeCNcwVvAoNaZa1Iu9Fv4XYD5RgaPjftzq8+W
-         vbUw==
-X-Forwarded-Encrypted: i=1; AL+hErEuj0Vb6q6Y7UHxqaCoS+tIuMZERKyDW16tPnxshN1zYeb+N9FGHzjNqO3weDKzv1tyGQjFAkkjhIfA@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/SkhMoOrvq8bVG/srTzY7jYZzQUmj6F8C6DXsbhnwyyBy7etF
-	snEJacHiLzqyJZyrFYo7bUUbvxJQRhC8WBHQcKaZdFb5qLs50OKbQxdWWSrgFUCbrk9T2mUG38Q
-	QrloUzxPZSdKM29HY4/2XbTGtMDkBWyQ=
-X-Gm-Gg: AZFdTZfJDW1Dmz7/iyGKD8bKrsf/8ow2pSRwQT25QrUSU1EF8zUJZvg529167TKLk28
-	dDaUYjLgUyDPX4Etz5SDfaOlkgQXuFO88i6gTFdOZmn3CQjLaJDO+AI7abgU9JcX9ixEEz9FnvH
-	fFcb3b/nxS86BwcctdeE3JyK1BH//2QNhHo+1OgRUAkwWi8RG+/qlcKqyE31FrOHGxqt0cr/051
-	RZvhBOG1L47R0onlbZoF5c5kLkOdQiHCCIGdrLNgkThtc85tGhQEFN4jw9XSYnqvu2jVvROwJpv
-	iFUlnWjN5ysThtU9obCg+EutjBNTnFGxcHZ2s8oYaqMLnV+7ASGGSfUyt+16sVEn/nizOK0untB
-	7K70fSXI4AB9iAPpqsXSSzgYvlEDGHF0pKdbZvb9ZpezLUhio4BODx8Pfe41eqTQYofECahVoFJ
-	oYJzr4RPM6Im5xJTBJPfk4vbAkV25Phg7P02/gXTwltp7gU6k/HBzzSgAvuCA8KpQDQzYrwkll7
-	rzX4d7XEC2jA8UDuwttVamMnBZoCiv2oylZYwk=
-X-Received: by 2002:a05:6214:44a1:b0:921:7f60:d54f with SMTP id
- 6a1803df08f44-9249fc99905mr374673886d6.25.1798513542533; Mon, 28 Dec 2026
- 19:05:42 -0800 (PST)
+        bh=EFKzM6jJwKkx/E4cmSOxjaSss/rt3NtkfihXLQ5GCfI=;
+        b=kae0lPeT7SUB4gGJF7uqCfCeivRClhZYa9PHtG1j9mYFwx66JVcBQoXvM/w1GloBqG
+         gc0+utVhXvDbu3Ec6oNsNy/aB/PpxrdiQ3/qi2QsxbcYl4fDtOVc24/0BKXDpCi3gsJm
+         HK0Qv+yKfnf0tw/FgG6UYh6QVQHYyw734/gE2LmjDEJGJls0Unt55Ispk6McbT5Xopd0
+         Ua1l/2/9pe1ml7xXD649vc47hHIQEWFWIeI53e5Lcz8f3/2MUl8fk/VIKsM0S49r4LFr
+         MKZvxBRWMJ4BPp1Pz5wh26ZlgT1QaX52YlHOfx7T5d7dKz0k7jYbjFGNL41D5ZPgi7g2
+         qnMw==
+X-Forwarded-Encrypted: i=1; AL+hErGwnYkr/154k+kF1PxCXTSYk21U15414idNHluJ8MU4uOF3YsGFYF9D26WfSlJsMWFMy7KDm+xwnR2w@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgIgupeXRlI4yLOIk4ZatYcpvy4WU64cW9hBuK9EDzoqokqVeR
+	wtyEfZtpWxuuspWWOsG+bBMO1aEuiErGMije0tqs4wKs+ifnsZSetluGnBWDx8KiG8PRlIyKLza
+	0cjwKa+HZhUQ3BapN6WuK4riU1WkU3AA=
+X-Gm-Gg: AZFdTZcpRjn6Gh3ARNSyOqc6hyrzGlX5E2Lo3EI11+7jqYawUUN0IQvERceLLdYQk3w
+	caZkkqkD7QFBv0swoGSYNnGDCzcX/TGmuPM/8mIIhBEFajfycwRN3W0Cfa4Y1/GBgMFHV2Y38qM
+	6PbLSCRG2u58oa4bPGWaIv1RGooQvgbRk8B6Y2hg1/Ja7J78BdoPE/oYKwlJfCJExt7zs/85Vax
+	esxvQIE89zgE1WhEKTMIibq9JPO2zj/Rcls75HjwLVXS/3hArS2gFfIostytsN60PoYyN9TVkyF
+	FKRYaYP0QRQmGpWAQvqP2nveOgTHceG3hVfcm3roOrHWNtL+jL7RHsE1OWhqT7XrcyjETsB2jjZ
+	STWx5tRVCQixtggUUdPoJ+sj68Y6ihO9vMrYiDpvcoWRy6R96Xuylf2hKsLXqKmAXCQFkktKRTb
+	XvbumUO9MlA9y3U1AYu5iIAnHFRsVcW94AT6tZQaMI00IaqQ4o8c1qDESUz2e9slylobe+sVq4k
+	ouOAxcNGn7yZAAJbA==
+X-Received: by 2002:ad4:5609:0:b0:926:4f0f:c36 with SMTP id
+ 6a1803df08f44-9264f0f0ecdmr246085196d6.43.1798539640969; Tue, 29 Dec 2026
+ 02:20:40 -0800 (PST)
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -106,14 +106,14 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228221204.3204097-1-valentin@devling.xyz> <20261228221204.3204097-2-valentin@devling.xyz>
-In-Reply-To: <20261228221204.3204097-2-valentin@devling.xyz>
+References: <20261228221204.3204097-1-valentin@devling.xyz> <20261228221204.3204097-4-valentin@devling.xyz>
+In-Reply-To: <20261228221204.3204097-4-valentin@devling.xyz>
 From: Austin Schuh <austin.linux@gmail.com>
-Date: Mon, 28 Dec 2026 19:05:31 -0800
-X-Gm-Features: Aa3M54qk561dAMiirrmLr2-9tN2OflTj45lQ8IiVAG69m35XdlaDYrDTXGcPOsU
-Message-ID: <CABsbf=EY2_jpfR3q9L38NM0Tj13=kDhbYHPXgzGjckrcLtF1qA@mail.gmail.com>
-Subject: Re: [PATCH net 1/3] sctp: copy a fragment for reassembly before
- acknowledging it
+Date: Tue, 29 Dec 2026 02:20:29 -0800
+X-Gm-Features: Aa3M54o1Qm6MYdmJmg8bnhy3Q7jaoIS-cYOBi-inqmM-uyckTymg05_Uaa0k7Yw
+Message-ID: <CABsbf=G6JEpM_BWFj6p_xg74QJEb2M+45NZ3OYPJo=MdSo2xTw@mail.gmail.com>
+Subject: Re: [PATCH net 3/3] sctp: end partial delivery when the association
+ shuts down
 To: "Valentin D'Emmanuele" <valentin@devling.xyz>
 Cc: netdev@vger.kernel.org, linux-sctp@vger.kernel.org, 
 	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
@@ -125,21 +125,72 @@ Content-Transfer-Encoding: quoted-printable
 
 On Mon, Dec 28, 2026 at 2:12=E2=80=AFPM Valentin D'Emmanuele
 <valentin@devling.xyz> wrote:
-> A first fragment now holds its copy while it waits: a peer
-> can make a socket hold up to twice the memory of before.
+>
+> If an association shuts down during partial delivery, the rest of the
+> message never comes, but sp->pd_mode stays set. At the default
+> SCTP_FRAGMENT_INTERLEAVE level, a one-to-many socket then delivers
+> nothing more, for any association, until it is closed.
+>
+> Any peer that can set up an association can cause this, a Linux sender
+> even by accident: it leaves a message unfinished when its lifetime
+> expires halfway.
+>
+> Free what is left in the queues, as the deletion does, and end the
+> partial delivery. The reader gets SCTP_PARTIAL_DELIVERY_ABORTED, if it
+> subscribed to that event.
+>
+> Austin Schuh's patch "sctp: end partial delivery when the association
+> restarts" fixes the same after a restart.
+>
+> Without the previous patch, more closed sockets would get the event.
+>
+> This patch was written and tested with the help of an AI coding
+> assistant; I reviewed it.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
+> ---
+>  net/sctp/sm_sideeffect.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
+> index d2e63d9fda..ca1793ada8 100644
+> --- a/net/sctp/sm_sideeffect.c
+> +++ b/net/sctp/sm_sideeffect.c
+> @@ -919,6 +919,10 @@ static void sctp_cmd_delete_tcb(struct sctp_cmd_seq =
+*cmds,
+>  {
+>         struct sock *sk =3D asoc->base.sk;
+>
+> +       sctp_ulpq_flush(&asoc->ulpq);
+> +       /* That frees the rest of a message in partial delivery.  End it.=
+ */
+> +       asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
+> +
+>         /* If it is a non-temporary association belonging to a TCP-style
+>          * listening socket that is not closed, do not free it so that ac=
+cept()
+>          * can pick it up later.
 
-Tested-by: Austin Schuh <austin.linux@gmail.com>
+This fixes the block, but flushing first loses complete messages that
+were already acknowledged.
 
-The factor of two looks right to me from reading the code.
+Without I-DATA, a fragmented message that completes during another
+message's partial delivery waits in ulpq->reasm.  abort_pd would
+deliver it, but the flush has already freed it.  Unfragmented messages
+wait in sp->pd_lobby and do get delivered.
 
-skb_copy() copies the whole packet buffer, while sctp_ulpevent_init()
-only accounts for this chunk.  A packet full of small first fragments
-gets one full copy per chunk.  sctp_make_reassembled_event() already
-does that today, so I don't think it needs to hold up this patch.
+I tested this with a scripted peer on a one-to-many socket:
 
-I also ran my SCTP receive tests on this series, and it broke none of
-them.  They don't make allocations fail, so they don't cover the bug
-this patch fixes.
+  DATA  TSN 0, stream 1, first fragment, starts partial delivery
+  DATA  TSN 1, stream 2, first fragment
+  DATA  TSN 2, stream 2, last fragment
+  SHUTDOWN
 
-Thanks,
+The stream 2 message is never delivered.  If the peer sends an ABORT
+instead of the SHUTDOWN, it is delivered.
+
+Calling abort before the flush fixes it.
+(asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);)
+
 Austin
