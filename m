@@ -1,74 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644328;
-	b=knpPebM6oud/MzzUM1FdI4DjnREhHX5/Ru9yaynQw9/LcHCwE9s6+gciybJiODYpSrwJ
-	 3AW7yrTX/OxtZqckTQyVMLDUOgnyPTp1/jsnVkUMiHA2dt+fnrRso/MRbd4qOO1T1jRdD
-	 V/0tTyerZyhYZVi/7WzyOC1kth1EuJVllcY9jj4HaFLq+rJrFS3qDVOW5dy77xZqPS03x
-	 +iIy2HuErRAZ2RbGQAPfI3x3zs4uoT6MXqy1Y2vvzq2uXeuJY9YJTh92Qfgz7Z26yLLCl
-	 hwU2D06kf1M7ihX18w2VVjUAS00gwK4ezc4BtdW7uVjrIpDsZz5MKKgGdG86wowQ0zQ==
+	t=1798644347;
+	b=dJccBb2mxw5FBdI60YpJ2lChRIJLSpeqfA9t1Jy4Q4ngQsmtCgxb2iPnhM24iMIHhfjX
+	 JqB+PgBgjRjnFg/6MQPVswe/8kFccpv9Sd+nXuL2vtqukdUCagy5rJ5KpDU1uR/Qkhoik
+	 HrlbzLMG2AW1GUeSlV3YiqCICEIbXuDNoIv2nyZxv1FA341vBFLiTaAvbwYQqjsrQ76QO
+	 iegI8LHcgcFtiTysmKbcoyzILbnQf6/Bpvq46HB4O3BmSmBVB3JeDknOBN/0cuTeu4Fdi
+	 MOyMlTGeuf8i2E9Rb1Q+MUHih1sjZd7oarpl2RU7SHpsY5liiKgXl4hqngdsoPJpEXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=e3lQEOjFX02ceeMGWusbnGsupRk8OhCpwg1OTuEXV1w=;
-	b=eUO3oefYU4lCSN+BZWRs6tDAN7pnv7ZFXFG/gy7e3HkBgywciEp955VB5DGiy0HWW+DE
-	 PUohEDQfwFggg8JsmiV/Hvyx8fkBqs2CivqOaA9ccxvhmsQ6RpCkglRkLlKL5pgB0Aitg
-	 Y6x5sZZ3Ja8p3Pzv0tSVCtWtS6c/iIKfHUnvQ/n3IDL9ZU0EmgMPVlMzY90TVCBA0nGot
-	 7OcBSCxZE09C9SRavLH5ZVRjq8mYNx6OGIL0VWKHrg3UHvqfpPCQTDCQ3pXHIjvciyDEu
-	 dT1/VEOO/zxInLouVc3JuamFh++LclVgLWUe8FM+0pToYbbprUb1lbNM7tIc19M5M5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644347;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vBLnpa17uwe3I2FYIwbUA18vKeRfPU0G02zLk8kykQ0=;
+	b=EQqFTkQ798k/SdWLgjp+SMDRG09dLDEbi8zy/UNKXwK+zjOpoV2+E1VJjyHx23CmxChU
+	 9t8ya8aJr4NZQT9LAAKQCEyae3IEucNWNgb+pMMSuiY2u1eeFbxU8vHuOh4qDf+GqQfGU
+	 OxN8g6x+b5tRue98hpJpSuBGUImh6ogM5o2KmPXBBxdrF9uMpuqzpwpcU8O1xJJyXoVfb
+	 oTqGs16tXKwE6/7NycOnDXeXxDToSOt2NUViUx/EKL18wWCTr4DNYl/ZeJSFw71d31Nfk
+	 +c5u2l9CS1Na2rxptiaBsoblW771EpVqLXp8Qk9aGU+Gq5VboS5f+L+5e8/2UYk9FtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PZVhYkHS;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y47QBIEx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD299606A31F
-	for <linux-sctp@vger.kernel.org>; Wed, 30 Dec 2026 15:25:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD299606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2061606A31F;
+	Wed, 30 Dec 2026 15:25:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PZVhYkHS
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-926551e1f83so106071876d6.1
-        for <linux-sctp@vger.kernel.org>; Wed, 30 Dec 2026 07:25:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798644327; x=1799249127; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e3lQEOjFX02ceeMGWusbnGsupRk8OhCpwg1OTuEXV1w=;
-        b=PZVhYkHScezw10KfEWW8Seo1dteXg2+OLh16L9od2KY6e14jtYOJcmJfR5YEPTvgHj
-         4+QkXyeP6FfmkeAW+VR6VpCno6PoPy1ShfQPjtdwG4akCOZWczkJxyUVDCtATdep8Q6i
-         gDbWyNF00rwbm+HfXrxgL/lXJFM3xnGfgOGLlJuFsXRzC0WZVvCmTi8ALlHXbI6as5Y8
-         oNHXj9a6UZO4Ot12FXlvDIAtU2n0qpm9O5my5qrTmG+Lu2elgDOu2DsJTFbNKnbe7mQ8
-         8CYDrxjd+9ncAsUHwN/pD+MKKXleZi8nmaT9KE9q302secZAGjHuYqu2vohmar/hDWT1
-         sR0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798644327; x=1799249127;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e3lQEOjFX02ceeMGWusbnGsupRk8OhCpwg1OTuEXV1w=;
-        b=ebqZr7dCjJxmuJLgERQyovQ3zhyH58tOMyyv+SzG09x2wnoYso85QhHOo/Oea2pPdi
-         xLH72PTdW12jc8l27VTzgSuwnNKabSS1ZvmFTUY386xxlMVIRDmlSBfFBOwovkpUxCDJ
-         VpFu0CMVn9z9oIqqxcW1xmvk7+rGdFX59BqFbbrzG6N6HkCYAx2in0vyxvdaCCvLu2Ff
-         1ZUdRTlsNANRkla6yZbw17lYhFp0mfPBIxp44KrB7e/XLEaUcoweWFgUC8FMtWcn+vuz
-         lIcv8sLBqpHf+k6J0SzlCwCEksqQTBVirWZuvmloB0uBkV7tkPGprcIhfi5XWymAHVOT
-         Pztw==
-X-Forwarded-Encrypted: i=1; AL+hErHOxbzubEUFktPnOfNrAH1PJNbgw/XX04+cZxk660rJcJHxVtJ+O8rX1O5cdO4TnvZnHm1yOUGWgNNT@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzXRFFZI3sn1h/fE7sJrR7G9YfJTxCaqAYWykr2zr8LsGnz2D3
-	+ORf7SawY9a3S+yWbRcEZNkKR5SoSbxk8GqM5XNMSAnNXPAguR8/LFXLOfyA/uPIzy7K0UFmYNT
-	X4HWnZ31dXg==
-X-Received: from qvar17-n2.prod.google.com ([2002:a0c:f151:0:20b0:923:d2aa:6b3])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4485:b0:924:3d1d:7da0
- with SMTP id 6a1803df08f44-9249fe40d74mr450102396d6.28.1798644326437; Wed, 30
- Dec 2026 07:25:26 -0800 (PST)
-Date: Wed, 30 Dec 2026 10:25:25 -0500
-In-Reply-To: <20261221180749.3849350-1-zhenwenliang@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y47QBIEx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85D3A1F000D9;
+	Wed, 30 Dec 2026 15:25:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798644347;
+	bh=vBLnpa17uwe3I2FYIwbUA18vKeRfPU0G02zLk8kykQ0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Y47QBIExFbCFfC5Ga9BRtJvl2TnG90B7Vbg/tXFjDH02mBBh0ZP0/+heRR2FRId29
+	 hswqRCnlxZmdb68xYRWbglMhKX+v+dRi71/sWNkrdVOfXzhw06Gq9ms+bRQbazdieB
+	 nBf4vK8uhEAHumCFasR0MJ1Q/JdhXmdzzgpWLihIhCCoxokOFalTRK31GPWVpEb7JM
+	 LTEYNc1onP1dHdyzRyAhmpSHei53CJKc5TsOfAqoFrVfn2iYskx5Gblwr64VN9kTJC
+	 oIm7y5CS9fAKr82KBOF3tU86Tr7hV3DWIk09emF8BDysExZ/XmyJpNsKhyWrc1iPzd
+	 qv08BSUpVhkyQ==
+Subject: Re: [PATCH net 1/2] sctp: start shutdown on restart in
+ SHUTDOWN-RECEIVED if closed
+From: netdev-bot+sashiko@kernel.org
+To: w453y.me@gmail.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, netdev@vger.kernel.org,
+ linux-sctp@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, tahiliani@nitk.edu.in
+Date: Wed, 30 Dec 2026 15:25:46 +0000
+Message-ID: <179864434605.2435140.6438205901320207074@kernel.org>
+In-Reply-To: <20261227172253.4105668-2-w453y.me@gmail.com>
+References: <20261227172253.4105668-2-w453y.me@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -77,41 +64,222 @@ List-Subscribe: <mailto:linux-sctp+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261221180749.3849350-1-zhenwenliang@google.com>
-Message-ID: <willemb.2ffe834fe93cc@google.com>
-Subject: Re: [PATCH net] sctp: set peer.auth_capable only with a valid key in sctp_assoc_update()
-From: Willem de Bruijn <willemb@google.com>
-To: Zhenwen Liang <zhenwenliang@google.com>, linux-sctp@vger.kernel.org, 
-	netdev@vger.kernel.org
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Warren Briggs <wbriggs@cellusys.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Zhenwen Liang wrote:
-> sctp_assoc_update() copies peer.auth_capable from the restarting peer
-> before anything that can fail, but sets up the association key last.
-> If sctp_auth_asoc_init_active_key() then fails, the association claims
-> AUTH without an shkey, and the ABORT that sctp_sf_do_assoc_update()
-> sends for the failure calls sctp_auth_shkey_hold(NULL) in softirq.
-> 
-> Set auth_capable only together with the key and clear it on failure.
-> 
-> Reproduced on next-20261210: a peer restart with AUTH (ABORT in its
-> chunk list) and failslab on the key allocation give a NULL dereference
-> and panic on the first attempt. With this patch and KASAN, three
-> injected failures, the teardown and a new association are clean.
-> 
-> The problem was found, and this patch prepared, with the help of a
-> formal analysis tool we are developing that uses AI assistance; I have
-> reviewed the analysis and the patch.
-> 
-> Fixes: 5ee8aa689780 ("sctp: handle errors when updating asoc")
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Please respond to or revise based on the Sashiko findings.
+Critical: 0 · High: 0 (2) · Medium: 2 · Low: 0
 
-pw-bot: cr
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new SHUTDOWN_RECEIVED condition in sctp_sf_do_dupcook_a()
+  treats `sk_shutdown & SEND_SHUTDOWN` as proof that the socket "has…
+- [Medium] In the new SHUTDOWN_RECEIVED branch, sctp_sf_do_dupcook_a()
+  queues the COOKIE-ACK and then returns the result of…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the COOKIE-
+  ECHO collision handler sctp_sf_do_dupcook_b() (action 'B') still moves…
+- [High] This problem wasn't introduced by this patch, but when a peer
+  restarts an association in SHUTDOWN_RECEIVED on a one-to-one socket…
+
+--
+
+sctp: start shutdown on restart in SHUTDOWN-RECEIVED if closed
+
+This commit makes sctp_sf_do_dupcook_a() start the shutdown again when a peer
+restarts an association in SHUTDOWN-RECEIVED state and the local socket has
+been closed. Previously the association went back to ESTABLISHED on a closed
+socket. The check uses sk_shutdown because the peer's SHUTDOWN can move the
+socket to CLOSING even if it is still open.
+
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index a8ec7f9753209..5b60c96a895e8 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -1984,13 +1984,16 @@ static enum sctp_disposition sctp_sf_do_dupcook_a(
+>  		goto nomem_ev;
+>  
+>  	sctp_add_cmd_sf(commands, SCTP_CMD_EVENT_ULP, SCTP_ULPEVENT(ev));
+> -	if ((sctp_state(asoc, SHUTDOWN_PENDING) ||
+> -	     sctp_state(asoc, SHUTDOWN_SENT)) &&
+> -	    (sctp_sstate(asoc->base.sk, CLOSING) ||
+> -	     sock_flag(asoc->base.sk, SOCK_DEAD))) {
+> +	if (((sctp_state(asoc, SHUTDOWN_PENDING) ||
+> +	      sctp_state(asoc, SHUTDOWN_SENT)) &&
+> +	     (sctp_sstate(asoc->base.sk, CLOSING) ||
+> +	      sock_flag(asoc->base.sk, SOCK_DEAD))) ||
+> +	    (sctp_state(asoc, SHUTDOWN_RECEIVED) &&
+> +	     (asoc->base.sk->sk_shutdown & SEND_SHUTDOWN))) {
+
+[Severity: Medium]
+Can SEND_SHUTDOWN be set here on a socket that is still open and usable?
+
+inet_shutdown() sets the flag before calling the protocol handler, including
+in the case that returns -ENOTCONN:
+
+net/ipv4/af_inet.c:inet_shutdown() {
+	...
+	case TCP_CLOSE:
+		err = -ENOTCONN;
+		...
+		fallthrough;
+	default:
+		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | how);
+		if (sk->sk_prot->shutdown)
+			sk->sk_prot->shutdown(sk, how);
+	...
+}
+
+sctp_shutdown() then starts no SCTP shutdown for one-to-many or peeled-off
+sockets, or for a one-to-one socket with no association yet:
+
+net/sctp/socket.c:sctp_shutdown() {
+	...
+	if (!sctp_style(sk, TCP))
+		return;
+
+	ep = sctp_sk(sk)->ep;
+	if (how & SEND_SHUTDOWN && !list_empty(&ep->asocs)) {
+	...
+}
+
+Nothing in net/sctp appears to clear the flag, and neither __sctp_connect()
+nor sctp_sendmsg() checks it, so the application can keep using the socket.
+
+If the peer later sends SHUTDOWN while local data is unacknowledged, and then
+restarts, would sctp_sf_do_dupcook_a() now shut down the restarted association
+on a socket that was never closed? Before this patch it went back to
+ESTABLISHED.
+
+One narrower option might be to keep the CLOSING/SOCK_DEAD test for the other
+socket styles and use SEND_SHUTDOWN only for TCP-style sockets. That would
+still leave the case of shutdown() called before connect() on a one-to-one
+socket.
+
+>  		/* If the socket has been closed by user, don't
+>  		 * transition to ESTABLISHED. Instead trigger SHUTDOWN
+> -		 * bundled with COOKIE_ACK.
+> +		 * bundled with COOKIE_ACK. In SHUTDOWN_RECEIVED state,
+> +		 * CLOSING can be the peer's doing: check sk_shutdown.
+>  		 */
+>  		sctp_add_cmd_sf(commands, SCTP_CMD_REPLY, SCTP_CHUNK(repl));
+>  		return sctp_sf_do_9_2_start_shutdown(net, ep, asoc,
+
+[Severity: Medium]
+What happens in SHUTDOWN_RECEIVED if the GFP_ATOMIC allocation in
+sctp_make_shutdown() fails here?
+
+net/sctp/sm_statefuns.c:sctp_sf_do_9_2_start_shutdown() {
+	...
+	reply = sctp_make_shutdown(asoc, arg);
+	if (!reply)
+		goto nomem;
+	...
+}
+
+This returns SCTP_DISPOSITION_NOMEM before the T2/T5 timers, the new state or
+the SHUTDOWN chunk are queued.
+
+sctp_side_effects() runs the queued commands before it looks at the
+disposition. The T3 stop, the outqueue purge and the COOKIE-ACK queued by
+sctp_sf_do_dupcook_a() therefore still take effect.
+
+The association then stays in SHUTDOWN_RECEIVED on a closed socket, and
+nothing local seems able to move it forward:
+
+  - no data is left to be acknowledged, so sctp_cmd_process_sack() does not
+    raise the NO_PENDING_TSN event
+  - T2 and T5 expiry and the SHUTDOWN primitive are ignored in this state
+  - a repeated COOKIE-ECHO now selects sctp_sf_do_dupcook_d(), which only
+    sends another COOKIE-ACK
+
+Can an idle peer that answers heartbeats then keep the orphaned association
+alive, which is the outcome this patch wants to avoid?
+
+Would it make sense to allocate the SHUTDOWN chunk before queueing the
+COOKIE-ACK, or to abort the association on failure?
+
+[Severity: High]
+This is a pre-existing issue, but does the else branch of this check in
+sctp_sf_do_dupcook_a() leave a one-to-one socket that is still open unable to
+receive data?
+
+When the peer's SHUTDOWN arrives with local data unacknowledged,
+sctp_cmd_new_state() moves the socket to CLOSING and sets RCV_SHUTDOWN. If the
+peer then restarts and the application has not called close() or shutdown(),
+the association returns to ESTABLISHED, but the socket is only updated if it
+was in CLOSED:
+
+net/sctp/sm_sideeffect.c:sctp_cmd_new_state() {
+	...
+		if (sctp_state(asoc, ESTABLISHED) && sctp_sstate(sk, CLOSED))
+			inet_sk_set_state(sk, SCTP_SS_ESTABLISHED);
+	...
+}
+
+The socket stays in CLOSING and RCV_SHUTDOWN is never cleared.
+
+For new incoming DATA, sctp_ulpevent_make_rcvmsg() marks the TSN as received,
+so it will be acknowledged to the peer. The event is then dropped:
+
+net/sctp/ulpqueue.c:sctp_ulpq_tail_event() {
+	...
+	if (sk->sk_shutdown & RCV_SHUTDOWN &&
+	    (sk->sk_shutdown & SEND_SHUTDOWN ||
+	     !sctp_ulpevent_is_notification(event)))
+		goto out_free;
+	...
+}
+
+Can this acknowledge user data and silently discard it, while recvmsg() keeps
+reporting end of file on an association that both sides consider ESTABLISHED?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can a peer still reach the same
+end state through sctp_sf_do_dupcook_b(), which has no closed socket check?
+
+net/sctp/sm_statefuns.c:sctp_sf_do_dupcook_b() {
+	...
+	sctp_add_cmd_sf(commands, SCTP_CMD_NEW_STATE,
+			SCTP_STATE(SCTP_STATE_ESTABLISHED));
+	if (asoc->state < SCTP_STATE_ESTABLISHED)
+		SCTP_INC_STATS(net, SCTP_MIB_CURRESTAB);
+	sctp_add_cmd_sf(commands, SCTP_CMD_HB_TIMERS_START, SCTP_NULL());
+	...
+}
+
+The sequence would be:
+
+  - the local side connects, and in COOKIE_WAIT or COOKIE_ECHOED the peer
+    sends an INIT with one init tag
+  - sctp_sf_do_unexpected_init() replies with a signed cookie, in which
+    sctp_tietags_populate() has copied the live my_vtag
+  - the peer completes the handshake using a different init tag
+  - the application calls close(), and the association stays in a SHUTDOWN_*
+    state because of unacknowledged data
+  - the peer sends the saved COOKIE-ECHO before the cookie expires
+
+sctp_sf_do_5_2_4_dupcook() handles COOKIE-ECHO in every SHUTDOWN_* state, and
+sctp_tietags_compare() selects action 'B' because my_vtag matches and
+peer_vtag differs. The association then goes back to ESTABLISHED on a dead
+socket.
+
+T5 expiry is ignored in ESTABLISHED, and each HEARTBEAT-ACK resets
+overall_error_count. Can the peer then hold the association and its socket
+memory for as long as it answers heartbeats?
+
+For a one-to-one socket, sctp_cmd_new_state() can also move sk_state from
+CLOSED back to ESTABLISHED. Would the final release then hit the same
+"Attempt to release TCP socket in state" message in inet_sock_destruct(),
+which returns early and skips the inet_opt and dst releases?
+
+Should sctp_sf_do_dupcook_b() have a similar check for closed sockets?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227172253.4105668-1-w453y.me%40gmail.com
