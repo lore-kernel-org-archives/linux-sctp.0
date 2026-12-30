@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643797;
-	b=S3ZbRffhLzDfkPLaBki/akeg0syXGhZV7uiU3smmCoh/+RSqu0TYTPyo609xIMGLO7yS
-	 M3XGcXuuxnbzVoXqk0SWtAymvL2qvXbo2ssYHFkgytwHCVBOVdZPBDVbXI/RYLamD4iBM
-	 D4LbVBcfFImAqKwdMFoTN4PKT5tpHIQ62dMVsebk5QCvvLugbp6JJMdohazEgUs3tRzt3
-	 Hjd0/+scTMYUWY691EiZ5gNcpRs/iriImQclKg3ST+WZSIrqGKX5NvYHR0zuSpBBBYqQd
-	 //UU7lSXHGUk1RkxoX/rp1INSoa1fZ1H6UmFaCRicKE0jBfi8wFW4vdfCpWy4ED2S8A==
+	t=1798643798;
+	b=V6lZvXVTwRXIJLbsEqGQHn/z1dhPOYzFjQXFFWZwXWhxy2WozN6G0Z9EoxOXNPz9Bc3w
+	 OBemKS+YxbxWZEeyCYgKBZw3C2KuxX5Ke0zeXK0O26UPAy6fh08KorJhi6dQX1FaDezOJ
+	 jnWkx3lScxTPbv2zgnNQTxz7RWD83KWSfr62sb3+ttw9DdryZuoU5SJSjs2vp8VmQEe9I
+	 +hvb3VrnrhSLd6CTi6axSi8b6muD752knB8FJLtqOdjJbiAWohIVRYlaXv6CODpb6k2F3
+	 8T2w8kMdYvflPX+yLMyRL5y0y76PiYTEoyAHH5rRdlIfppbAwcsTTPhHI2CWOUIoAuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643798;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Jx68HaXnTQ3MAgaM5RvdO15uVSwNNY0Tvanif6pxowE=;
-	b=cNKJVtBMXU4MUwTeNeTFMfk2WwdcMemgj9HizFlx5/H6cufN9IkyoAbQYkB5iIwaV+6N
-	 8RJiuhETOZH0W5luJtKg6IKC5aocY8oBWFu5LiBcKhcKBmfhjs04i/97IBl1eazi0XhoT
-	 NcyFlSC29y/cjPBWC3L7S+bVxDZokhMUNwb7JqWM2cFp82VNR1p9Z5fdyc+tvQmE36WXY
-	 t29gXXK89ImxRDGsELF3jK1nZ0xA6x0OkR9dNEsSDnJjrApGCYSfeAXcRK1QymbgAMjjQ
-	 GsY+zvdTZah2/bKFdPNcbEByXRCcKhW0WT5CqUtuwq/N6pP9yOJSts/LUzBNq8eqvpw==
+	bh=ApByWrJ5kb3pMen9v5wY+RIWP1XEO1a5yezv5+C98ok=;
+	b=Yt/ZyCYLRIC41o3DWblm3bFIoksCbPAxEscfvITyUTPZEdbYq2O6Aq2+jyJCeZe7upjN
+	 CMBFuK+o6QtrvnzEHwOPHK5eo0l+7Rn1Iv6rMc2oloQXrh08esUkHUWvHcy0ndlwPOY1M
+	 KrCqH2jHWI2yQnK5iJ6JOHvtn38sYtmSz7L+ZN/VaT8Y71fsbZLH5mwQxbs6lLrJCwdyS
+	 DmeVKSaCgx0YMxF018oRf+PaToFC2yIDpS3aeitp51Oq0eF7zqn2YYnI4Bg+eW8gGZ8IQ
+	 tEPeaKE7Fg0g2cnbNHuGzZdcPg6C899hUrMx0qK4GH00t6ZpBjeNIwXkWSo/Xwv2iLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRhsPEXd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huBrcuPN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3145A60A261B;
-	Wed, 30 Dec 2026 15:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991EC606A6A1;
+	Wed, 30 Dec 2026 15:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRhsPEXd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5105C1F000E7;
-	Wed, 30 Dec 2026 15:16:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huBrcuPN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7AD1F000E8;
+	Wed, 30 Dec 2026 15:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643797;
-	bh=Jx68HaXnTQ3MAgaM5RvdO15uVSwNNY0Tvanif6pxowE=;
+	s=k20260515; t=1798643798;
+	bh=ApByWrJ5kb3pMen9v5wY+RIWP1XEO1a5yezv5+C98ok=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jRhsPEXdilUd2hehEixJthxTHW4ru6KzLyd2oEV45X11yyLSkOGInOAb3JJtKlsaU
-	 sNxBu8Xs1AL7dsnWkeP9/vM9p09f0Hf5CnxXiRAXDWuyxu505AnNP7SLdPvVBmVwtk
-	 Z0EWH2HbN9hwg/7nTOIA1XFSgRUtiHXsoVfSQhFNfe8MADTnrQjN1/QQKRb8Z4pfPA
-	 SZUENWGRd2enLLbAIGgQwLieu0RPrkdCtp2SiF3Hg7eSRffsgcqZGiMILxvyGToOTk
-	 e+ew8qC4Wr/uuD9kF0mfU9IcXzH0UvUZOlfhRBUTR0wRbuH60q9B3hVZsoe9BJCmZw
-	 yaAD2YJjSO/Wg==
-Subject: Re: [PATCH net v3 08/10] selftests: net: sctp: test an expired
- message that was only partly sent
+	b=huBrcuPN1xotIWEW7lLIM2WjlNUf8CA0rvuYWNqADcfwBVIKkTqMeFrjY6WJGUyo1
+	 T5Bwf7iPkCOKlu1PX8jTZQHcWbH9sBk4H56wBnre6UaVxoH/UVmi1lZIZgreGT1w7D
+	 opI2YiupPbrMA1zrf0EIGmrLo7om9ZQfdaUcU9laNQ/HgZ9lu3RollcC4mBQ7YsnBl
+	 ztp4WCVcXs9WTnpwM9pjBuD4SU3000ptgqb9DED8nxciqr8SL6oF2iVjcsXqkAcDg9
+	 dpWDRW1gG/2FtaPfj4W/RY3itfGhQ4VDqB8U9NZGNtbhuqna7lHJpzTmuqBG46z6pt
+	 I3IeYrqQ215fw==
+Subject: Re: [PATCH net v3 09/10] selftests: net: sctp: test RTT measurement
+ after the timed chunk is abandoned
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,10 +49,10 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, zhangminghui01@kylinos.cn
-Date: Wed, 30 Dec 2026 15:16:35 +0000
-Message-ID: <179864379590.2435140.16084196037953728471@kernel.org>
-In-Reply-To: <20261226231437.304988-9-austin.linux@gmail.com>
-References: <20261226231437.304988-9-austin.linux@gmail.com>
+Date: Wed, 30 Dec 2026 15:16:37 +0000
+Message-ID: <179864379722.2435140.9077224256099616605@kernel.org>
+In-Reply-To: <20261226231437.304988-10-austin.linux@gmail.com>
+References: <20261226231437.304988-10-austin.linux@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 5
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,271 +78,243 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] The unsent_tail_rtxq and unsent_tail_rtxq_data cases can
-  report PASS without running the path they are named for.
-- [Medium] unsent_tail_prio and unsent_tail_prio_data can report
-  KSFT_FAIL on a correct kernel.
-- [Low] The commit message misdescribes two test behaviours.
-- [Low] The unsent_tail_prio and unsent_tail_prio_data checks are too
-  loose to verify the PRIO accounting they are described as covering.
-- [Low] Three comments in tools/testing/selftests/net/sctp_ifwdtsn.c do
-  not match the cases this patch adds.
-- [Low] reset_stream_1() in tools/testing/selftests/net/sctp_ifwdtsn.c
-  declares '__u32 buf[4]' and writes the request through a cast 'struct…
-- [Low] hold_empty() in tools/testing/selftests/net/sctp_ifwdtsn.c
-  returns false both when the client address is still in the nft set and…
+- [Medium] The 1.5x SRTT check in test_rtt_abandon()
+  (tools/testing/selftests/net/sctp_ifwdtsn.c) can fail on a correct…
+- [Low] In main() of tools/testing/selftests/net/sctp_ifwdtsn.c, the
+  patch widens the SCTP_DELAYED_SACK block to `if (t->unsent_tail ||…
+- [Low] selftests: net: sctp: test_rtt_abandon() stalls 7s polling
+  immutable counter
 
 --
 
-selftests: net: sctp: test an expired message that was only partly sent
+selftests: net: sctp: test RTT measurement after the timed chunk is abandoned
 
-This commit adds unsent_tail cases to the sctp_ifwdtsn selftest, where a
-PR-SCTP message is abandoned after only its first fragments were sent, by
-lifetime expiry, priority pruning, T3-rtx, or expiry on the retransmit queue.
-It also adds reset_skip cases, which check that a stream or association reset
-clears the receiver's memory of a skipped unordered message.
-
-> unsent_tail_long and unsent_tail_long_data do the same with a 4.5 MB
-> message, more fragments than the receiver's TSN map holds.  Building
-> the message takes a while, so these run with a longer lifetime and
-> round trip, and an RTO above the round trip so that the SACK, not
-> T3-rtx, finds the message expired.  The cases skip if the message
-> expires before any of it is sent and nothing else failed.
-
-[ ... ]
-
-> Also add reset_skip_streams, reset_skip_cli and reset_skip_srv, for the
-> receiver's memory of skipped messages.  nft drops an unordered message
-> on stream 1 so that it expires and a FORWARD TSN skips it.
-
-[Severity: Low]
-This isn't a bug, but could these two parts of the commit message be adjusted
-to match the code?
-
-The reset_skip message has no lifetime, so it doesn't expire. main() sends it
-with the retransmission limit policy, and send_msg() sets pr_value to 1:
-
-	send_msg(cfd, 1, true, small, t->small_len, SCTP_PR_SCTP_RTX);
-
-The skip for a message that expires before any of it is sent is described only
-for the unsent_tail_long cases. In main() it applies to every unsent_tail case
-except the prio ones, including unsent_tail and unsent_tail_data with their
-30 ms lifetime:
-
-	if (!sent && unsent == frags && !frags_sent &&
-	    t->unsent_tail != TAIL_PRIO) {
+This commit adds four rtt_abandon cases to the sctp_ifwdtsn selftest, in which
+PR-SCTP abandons the chunk the client is timing for RTT. The link delay is
+then raised from 50 ms to 150 ms each way, and after eight pings the smoothed
+RTT must be at least 1.5 times its old value. The cases cover expiry found by
+a SACK (I-DATA and DATA), expiry found by T3-rtx, and priority pruning.
 
 > diff --git a/tools/testing/selftests/net/sctp_ifwdtsn.c b/tools/testing/selftests/net/sctp_ifwdtsn.c
-> index 23ae508d8523c..bb9a01d8fc1f7 100644
+> index bb9a01d8fc1f7..a14ae13ea6999 100644
 > --- a/tools/testing/selftests/net/sctp_ifwdtsn.c
 > +++ b/tools/testing/selftests/net/sctp_ifwdtsn.c
 
 [ ... ]
 
-> +static void reset_stream_1(int fd)
-> +{
-> +	__u32 buf[4] = {};	/* room for the request and one stream */
-> +	struct sctp_reset_streams *srs = (void *)buf;
-> +	long long end = deadline();
-> +
-> +	srs->srs_flags = SCTP_STREAM_RESET_OUTGOING;
-> +	srs->srs_number_streams = 1;
-> +	srs->srs_stream_list[0] = 1;
-
-[Severity: Low]
-Do these stores in reset_stream_1() break the strict aliasing rules?
-
-buf[] is declared as an array of __u32, but srs_flags, srs_number_streams and
-srs_stream_list[0] are uint16_t members written through the cast pointer.
-
-The net selftests Makefile builds this helper with -O2 and without
--fno-strict-aliasing:
-
-	CFLAGS += -Wall -Wl,--no-as-needed -O2 -g
-
-No actual miscompilation was observed. Would a union of the struct and a
-suitably sized byte array, or allocated storage, work here instead?
+> @@ -748,6 +768,79 @@ static bool set_delay(const char *netns, const char *delay)
 
 [ ... ]
 
-> +static bool hold_empty(void)
+> +static int test_rtt_abandon(int cfd, const char *netns,
+> +			    const unsigned char *small)
 > +{
-> +	FILE *f = popen("nft list set ip sctp_test hold", "r");
-> +	bool found = false;
-> +	char line[256];
-> +
-> +	if (!f)
-> +		return false;
-> +	while (fgets(line, sizeof(line), f))
-> +		if (strstr(line, CLI_ADDR))
-> +			found = true;
-> +	return !pclose(f) && !found;
+
+[ ... ]
+
+> +	srtt = client_srtt(cfd);
+> +	if (!set_delay(netns, RTT_DELAY))
+> +		return KSFT_FAIL;
+> +	for (i = 0; i < RTT_PINGS; i++) {
+> +		send_msg(cfd, 0, false, MARKER, sizeof(MARKER), 0);
+> +		if (!wait_acked(cfd)) {
+> +			printf("client: data not acked\n");
+> +			return KSFT_FAIL;
+> +		}
+> +	}
+> +	/* spinfo_srtt is in jiffies, so compare it with itself: the new
+> +	 * round trip is three times the old, and the pings take the SRTT
+> +	 * to about twice its old value, as little as exactly twice at
+> +	 * HZ=100 after rounding, so check for 1.5 times.
+> +	 */
+> +	new_srtt = client_srtt(cfd);
+> +	printf("srtt %d before the delay change, %d after\n", srtt, new_srtt);
+> +	if (new_srtt <= srtt || 2 * new_srtt < 3 * srtt) {
+
+[Severity: Medium]
+Can this check in test_rtt_abandon() fail on a correct kernel if the single
+warmup is delayed?
+
+In rtt_abandon, rtt_abandon_data and rtt_abandon_t3, the baseline srtt comes
+from one RTT sample, the WARMUP message sent in main(). The first sample sets
+the SRTT directly:
+
+net/sctp/transport.c:sctp_transport_update_rto() {
+    ...
+	} else {
+    ...
+		tp->srtt = rtt;
+		tp->rttvar = rtt >> 1;
+	}
+    ...
+}
+
+The test doesn't check that this value is close to the configured 100 ms
+round trip.
+
+Each later ping only moves the average by 1/8:
+
+			tp->srtt = tp->srtt - (tp->srtt >> rto_alpha)
+				+ (rtt >> rto_alpha);
+
+An inflated baseline therefore raises the 1.5x threshold faster than eight
+pings can raise the average.
+
+For example, at HZ=1000 with pings of 310 jiffies, a warmup of 200 jiffies
+gives:
+
+    213, 225, 235, 244, 252, 259, 265, 270
+
+Then 2 * 270 < 3 * 200, and the test reports "client did not measure the new
+RTT" although every ping was measured. A warmup that is only about 75 ms late
+is enough to trigger this, and with an RTO.Min of 1000 ms it isn't
+retransmitted, so nothing else flags it.
+
+Would it make sense to send several warmups, compare against the known link
+delay, or retry when the baseline is too high?
+
+> +		printf("client did not measure the new RTT\n");
+> +		return KSFT_FAIL;
+> +	}
+> +	return KSFT_PASS;
 > +}
 
-[Severity: Low]
-Should hold_empty() distinguish a failed query from a set that still holds the
-client address?
-
-It returns false if popen() fails or nft exits non-zero, and also if CLI_ADDR
-is found. In the unsent_tail_t3 cases, main() treats all of these the same way:
-
-	if (t->unsent_tail == TAIL_T3 && !hold_empty()) {
-		printf("client: nft dropped no FORWARD TSN\n");
-		skip = true;
-	}
-
-If the other checks pass, a failed nft query is then reported as KSFT_SKIP
-with the wrong reason. Failures in release_hold() and set_delay() return
-KSFT_FAIL. Could a failed query here do the same?
-
 [ ... ]
 
-> @@ -556,10 +801,39 @@ int main(int argc, char **argv)
+> @@ -801,7 +894,7 @@ int main(int argc, char **argv)
 >  		       sizeof(t->pd_point), "SCTP_PARTIAL_DELIVERY_POINT");
 >  		subscribe(lfd, SCTP_PARTIAL_DELIVERY_EVENT);
 >  	}
-> +	if (t->unsent_tail) {
-> +		/* One SACK for the first flight, so that none of it is still
-> +		 * in flight when the message is abandoned.
+> -	if (t->unsent_tail) {
+> +	if (t->unsent_tail || t->rtt_abandon) {
+>  		/* One SACK for the first flight, so that none of it is still
+>  		 * in flight when the message is abandoned.
+>  		 */
+
+[Severity: Low]
+This isn't a runtime bug, but should this comment in main() be extended now
+that the SCTP_DELAYED_SACK block also covers t->rtt_abandon?
+
+For rtt_abandon_t3 and rtt_abandon_prio the comment says the opposite of what
+happens. nft drops the whole message, and the timed chunk has to be unacked
+and still in flight when T3-rtx or pruning abandons it. test_rtt_abandon()
+says as much for the T3 case:
+
+	case RTT_T3:	/* nft drops it, so no SACK comes before T3-rtx */
+
+The comment also doesn't mention what the option does for the RTT tests,
+where the 10 ms SACK delay keeps the RTT samples of the single-chunk pings
+close to the link round trip.
+
+[ ... ]
+
+> @@ -748,6 +768,79 @@ static bool set_delay(const char *netns, const char *delay)
+>  	return false;
+>  }
+>  
+> +/* The client's smoothed RTT to the server, in jiffies. */
+> +static int client_srtt(int fd)
+> +{
+> +	struct sctp_paddrinfo pi = {};
+> +	socklen_t len = sizeof(pi);
+> +	struct sockaddr_in *sin = (struct sockaddr_in *)&pi.spinfo_address;
+> +
+> +	sin->sin_family = AF_INET;
+> +	sin->sin_port = htons(SRV_PORT);
+> +	inet_pton(AF_INET, SRV_ADDR, &sin->sin_addr);
+> +	if (getsockopt(fd, SOL_SCTP, SCTP_GET_PEER_ADDR_INFO, &pi, &len) < 0)
+> +		die("SCTP_GET_PEER_ADDR_INFO");
+> +	return pi.spinfo_srtt;
+> +}
+> +
+> +/* After the chunk being timed is abandoned, the client has to time later
+> + * chunks and pick up the higher RTT.
+> + */
+> +static int test_rtt_abandon(int cfd, const char *netns,
+> +			    const unsigned char *small)
+> +{
+> +	int i, srtt, new_srtt, policy = SCTP_PR_SCTP_TTL;
+> +
+> +	switch (t->rtt_abandon) {
+> +	case RTT_SACK:	/* acked only after the lifetime runs out */
+> +	case RTT_T3:	/* nft drops it, so no SACK comes before T3-rtx */
+> +		send_msg(cfd, 1, false, small, 3 * MAXSEG, SCTP_PR_SCTP_TTL);
+> +		break;
+> +	case RTT_PRIO:
+> +		/* nft drops the first, and the second doesn't fit in the
+> +		 * send buffer with it.
 > +		 */
-
-[Severity: Low]
-This isn't a bug, but is this comment right for all of the unsent_tail cases?
-
-The block in main() also runs for the prio and t3 cases, where the message is
-abandoned while its first flight is still in flight. The later comments in
-main() say so.
-
-Two other comments in sctp_ifwdtsn.c also look out of date with the new cases.
-
-The file header describes big as reliable, but the unsent_tail_prio cases send
-it with SCTP_PR_SCTP_PRIO:
-
-	 *   big:    64KB on stream 0, reliable, fragmented into ~66 I-DATA chunks
-
-The reset field in struct test is documented as an association reset after
-big, but reset_skip_streams sets it for a stream-only reset and never sends
-big:
-
-	bool reset;		/* SSN/TSN association reset after big */
-
-[ ... ]
-
-> @@ -626,20 +923,96 @@ int main(int argc, char **argv)
-
-[ ... ]
-
-> +		if (t->unsent_tail == TAIL_PRIO) {
-> +			/* big doesn't fit in the send buffer with small, so
-> +			 * it prunes small while the first flight is in
-> +			 * flight. That flight arrives and is acked, and the
-> +			 * rest of small is never sent.
-> +			 */
-> +			policy = SCTP_PR_SCTP_PRIO;
-> +			send_msg(cfd, 1, false, small, t->small_len, policy);
-> +			send_msg(cfd, 0, false, big, BIG_LEN, policy);
-
-[Severity: Medium]
-Can unsent_tail_prio and unsent_tail_prio_data fail on a correct kernel if the
-process is delayed between these two send_msg() calls in main()?
-
-The second send has to run before the SACK for small's first flight comes
-back, about 110 ms later (50 ms netem delay each way plus the 10 ms delayed
-SACK). Nothing seems to enforce or detect that.
-
-If the delay is longer than that:
-
-  - The first flight is 5 fragments, with an initial cwnd of 4380.
-  - The SACK makes sctp_transport_raise_cwnd() add one path MTU, giving 5880.
-  - 6 more fragments go out, so 11 are sent and 9 are unsent.
-  - big then prunes small, and sctp_prsctp_prune_sent() counts 9 unsent.
-
-That fails the later check, which needs at least 10:
-
-	abandoned_unsent(cfd, policy) < UNSENT_LEN / MAXSEG / 2
-
-After a longer stall, small can be fully sent and acked before big is sent.
-Nothing is pruned then, and wait_abandoned_policy() times out.
-
-Both outcomes return KSFT_FAIL. Could the test sample ordered_chunks_sent() or
-the elapsed time around the two sends, and return KSFT_SKIP if the window was
-missed?
-
-[ ... ]
-
-> +		if (t->unsent_tail == TAIL_RTXQ) {
-> +			/* T3-rtx moved the first flight to the retransmit
-> +			 * queue and resent one packet of it. The rest
-> +			 * expires there, and this send, before any SACK,
-> +			 * finds it expired when it flushes that queue.
-> +			 */
-> +			left = start + UNSENT_RTXQ_FLUSH - now_ms();
-> +			if (left > 0)
-> +				usleep(left * 1000);
-> +			frags_sent = ordered_chunks_sent(cfd) - frags_sent;
-> +			send_msg(cfd, 0, false, WARMUP, sizeof(WARMUP), 0);
-> +		}
-> +		if (!wait_abandoned_policy(cfd, 1, policy, true)) {
-> +			printf("client: message was not abandoned\n");
+> +		policy = SCTP_PR_SCTP_PRIO;
+> +		send_msg(cfd, 1, false, small, RTT_PRIO_LEN, policy);
+> +		send_msg(cfd, 0, false, small, RTT_PRIO_LEN, policy);
+> +		break;
+> +	}
+> +	if (!wait_abandoned_policy(cfd, 1, policy, true) ||
+> +	    !wait_acked(cfd)) {
+> +		printf("client: message was not abandoned\n");
+> +		return KSFT_FAIL;
+> +	}
+> +	/* Only a chunk that was sent can have been timed.  A message with
+> +	 * a lifetime can expire first; the prioritized one can't.
+> +	 */
+> +	if (!wait_abandoned_policy(cfd, 1, policy, false)) {
+> +		printf("client: message was abandoned before it was sent\n");
+> +		return t->rtt_abandon == RTT_PRIO ? KSFT_FAIL : KSFT_SKIP;
+> +	}
+> +	srtt = client_srtt(cfd);
+> +	if (!set_delay(netns, RTT_DELAY))
+> +		return KSFT_FAIL;
+> +	for (i = 0; i < RTT_PINGS; i++) {
+> +		send_msg(cfd, 0, false, MARKER, sizeof(MARKER), 0);
+> +		if (!wait_acked(cfd)) {
+> +			printf("client: data not acked\n");
 > +			return KSFT_FAIL;
 > +		}
-
-[Severity: Medium]
-Can unsent_tail_rtxq and unsent_tail_rtxq_data pass without the message ever
-expiring on the retransmit queue?
-
-These cases are meant to reach the sctp_outq_abandon_unsent() call in
-__sctp_outq_flush_rtx(). The ordering in main() depends only on elapsed time:
-
-	~200 ms  T3-rtx
-	 280 ms  lifetime runs out
-	 380 ms  this send flushes the retransmit queue
-	~510 ms  first SACK
-
-If T3-rtx runs more than about 80 ms late, sctp_retransmit_mark() finds the
-message expired and abandons it.
-
-If this process is delayed by more than about 130 ms, the SACK is handled
-first, and sctp_outq_sack()->sctp_check_transmitted() abandons it.
-
-Both of those functions also call sctp_outq_abandon_unsent(), so the markers,
-the event counts and frags_sent all still match. wait_abandoned_policy()
-accepts abandonment from any of these paths.
-
-The TAIL_T3 cases use hold_empty() to turn a missed scenario into a skip.
-Could TAIL_RTXQ have a similar check? For example, just before the second
-WARMUP the TTL abandoned counters should still be zero and sas_rtxchunks
-nonzero, and the message should be abandoned just after it.
-
-[ ... ]
-
-> +		if (t->unsent_tail == TAIL_PRIO &&
-> +		    abandoned_unsent(cfd, policy) < UNSENT_LEN / MAXSEG / 2) {
-> +			printf("client: %llu unsent fragments counted as pruned\n",
-> +			       abandoned_unsent(cfd, policy));
-> +			return KSFT_FAIL;
-> +		}
+> +	}
+> +	/* spinfo_srtt is in jiffies, so compare it with itself: the new
+> +	 * round trip is three times the old, and the pings take the SRTT
+> +	 * to about twice its old value, as little as exactly twice at
+> +	 * HZ=100 after rounding, so check for 1.5 times.
+> +	 */
+> +	new_srtt = client_srtt(cfd);
+> +	printf("srtt %d before the delay change, %d after\n", srtt, new_srtt);
+> +	if (new_srtt <= srtt || 2 * new_srtt < 3 * srtt) {
+> +		printf("client did not measure the new RTT\n");
+> +		return KSFT_FAIL;
+> +	}
+> +	return KSFT_PASS;
+> +}
+> +
+>  static int client_socket(const char *netns)
+>  {
+>  	int self, other, fd;
 
 [Severity: Low]
-Would this check in main() catch a miscount in the PRIO statistics?
+This isn't a correctness bug, but does the second
+wait_abandoned_policy() call in test_rtt_abandon() need to poll?
 
-It accepts any value of at least 10 out of 20 fragments. The later check of
-the SCTP_SEND_FAILED events exempts TAIL_PRIO from the sent count comparison:
+By this point wait_abandoned_policy(cfd, 1, policy, true) has seen the
+message abandoned and wait_acked() has seen nothing left unacked, so
+sprstat_abandoned_sent is already final. For the TTL cases,
+sctp_chunk_abandoned() counts the message once, as either sent or
+unsent, and then sets chunk->msg->abandoned. For RTT_PRIO, the pruning
+is done synchronously from the second send_msg().
 
-	} else if (!sent || !unsent || sent + unsent != frags ||
-		   (t->unsent_tail != TAIL_PRIO && sent != frags_sent)) {
+If the message expired before any of it was sent,
+sprstat_abandoned_sent is 0 and stays 0. wait_abandoned_policy() then
+calls getsockopt(SCTP_PR_ASSOC_STATUS) every 10 ms until deadline()
+expires:
 
-With 5 fragments sent and 15 unsent, a counter of 14 would still pass, and so
-would events reporting 6 sent and 14 unsent.
+	return now_ms() + TIMEOUT_MS + 2 * t->rto;
 
-sctp_prsctp_prune_sent() adds the exact number of unsent fragments to
-abandoned_unsent[PRIO], and sctp_datamsg_destroy() classifies the same
-fragments by chunk->sent_count.
+With TIMEOUT_MS at 5000 and RTT_RTO at 1000, that is a 7 second stall
+before the test returns KSFT_SKIP, or KSFT_FAIL for RTT_PRIO. The skip
+path is most likely to be taken on a slow or loaded CI runner, and up to
+three of the four new cases can hit it in one run.
 
-Could the test compare the PRIO unsent counter with the number of
-SCTP_DATA_UNSENT events?
-
-[ ... ]
+The result is still right, only late. Could this be a single read of
+sprstat_abandoned_sent instead, along the lines of the existing
+abandoned_unsent() helper?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226231437.304988-1-austin.linux%40gmail.com
