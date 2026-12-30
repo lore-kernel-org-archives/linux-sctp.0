@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643793;
-	b=nrL1yMNMk/hhY9IIweWi4r6pwiHfkP8aduD5TLl/RLR2uti0aXs+L1TaWfVaX9Vi3GM4
-	 FnRObk9tapEF/XFrg8fh+78Zi+LGBCSG3QOqXIHaBu2eGYfRLL9BAVeyqb4g1IEesO+qn
-	 kpG3CvlMAWp9QCjG2lAcrQyLvHiTzeYwB0AjODtE9TOgtAGyOn4/ULjXY0MEQB1mQVSVP
-	 Nbh7DB1HyBxFTDnruUn1NHWH/5llI0vzhov3D2Wci7JT6OfFeeyNKvX+OCMY6rDwyt0so
-	 +5BWaMcacsAGZETTqzaLMSVaCba/Pkb/OMvZX7Du3CCCfSNtSnr9t/VXr9O79c95Iyg==
+	t=1798643794;
+	b=hbE1EjOwVxW63l/xAcehNCD5BRZBqbsySWexm5Lg96V29MroORaxxdmwKJJLFIjkjzyj
+	 KQN61Yr9hxBCRIIuAQ7Y3nyDMcj1prI9dI8LxB/yZVYHt0sBUvrxtLZqq6wAkvRkSS4jM
+	 GxoUUi3d4oLjOx8S/cW8Yb5wfDT4wg0uGGiNvflwhtgZh549oQuMsFHjXLvSIBfnt32u1
+	 wMVMXxg3jAHvZOlMclNbjOwndf9KOwxu5+KapKYuNrAGGFmzG1e7BbHSwl+4OX7MnG8+d
+	 0mgFHY9pK9vA5RofRm8VoDafmWvVTuGO+uWYxHoAJf7wKcKE01QH1dqDF3TjHQbOYCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643794;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=o3ZauGBp9KABhEcOgGUkWwsJhx4rPi25B55UHtfuGV4=;
-	b=S6ECxCZif0FictJSss9+TNFtU6R03q1Ck3cPbT0mkWlpnCUgcB7iNWF0Hp2vPfqUMKAj
-	 WgQD1qE5VYxB03DWZBp19ZJHix2Ad39IVa/0F6x4wROuyfvzVDiwE7YLmx8OK4781Oz1F
-	 doMJUfAOGd4KguGlcopbhQX9d7YKXnObuA/fAg+zs7xU52oyW5DkbV54Qfg0j8AaRsCwS
-	 vwVPQPqEM6NYJCCNiPQ9obqKYm3S552CFdIBzdDV8jx25baCvuVDfr3b38nTa8LFKUAKH
-	 wVEeFV3gUdmku+bO9lkVuW8zWcHHwhotfhoJRgg/cOStatgbrWdiOmEF3tfWQvfrWiQ==
+	bh=3+l33W6MDbwjAXOYpdhaWMPDpDEbOd9URy/bXr9HJPE=;
+	b=VpVGIbMh5lSPAN/LIX+aT3Ob6t89UdjV+zraW8BcSJGqEdppmsteakwgGt05DEe7sD2u
+	 JhBvH66pCe8egUfJYuKNdIKo7DVDvqaCn0u14cD4HlcXrz9lThAUUSqXaMzJbUCtwx9SF
+	 WY4qbRd7OrRS2twdR2bssunoQku9Cl2e37HkfLX49rLDsVjQeZNwahDxfTr4/aqvVx57y
+	 2GAhAzFlJxNCV++lQmJONSWMAx+f1y4dfMyKx4d3ye0WdvPbVUvXal+LeKs/Noutrp6+D
+	 5xbDMV89FcpqS/mziqjKlmzljlxQivS1cm2s8OEzuoROFyBEJDP4eJtNvb2S1VfkYRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyHBIhKd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ap7GbYyO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CCD606A6BE;
-	Wed, 30 Dec 2026 15:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A219F606A6AB;
+	Wed, 30 Dec 2026 15:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyHBIhKd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED501F00936;
-	Wed, 30 Dec 2026 15:16:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ap7GbYyO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727961F00AE9;
+	Wed, 30 Dec 2026 15:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643792;
-	bh=o3ZauGBp9KABhEcOgGUkWwsJhx4rPi25B55UHtfuGV4=;
+	s=k20260515; t=1798643794;
+	bh=3+l33W6MDbwjAXOYpdhaWMPDpDEbOd9URy/bXr9HJPE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FyHBIhKdF4MIlvemn+NLPaayQBsleVAYHJ6gvsyD8d31juWFqSi5woceUkwjewmA2
-	 60V949ZpZmD8dafBh+P9qrrLO4HqgEub0HoB5E8BeST7vBG2irYGW4hfJVhm7dsHEB
-	 qqYEQHfv0i44iUSEllzaYgne6r9UQMEnhn+mXHtQZ6cZcov59hHEAkEEnmIOxVg9UK
-	 nTbRS4UYq+g6bywefQR4wVo7Iuq1knmYg4qoI6GIFwsIdPu+wle7dyCfZMVPjc14fA
-	 bDHa4xZso3QCyfay+Bi0/a3E8EeovSB2On589OBopwSi8Gmg5iEFEKYw2ARw/8iyXZ
-	 hzRm7wsn9RCSg==
-Subject: Re: [PATCH net v3 05/10] sctp: only start partial delivery when the
- message can finish
+	b=Ap7GbYyOCxsvb/NVjIXRvQLRLVkAsX9KVjOYyLSEoBhqpeGWgqTJ1cgZc5WUF5DEZ
+	 RdO6kQrej5aWWjemKyyJj2YOrDX00k/7px+KJXuFL+gaKVXhvxDc6rJFFM+Jhw9XNT
+	 Anc/f1iXqgF4WpuUY1AvZEy6nDXc3xUhukV1VOIQGkZYlXamEhfw2Qj+Z/y7W+r3AT
+	 4yphuwLUhXFChnHGbcaJaIAC7zhHEZID4RuLLWig1NWCR/DA3bRkYWcLQtwNqZOR/v
+	 Dq7PDn7xYXMmMSsByUjb374bGM05ffing2uEScxwWZEbVC9lZBLpJd0bOA12eNoHKX
+	 lhyqXiQjNjCUA==
+Subject: Re: [PATCH net v3 06/10] sctp: end partial delivery when the
+ association restarts
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,11 +49,11 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, zhangminghui01@kylinos.cn
-Date: Wed, 30 Dec 2026 15:16:31 +0000
-Message-ID: <179864379169.2435140.14282046592909428940@kernel.org>
-In-Reply-To: <20261226231437.304988-6-austin.linux@gmail.com>
-References: <20261226231437.304988-6-austin.linux@gmail.com>
-X-sashiko-severity: Medium
+Date: Wed, 30 Dec 2026 15:16:33 +0000
+Message-ID: <179864379302.2435140.7578884235257426996@kernel.org>
+In-Reply-To: <20261226231437.304988-7-austin.linux@gmail.com>
+References: <20261226231437.304988-7-austin.linux@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sctp@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Critical: 0 · High: 1 (1) · Medium: 1 (1) · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,215 +78,247 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] The new sctp_ulpq_pd_can_start() gate in
-  sctp_ulpq_retrieve_reassembled() declines to start partial delivery…
-- [Low] The commit message says that once the head message becomes
-  eligible, 'The next fragment starts it'.
+- [High] The new abort_pd() call in sctp_assoc_update() can queue an
+  SCTP_PARTIAL_DELIVERY_ABORTED event on the receive queue of a socket…
+- [Medium] The patch moves sctp_stream_clear() after sctp_ulpq_flush().
+- [Low] The changelog understates the I-DATA impact.
+- [Low] The changelog says of the stuck state that "Only a FORWARD TSN
+  ends it".
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but when an
-  association fails during partial delivery with fragment interleave on,…
+- [High] This problem wasn't introduced by this patch, but the same
+  socket-wide stall is reachable without a restart.
+- [Medium] This problem wasn't introduced by this patch, but the new
+  restart call exposes it on another path.
 
 --
 
-sctp: only start partial delivery when the message can finish
+sctp: end partial delivery when the association restarts
 
-This commit adds sctp_ulpq_pd_can_start(), which allows partial delivery to
-start only if the first TSN of the head message is at or below the cumulative
-TSN and an ordered message is next on its stream. The check is used in both
-sctp_ulpq_retrieve_reassembled() and sctp_ulpq_partial_delivery(). It is meant
-to stop ordered messages being delivered ahead of a lower SSN, and to avoid
-partial deliveries that can't finish.
+When a peer restarts an association during partial delivery,
+sctp_assoc_update() flushes the ULP queues but leaves partial delivery on, so
+later data can be held back indefinitely. This patch calls the abort_pd
+operation after the flush and moves sctp_stream_clear() after it, so the
+I-DATA event can still name the aborted message.
 
-> diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
-> index 968d73725cce9..6ad23079f6547 100644
-> --- a/net/sctp/ulpqueue.c
-> +++ b/net/sctp/ulpqueue.c
-> @@ -407,6 +407,22 @@ struct sctp_ulpevent *sctp_make_reassembled_event(struct net *net,
->  }
->  
->  
-> +/* Partial delivery bypasses sctp_ulpq_order(), so an ordered message has to
-> + * be next on its stream.  Nothing may be missing below it either, or partial
-> + * delivery might never continue.
-> + */
-> +static bool sctp_ulpq_pd_can_start(struct sctp_ulpq *ulpq, struct sk_buff *first)
-> +{
-> +	struct sctp_association *asoc = ulpq->asoc;
-> +	struct sctp_ulpevent *event = sctp_skb2event(first);
-> +
-> +	if (!TSN_lte(event->tsn, sctp_tsnmap_get_ctsn(&asoc->peer.tsn_map)))
-> +		return false;
-> +
-> +	return (event->msg_flags & SCTP_DATA_UNORDERED) ||
-> +	       event->ssn == sctp_ssn_peek(&asoc->stream, in, event->stream);
-> +}
-> +
-
-[Severity: High]
-This is a pre-existing issue, but can partial delivery start again while an
-association is being torn down?
-
-sctp_ulpq_clear_pd() in net/sctp/ulpqueue.c clears ulpq->pd_mode and then
-drains the reassembly queue:
-
-	ulpq->pd_mode = 0;
-	...
-	ret = sctp_pd_lobby_flush(sk, asoc);
-	sctp_ulpq_reasm_drain(ulpq);
-	return sctp_clear_pd(sk, asoc) | ret;
-
-With fragment interleave on, if the queue head passes
-sctp_ulpq_pd_can_start() and has pd_point contiguous bytes, the drain calls
-sctp_ulpq_set_pd() again:
-
-sctp_cmd_assoc_failed()
-  sctp_ulpq_abort_pd()
-    sctp_ulpq_clear_pd()
-      sctp_ulpq_reasm_drain()
-        sctp_ulpq_retrieve_reassembled()
-          sctp_ulpq_set_pd()        <- sp->pd_mode goes from 1 to 2
-      sctp_clear_pd()               <- sp->pd_mode drops only to 1
-
-The SCTP_COMM_LOST notification then reaches sctp_ulpq_tail_event() with
-ulpq->pd_mode set, so it is queued on sp->pd_lobby and not on the receive
-queue.
-
-sctp_association_free() calls sctp_ulpq_free(), which flushes the queues but
-doesn't drop the sp->pd_mode count.
-
-Does this leave the notification in pd_lobby, holding an association
-reference and receive buffer charge, until the socket is closed? The
-application would also not be told that the association was lost.
-
-The new cumulative TSN check closes this for a conformant sender, but a
-malformed peer looks able to trigger it still:
-
-- a first fragment of at least pd_point bytes on stream 0 at TSN n starts
-  partial delivery
-
-- a first fragment of at least pd_point bytes on stream 1 at TSN n+1, with
-  the next SSN, stays at the head of the reassembly queue
-
-- the peer sends an ABORT chunk
-
-This needs SCTP_FRAGMENT_INTERLEAVE and SCTP_PARTIAL_DELIVERY_POINT enabled
-on the receiver, and a subscription to SCTP_ASSOC_CHANGE for the notification
-to be held. The charge would add up across associations on a one-to-many
-socket, and could eventually stop new data being accepted.
-
-Could the failure path be prevented from starting partial delivery on an
-association that is about to be deleted?
-
->  /* Helper function to check if an incoming chunk has filled up the last
->   * missing fragment in a SCTP datagram and return the corresponding event.
->   */
-> @@ -497,6 +513,9 @@ static struct sctp_ulpevent *sctp_ulpq_retrieve_reassembled(struct sctp_ulpq *ul
->  		    atomic_read(&sctp_sk(asoc->base.sk)->pd_mode))
->  			goto done;
->  
-> +		if (!sctp_ulpq_pd_can_start(ulpq, pd_first))
-> +			goto done;
-> +
-
-[Severity: Medium]
-When this check in sctp_ulpq_retrieve_reassembled() declines to start partial
-delivery, what re-evaluates it once the cumulative TSN or the SSN advances?
-
-For example, with SCTP_PARTIAL_DELIVERY_POINT set:
-
-- TSN 10, an unfragmented message, is missing
-
-- TSNs 11..k arrive, holding the first and middle fragments of message A with
-  at least pd_point bytes, and the check returns false because 11 is above
-  the cumulative TSN
-
-- TSN 10 arrives and the cumulative TSN becomes k
-
-The last step returns early from sctp_ulpq_reasm():
-
-	if (SCTP_DATA_NOT_FRAG == (event->msg_flags & SCTP_DATA_FRAG_MASK)) {
-		event->msg_flags |= MSG_EOR;
-		return event;
-	}
-
-sctp_ulpq_order() then advances the SSN, and sctp_ulpq_tail_data() returns
-without looking at the reassembly queue again. Message A is now eligible, but
-isn't started.
-
-Two other cases look similar:
-
-- when the gap is filled by completing an earlier fragmented message,
-  sctp_ulpq_retrieve_reassembled() takes the found path and returns only that
-  message
-
-- a FORWARD TSN moves the cumulative TSN in sctp_report_fwdtsn() and the SSN
-  in sctp_handle_fwdtsn(), both in net/sctp/stream_interleave.c, without
-  retrying the start
-
-The data then waits for another fragment, or for receive window pressure to
-call sctp_ulpq_partial_delivery(). If the peer submits a message in pieces
-and waits for a response before sending the rest, can that wait be unbounded?
-Before this patch, those bytes were handed up as soon as they were
-contiguous.
-
-The commit message says:
-
-  "The next fragment starts it once that's true."
-
-It doesn't mention that eligible data can be held for as long as the sender
-pauses mid-message.
-
-sctp_ulpq_renege() already calls sctp_ulpq_reasm_drain() after a complete
-message is delivered. Would a similar re-check work here after the cumulative
-TSN or SSN advances? If not, could the commit message state the limitation?
+>  - Only a FORWARD TSN ends it, and a peer only sends one if it uses
+>    PR-SCTP and abandons a message.
 
 [Severity: Low]
-Does the next fragment always start partial delivery, as the commit message
-says, if the first fragment of a later message is already queued?
+This isn't a bug in the code, but is "Only a FORWARD TSN ends it" accurate?
 
-The queue walk earlier in sctp_ulpq_retrieve_reassembled() drops the head
-candidate when it meets a later SCTP_DATA_FIRST_FRAG:
+A successful SSN/TSN association reset through RE-CONFIG also ends partial
+delivery while keeping the association. In net/sctp/stream.c, both
+sctp_process_strreset_tsnreq(), for an accepted incoming request, and
+sctp_process_strreset_resp(), for a successful response to a local request,
+do this:
 
-	if (skb_queue_is_first(&ulpq->reasm, pos)) {
-	    pd_first = pos;
-	    pd_last = pos;
-	    pd_len = pos->len;
-	} else {
-	    pd_first = NULL;
-	    pd_last = NULL;
-	    pd_len = 0;
-	}
+	asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
 
-For example, with the cumulative TSN at 9:
+This needs reconf_enable, which is off by default. Could the sentence be
+qualified to mention it?
 
-- TSN 11, a first fragment of at least pd_point bytes, is deferred because
-  TSN 10 is missing
+> With I-DATA, the kernel still delivers new messages.  But it never tells
+> the application that the rest of the partly delivered message won't
+> come.
 
-- TSN 14, the first fragment of another message, is queued
+[Severity: Low]
+This isn't a bug in the code, but does this paragraph understate what goes
+wrong with I-DATA before the patch?
 
-- TSN 10, unfragmented, arrives and doesn't look at the reassembly queue
+On restart, sctp_stream_clear() calls sctp_stream_in_reset() in
+net/sctp/stream.c, which only does this:
 
-- TSN 12, a middle fragment, arrives, and the walk sets pd_first at 11, then
-  clears it at 14
+	sin->mid = 0;
+	sin->skip_valid = 0;
+	sin->skip_valid_uo = 0;
 
-The sctp_ulpq_pd_can_start() check and the pd_point comparison are then never
-reached, although both new conditions hold for the head message. It is
-delivered whole when TSN 13 arrives, or in part under receive window
-pressure.
+So pd_mode, pd_mode_uo, fsn and fsn_uo keep their values from before the
+restart. Two more failures seem to follow on that stream.
 
-The pd_first reset was there before this patch, but deferring the start until
-the gap closes makes it more likely that a later first fragment is queued by
-then.
+First, a later message that needs partial delivery to make progress can't
+start it. sctp_intl_retrieve_first() skips the stream:
 
-Could the walk keep the head candidate when it meets a later first fragment,
-or could the commit message qualify the claim?
+	if (csin->pd_mode)
+		continue;
 
->  		cevent = sctp_skb2event(pd_first);
->  		pd_point = sctp_sk(asoc->base.sk)->pd_point;
->  		if (pd_point && pd_point <= pd_len) {
+and sctp_intl_retrieve_first_uo() does the same with pd_mode_uo.
 
-[ ... ]
+Second, sctp_intl_reasm() can match a fragment of the new MID 0 message
+against the stale fsn, if that fragment arrives before the new first
+fragment:
+
+	if (sin->pd_mode && event->mid == sin->mid &&
+	    event->fsn == sin->fsn)
+		retval = sctp_intl_retrieve_partial(ulpq, event);
+
+That would deliver it as the continuation of the old message.
+
+The new call fixes both through sctp_intl_abort_pd(). Could the changelog
+mention them, so that a stable backporter doesn't read the I-DATA half as
+only a missing notification?
+
+> diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+> index c5d520c8d799a..0c9e0740bdbcd 100644
+> --- a/net/sctp/associola.c
+> +++ b/net/sctp/associola.c
+> @@ -1135,17 +1135,22 @@ int sctp_assoc_update(struct sctp_association *asoc,
+>  		asoc->ctsn_ack_point = new->ctsn_ack_point;
+>  		asoc->adv_peer_ack_point = new->adv_peer_ack_point;
+>  
+> -		/* Reinitialize SSN for both local streams
+> -		 * and peer's streams.
+> -		 */
+> -		sctp_stream_clear(&asoc->stream);
+> -
+>  		/* Flush the ULP reassembly and ordered queue.
+>  		 * Any data there will now be stale and will
+>  		 * cause problems.
+>  		 */
+>  		sctp_ulpq_flush(&asoc->ulpq);
+>  
+> +		/* That frees the rest of a message in partial delivery.
+> +		 * End it, before the streams forget which message it was.
+> +		 */
+> +		asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
+
+[Severity: High]
+Can this call in sctp_assoc_update() leak the socket, endpoint, association
+and event skb when userspace has already closed the socket?
+
+The case is a peer restarting an association that is in partial delivery
+while the closed socket is still in SHUTDOWN_PENDING or SHUTDOWN_SENT, with
+SCTP_PARTIAL_DELIVERY_EVENT subscribed.
+
+If the application has read everything delivered so far and the ulpq queues
+are empty, sctp_close() purges the receive queue once and starts a graceful
+shutdown without looking at pd_mode:
+
+sctp_close()
+  sk->sk_shutdown = SHUTDOWN_MASK;
+  sctp_queue_purge_ulpevents(&sk->sk_receive_queue)
+  sctp_primitive_SHUTDOWN()
+
+The peer then sends INIT and COOKIE ECHO:
+
+sctp_sf_do_5_2_4_dupcook()
+  sctp_sf_do_dupcook_a()
+    sctp_assoc_update()
+      abort_pd()
+        __skb_queue_tail(&sk->sk_receive_queue, sctp_event2skb(ev));
+
+Neither sctp_ulpq_abort_pd() nor sctp_intl_stream_abort_pd() checks
+sk_shutdown before queueing. Normal delivery in sctp_ulpq_tail_event() does:
+
+	if (sk->sk_shutdown & RCV_SHUTDOWN &&
+	    (sk->sk_shutdown & SEND_SHUTDOWN ||
+	     !sctp_ulpevent_is_notification(event)))
+		goto out_free;
+
+Nothing drains sk_receive_queue after sctp_close(). The event holds an
+association reference from sctp_ulpevent_set_owner(), and the association
+holds the endpoint and the socket. When the shutdown completes,
+sctp_association_free() only drops its own reference, so
+sctp_association_destroy() would never run.
+
+Would it make sense for both abort_pd implementations to skip the event when
+the socket is fully shut down, while still clearing the partial delivery
+state?
+
+[Severity: Medium]
+This is a pre-existing issue, but the new call exposes it on the restart
+path: should the event identify the aborted message for DATA as well?
+
+sctp_intl_abort_pd() reports the real stream, MID and unordered flag. For
+DATA, sctp_ulpq_abort_pd() in net/sctp/ulpqueue.c always passes zeros:
+
+	ev = sctp_ulpevent_make_pdapi(ulpq->asoc,
+				      SCTP_PARTIAL_DELIVERY_ABORTED,
+				      0, 0, 0, gfp);
+
+After a restart without I-DATA, an application whose partly delivered message
+was on stream 5 is told that stream 0, sequence 0 was aborted. Nothing in
+struct sctp_pdapi_event says that these fields aren't filled in for DATA.
+
+The new comment, "End it, before the streams forget which message it was",
+also only holds for I-DATA.
+
+The later patch "sctp: only abort the partial delivery a FORWARD TSN skips"
+records pd_sid, pd_ssn and pd_unordered in struct sctp_ulpq, but
+sctp_ulpq_abort_pd() still passes zeros at the end of the series. Could it
+use those fields?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can the same socket-wide stall
+be reached without a restart, when an association using DATA finishes a
+graceful shutdown during partial delivery?
+
+A peer can start partial delivery, withhold the rest of the message, and then
+complete a shutdown. sctp_sf_do_9_2_final() and sctp_sf_do_4_C() in
+net/sctp/sm_statefuns.c both queue the delete directly:
+
+	sctp_add_cmd_sf(commands, SCTP_CMD_DELETE_TCB, SCTP_NULL());
+
+which leads to:
+
+sctp_cmd_delete_tcb()
+  sctp_association_free()
+    sctp_ulpq_free()
+      sctp_ulpq_flush()
+
+Nothing on that path calls abort_pd or sctp_clear_pd(), so the association's
+count in sp->pd_mode is never dropped.
+
+On a one-to-many socket with fragment interleave off, the default,
+sctp_ulpq_tail_event() then puts messages and notifications from every other
+association in sp->pd_lobby until the socket is closed.
+
+Could a follow-up end partial delivery when the association is freed?
+
+> +
+> +		/* Reinitialize SSN for both local streams
+> +		 * and peer's streams.
+> +		 */
+> +		sctp_stream_clear(&asoc->stream);
+
+[Severity: Medium]
+With sctp_stream_clear() now after sctp_ulpq_flush() in sctp_assoc_update(),
+can pending ordered DATA be sent with an SSN or MID from before the restart?
+
+Freeing data events in the flush can send a window update SACK and flush the
+outqueue, if enough receive window is released and the outqueue isn't corked:
+
+sctp_ulpq_flush()
+  sctp_ulpevent_free()
+    sctp_ulpevent_release_data()
+      sctp_assoc_rwnd_increase()
+        sctp_outq_tail(&asoc->outqueue, sack, GFP_ATOMIC)
+          sctp_outq_flush()
+
+sctp_assoc_update() runs from the state function, before the command
+interpreter corks the queue. Any unsent DATA that goes out here is numbered
+in sctp_packet_append_data():
+
+	sctp_chunk_assign_tsn(chunk);
+	asoc->stream.si->assign_number(chunk);
+
+That gives it a TSN from the new association, but an SSN or MID from outgoing
+counters that sctp_stream_clear() has not reset yet. Before this patch those
+counters were already zero at this point.
+
+In sctp_sf_do_dupcook_a() the outqueue is purged afterwards, which limits the
+effect. In sctp_sf_do_dupcook_b(), with the association already established,
+no purge is queued. The chunk would then be retransmitted with the stale
+number, and the peer would hold it while waiting for SSN 0.
+
+Could the outgoing counters be reset before sctp_ulpq_flush(), with only the
+incoming stream state reset after abort_pd()? Corking the outqueue across the
+flush might also work.
+
+> +
+>  		/* reset the overall association error count so
+>  		 * that the restarted association doesn't get torn
+>  		 * down on the next retransmission timer.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226231437.304988-1-austin.linux%40gmail.com
