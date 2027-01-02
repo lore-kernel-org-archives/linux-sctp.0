@@ -1,83 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768969;
-	b=ca8Z4q8qre9EHgk6B/UoTa789EkKYMv4fHITiun2QVs1kGF5J3OsaDEmv35cEYwwKlAd
-	 QfCjB5rtR0yKK3stp33Cd3T1lYo8ttIFbZeueFYs3Tzq0Vp0ifU/nsZhvb4dRjmBZ3P4q
-	 e07V/PWqwTUxRJm9dWRsrcgRyXOKyppDI+L8b4VdW73b4WlKrRKr+ZBZYPRUzuQQMVRm+
-	 N+9ub74WQhIelCJPAIFx258xKt41c1jJO3hBwrDcY5erHTpDLZ1YZgcyg2j7NvfCpdZtR
-	 3TfJRPFy9GvPyITxuKHNi+U1072S75s8nqeAAKOpILmsZjGFl3H69JWQ2sX88IYjwQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768969;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=doU7/caeE0xTzhPBsEF8NaAlzLRUhtb1WHhlfaMndsE=;
-	b=doI57CYz84Lm8UOUvfQY1LVg0mkdl0IY0bqa/+tA6FKY1r+Kaga7XJkk0/CZoL+PHa7F
-	 6wj4oR6evSkgzdva+9/Ho/zLwsb24UPSkVC4UJ0AniMy1H39J479rAT7yjBPU5VXlTGEh
-	 nDPd17se5oolO4WVCXCjYWdkc4EP9eqHijdo+Vx68uQUC7Dbgr2tpcEH/11jK1Pnjax38
-	 5+0W4a3Z5u+JpPY3kxNgyL9TYBrwN8nUaIWAdkB9tmiDTHKuF2jE0U5h9TaPf0z4gd0td
-	 SfAQJaax0bbQ+MEcals1mr8aylmay8zHsUh+354Qg2Y8q8A9dCrwzernCWDeCfsI4LQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=devling.xyz;
-	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=OB21tdz7;
-	arc=none smtp.remote-ip=136.175.108.46
-Received: from mail-108-mta46.mxroute.com (mail-108-mta46.mxroute.com [136.175.108.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798849520;
+	b=OC/uUDE87EEi13SGgrmX8KR7PjnIwGwSyEKIfYoqoiV5AlVdxAovvkBigZKPT1MWHLcR
+	 /sAWGw4OLp0oWwuYJC0XAvJUl+9TjznSuA3qcwZCPSfpJjR07lULM8oUXqUOu7zJzBs+/
+	 TN3+pytpc02m5AAQpxN1X3pnKlDIahalwO25JK7QPKovJIjQCfXHEbYha+ehqF2vrBL/q
+	 JxlhY+6VOj3OEla3ooqg/jyHR76L/5wEhFFgB68SmANJpLFUSGyb53kmSptEMGz9sBQ8c
+	 m6TjLQ1ES+4Z9U102HQvNPJQtnzlHug/OMGUOdcRguuTWGMby5QqYqivDK0r/59yu2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798849520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=v3FgacaE2KTlqAjFwY/oWgsNblxelEn3XklybHQNnhg=;
+	b=tJIi7l45Y/ZyraljNbP/5XFMLtcO9P8BLs5IB8fkgK7DflzY3kjDUn3P+tNtdqtJXDJI
+	 KuDAAzhDUNKt6tiCT8ySctwBTfOLepxOX4CN+wdDHzvAs+SajdpBBXv/6JhqdPUy026A0
+	 +qUnV67T2A9hsg3f+dRYkxTajKw/a0YI1gm8ZMh93eMf4Osd2H/LkslE6KSCjK7TgAC8S
+	 FAWDbsvoR74s567+SQxm2yRaEpoi7LzR+vulWme+gkfZMYttY/6JgivG2TmKtJbVxt2TY
+	 YagGwtevTnw4PvYl3z2PUzS8NufBKbSARiB/jHrjNrFTzY5Oqum+bpT9OE6vMnejeIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oSlbAav3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90DD606A31F
-	for <linux-sctp@vger.kernel.org>; Fri,  1 Jan 2027 02:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D90DD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0178606A31F
+	for <linux-sctp@vger.kernel.org>; Sat,  2 Jan 2027 00:25:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0178606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=OB21tdz7
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta46.mxroute.com (ZoneMTA) with ESMTPSA id 1a2cefc2691000b42b.00b
- for <linux-sctp@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 01 Jan 2027 02:02:41 +0000
-X-Zone-Loop: c38078a00b5603890b6c9479d111b86c8fcae90e3b0a
-Received: by filter007.mxroute.com (Postfix) id 4k0nBm2KXnzWZc8;
-	Fri, 01 Jan 2027 02:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=doU7/caeE0xTzhPBsEF8NaAlzLRUhtb1WHhlfaMndsE=; b=OB21td
-	z7coML+BcMuIbL9dvvK7B7QLlICd6HBlMWEYum822DyF+UeK2tQz91BV8XbSBO8EzYzpBpSxqOxUa
-	X8RTk+fKS0nRIXWUVrxuCNupQI5WWh6z3sJmsz7WC3M3nLeUB354OAftm4urY3yQ835vgDAQcqhQm
-	kViTCbbFbnDImNtekRjH4I+j5CueFtYyk5G1TBh8Hygs/q/Rt+GyFv0/XG1jRNX7msnsmwdW56bH/
-	5fR3zAWa5mtNO4zEft7Fk4nAO5jeAbw7R3Gosgr8Gxhw0EekiL2LJhHTbxNbtPDLECSs899RFwz5i
-	TKYGpje+R3ROZ+mBmFMpTltjKKdw==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <valentin@devling.xyz>)
-	id 1xjRyZ-0000000H8Wr-0BDV;
-	Fri, 01 Jan 2027 03:02:39 +0100
-From: Valentin D'Emmanuele <valentin@devling.xyz>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-sctp@vger.kernel.org,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Austin Schuh <austin.linux@gmail.com>
-Subject: Re: [PATCH net 3/3] sctp: end partial delivery when the association shuts down
-Date: Fri,  1 Jan 2027 03:01:58 +0100
-Message-ID: <20270101020159.2600506-1-valentin@devling.xyz>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179871235550.2435140.4329313790315413174@kernel.org>
-References: <20261228221204.3204097-1-valentin@devling.xyz> <20261228221204.3204097-4-valentin@devling.xyz> <179871235550.2435140.4329313790315413174@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oSlbAav3
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6e50dae8fe8so375951a12.1
+        for <linux-sctp@vger.kernel.org>; Fri, 01 Jan 2027 16:25:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798849518; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WWF0Zz7k5ZQ0CEp3DiOQBqPl3pTac8pj8UQRM6zumYKBvxxqOI3yHG+AbcZTHo3/Wu
+         IPlTk+C10KN4bKMPChK5fif75/Nud5dLFJ0VtfTsR+pE1qbo6ieJA5xGIztz+Aq1ZwFR
+         PtSBPJNytpZJbmK3lIWl6q3w+qlTjjO2H04hj9iZnXhAIDgy5WYFYtrlijjtHpoJJnry
+         b1kTQU3FmOBDq8qA3jl2oOsWcH8EtzujIwX8jtynUl0ifEnKg8qjiJY70QjB3s7SPaUd
+         /Kmp18BVonjh53sCyoo/SIk59uo0RydV2J5LUC7O4jCvPZ0+Ad7GRlo5bUYfC7baBypu
+         uGLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=v3FgacaE2KTlqAjFwY/oWgsNblxelEn3XklybHQNnhg=;
+        fh=DEeNXC0DQateqsEE9S9XFGJZGNhiYApuVRAQ7KpWKHk=;
+        b=bA0ka1vxsnAgpKG5CBI6PKLIebvOZYeJE+jtylNyeoFSjAZEE9TjVf3mHoMPHNxOpZ
+         GW9X5DeoeB2dQntFEbOQ33DHevRgrC128tIVG2Ay7waqoWAZ4cVz/GQ5biolvcRxLFrR
+         bmXPXHDccxewuJR0c+iCByhpjTsIyGSz11i4jUkVv0Coq+p4802ExMbq0VPn8V69T7WG
+         a5+smn6TETqECY1Cl/fjaOrq9ACIBzoi+OoHD94CEPY1zuD/NMcnqa2ple3uZeRKUzr5
+         k728DmqAr1yOSL5Q0quAplu//rvvcZOzt+pM4lgLDdsjJZgq8xcHtGg9ZD3Yx1yLTyvU
+         sAHw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798849518; x=1799454318; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v3FgacaE2KTlqAjFwY/oWgsNblxelEn3XklybHQNnhg=;
+        b=oSlbAav3McfzfAicYDNUSU+BRadYdJJ8udmI6xgSTq/cRuHutiadRgkhX+XVkvrxdM
+         UGs04CJXCxppj9CNYf89uaG+kmEM/5EQXxgVz226OwWw84tEaSk4T540pROslXL1TyOI
+         9rNt7pinH1lAkYqV8M+VywIzJIc90SpbJp8lG06KKcXeoLBjQLbTZ5xG+G3gGbXA0rYi
+         Llg9FM7SwxgxF8jgAfKNjP65i1xGJ9QhnQNZVvnUi0FyAOUS6++0r5srF7L8wqHW1jcf
+         4grvCIpKAqa/fTipV9s0MMQ238B6ZKCy4AgcrT+8VoRh/cszpCDIXU/Sz9/JcuN31yXE
+         SNbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798849518; x=1799454318;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=v3FgacaE2KTlqAjFwY/oWgsNblxelEn3XklybHQNnhg=;
+        b=tEwOtF8rDK3BJVGPE4OOisx7jeqCTP1WpfTksRKmj2lU55xyNdYBQYKuq2hi+zA/6s
+         8ruDJE8AM5uo/qtfuw7Ag8vc3ls+YRKaElyG6LOklJR2lM+PmRvByQLW+3ZB0A40zqN/
+         RwYj1SvJa/AF+JEEn8GMKR3Wdkx7rt3HbdlgGmk39tYvm1r7ZC1jypv2EO/bb1BVUM5P
+         w6bV581lZ4pjCswmEYE8psmwyJq4O89SjScmYOf1cHzNPjhklpUqnTA3qOiB6Jq9itZM
+         pby+p6Lt3OONFtt+QxiPGO0VimiMozKzl5dJgumfq+IeQAi0p76E0PXGD41/PA4JqLgN
+         jIyA==
+X-Gm-Message-State: AB4q+uE3k+K7fa1GnkOEdiQqIeHRtQpdfGwDljLdaY2ryESbuwFDVyN1
+	IiXU3q89b4tp9kf6gCnatPLaYL2/Z4TAfD8+vic4IMdQ/UlW4T8QRp3roCvE65cdXnbqq+egrth
+	9lktS3X0oHe/vMTK2bJ5b35hAZzsDYcg=
+X-Gm-Gg: AZFdTZe6vEz46uSWZZc90DewipaJFterwM0iVR26XC2E6AAjkuRqsXJkAEOkLPJeICy
+	8/6GTLS4qSF/NiwDZshHuK1qEZc6EIka62k15zRyoaJbVLDwyT3liUhs4vffG0Rj00VXYv67jMc
+	IvRTasCelj4qeVxzl3SLUKXNZ3E8CHHKL+8OTtmM/MzblpX0cwSyVIsP9ApNdr4JhGp64ZrXKR4
+	ZJcYFicw2IZCPFiYN+NkgXAVm+Uq3WQj2MmdotD2ppnLOmDhhOXAmqg2JpWesfgBv50m4HiyfAo
+	OhFx1kFiwRnPU3/rCiRb2KoaIzxjK2vLo4fyV3zmLFyPQzi0hjd+ZBSxwWFTjz2E6ov9KWE9kH2
+	YJK49XODcsm/gk+nriysSiMldP0WJchJP+o3jiAyQiaAQmzDlrNG7Z4YSFNYC3sN0og0BORb/J/
+	nz526teN6GElhkF1AOf06HliPW5JWUv/AAf9hePA4WtT1nkYS1/xiOVylO4OOou1QIFegkykCr2
+	sQc
+X-Received: by 2002:a05:6402:1ed0:b0:6d6:8526:af20 with SMTP id
+ 4fb4d7f45d1cf-6d68526b0afmr12905087a12.16.1798849517637; Fri, 01 Jan 2027
+ 16:25:17 -0800 (PST)
 X-Mailing-List: linux-sctp@vger.kernel.org
 List-Id: <linux-sctp.vger.kernel.org>
 List-Post: <mailto:linux-sctp@vger.kernel.org>
@@ -87,49 +101,80 @@ List-Unsubscribe: <mailto:linux-sctp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sctp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: valentin@devling.xyz
+From: Jasmin Sehic <jasminsehic@gmail.com>
+Date: Sat, 2 Jan 2027 08:25:05 +0800
+X-Gm-Features: Aa3M54oGTFH6UiDU6ivykx3hmX3LrFcXswOpr6oZrTKsMhg5U_Y8Td5XgEujlNw
+Message-ID: <CAENL-K4Hp=-FEVPXnU_itrYa4sBt7HzpGuY1vXJtQ_7vGbMUQQ@mail.gmail.com>
+Subject: [SCTP] Question about I-DATA continuation FSN numbering and interoperability
+To: marcelo.leitner@gmail.com, lucien.xin@gmail.com
+Cc: linux-sctp@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 31 Dec 2026 10:19:15 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Does flushing before abort_pd() in sctp_cmd_delete_tcb() also discard
-> complete messages that were already acknowledged?
+Hello,
 
-Hi all,
+I have been investigating an I-DATA interoperability issue between the
+Linux kernel SCTP and usrsctp and would appreciate clarification on
+the FSN numbering used by the Linux kernel implementation.
 
-Yes. Austin saw this with DATA on another stream [1]. In v2
-sctp_cmd_new_state() calls abort_pd() on entry to CLOSED from
-ESTABLISHED or later, before flushing or queuing SCTP_SHUTDOWN_COMP
-or SCTP_COMM_LOST.
+Observed behaviour
 
-That skips temporary associations and the second call on failure.
-Graceful I-DATA shutdown walks the streams once. In my one-to-many
-KUnit test [2] both shutdown paths gave the abort, the complete
-ordered I-DATA message on the same stream, then SCTP_SHUTDOWN_COMP.
+Using an unmodified upstream Linux 7.4 kernel, I reproduced a failure
+where a native Linux SCTP server does not deliver a complete
+fragmented I-DATA message sent by a usrsctp client.
 
-Only DATA had the socket-wide stall. I release sp->pd_lobby before
-draining ulpq->reasm to preserve stream order. No partial delivery
-starts in CLOSED.
+The association is established successfully, and packet captures show
+the complete fragmented message sequence. The B fragment is followed
+by continuation fragments whose FSNs start at 1.
 
-> Can this abort_pd() call make events readable without waking the reader?
+I reproduced this in multiple independent runs using a kernel built
+from the official kernel.org source archive
 
-Yes. With another association in partial delivery, sctp_clear_pd()
-can move messages and return 0. In CLOSED I check under the socket
-lock whether sp->pd_lobby shrank. That's enough to wake the reader
-even without an abort event, and leaves other callers alone.
+Source-code observation
 
-I've named patch 2 as a backport prerequisite. Otherwise the event
-can hold the socket and port after close.
+In net/sctp/stream_interleave.c, Linux appears to assign FSN 0 to the
+first non-B I-DATA fragment in sctp_chunk_assign_mid(). The
+receive-side sctp_intl_retrieve_ordered() logic also appears to expect
+FSN 0 immediately after the B fragment.
 
-Restart keeps the association alive, so I'd keep it separate.
-It's still open on net. Austin proposes a fix in v3 6/10 [3].
+RFC 8260 section 2.1 defines the B fragment as having an implicit FSN
+of 0, which appears to make the first continuation FSN 1.
 
-I'll leave changes to the event fields and documentation separate.
-DATA still reports zero for pdapi_stream and pdapi_seq. I-DATA
-reports the stream and MID and sets bit 0 of pdapi_flags for
-unordered messages. The comment calling it unused is stale.
+This seems to indicate a discrepancy between the Linux implementation
+and the RFC.
 
-[1] https://lore.kernel.org/netdev/CABsbf=G6JEpM_BWFj6p_xg74QJEb2M+45NZ3OYPJo=MdSo2xTw@mail.gmail.com/
-[2] https://lore.kernel.org/netdev/20261230041157.324267-1-valentin@devling.xyz/
-[3] https://lore.kernel.org/netdev/20261226231437.304988-7-austin.linux@gmail.com/
+Comparison with FreeBSD
 
-Valentin
+I also examined the FreeBSD SCTP implementation. In
+sys/netinet/sctp_indata.c function sctp_process_a_data_chunk() (I-DATA
+receive and reassembly processing) the validation of the I-DATA
+fragment sequence explicitly rejects FSN 0 on non-B fragments, with a
+source comment explaining that the beginning fragment has FSN 0 and
+subsequent middle/end fragments must not have FSN 0.
+
+This appears consistent with the RFC 8260 interpretation and differs
+from the Linux behavior described above.
+
+Questions
+
+1. Is the use of FSN 0 for the first non-B fragment intentional in
+Linux, or is this an implementation error relative to RFC 8260?
+2. Is there historical discussion or a design rationale explaining
+this numbering convention?
+
+The failure is reproducible with a single fragmented message.
+
+Reproduction and evidence
+
+The reproducer, kernel build instructions and supporting investigation
+are available in:
+
+https://github.com/jasminsehic/usrsctp/pull/72
+
+Complete packet captures, decoded I-DATA fields and diagnostic
+artifacts are available if useful.
+
+I would appreciate confirmation of the intended FSN interpretation and
+any advice regarding compatibility implications.
+
+Regards,
+Jasmin
